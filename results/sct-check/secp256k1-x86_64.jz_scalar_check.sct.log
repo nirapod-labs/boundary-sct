@@ -1,0 +1,7 @@
+/* Security types:
+modmsf jz_scalar_check : #transient ->
+                   #secret
+                   output corruption: #public
+ constraints:
+
+*/

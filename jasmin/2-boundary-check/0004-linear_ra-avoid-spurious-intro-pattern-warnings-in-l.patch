@@ -1,0 +1,26 @@
+From 5ed580a100b14d6d8f072a79cb98ae320faa9809 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 20:22:56 +0600
+Subject: [PATCH 4/8] linear_ra: avoid spurious intro-pattern warnings in
+ lra_of_gpath
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/lang/linear_ra.v | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/proofs/lang/linear_ra.v b/proofs/lang/linear_ra.v
+index 3d740c02..2f962649 100644
+--- a/proofs/lang/linear_ra.v
++++ b/proofs/lang/linear_ra.v
+@@ -222,7 +222,9 @@ Proof.
+   apply: (lra_step hc hstep _ (ih hend hok)).
+   move: hn ok1; rewrite /gnext /lra_next.
+   case: find_instr => [i | ]; last by move=> [<- _].
+-  case: (li_i i) => [? ? ? | ? | o d | | | ? ? | ? | e | ? ? | ? ?]; try by move=> [<- _].
++  case: (li_i i) => [? ? ? | ? | o d | | | ? ? | ? | e | ? ? | ? ?];
++    [ by move=> [<- _] | by move=> [<- _] | | | by move=> [<- _] | by move=> [<- _]
++    | by move=> [<- _] | | by move=> [<- _] | by move=> [<- _] ].
+   + by case: call_word => [w | ] [<- <-] //; exists w.
+   + case: ret_word => [w | ]; last by move=> [_ <-].
+     by case: (gsg g0) => [ | w0 sg] [<- <-] // /andP [_ /eqP ->]; exists w.

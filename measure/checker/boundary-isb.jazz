@@ -1,0 +1,9 @@
+// Built without -clear-regs. The checker must reject inner, whose body
+// holds an isb without dsb sy before it, and callee, whose callee g holds
+// one, and accept inner_pair and callee_pair.
+fn g(reg u64 x) -> reg u64 { x += 2; #ISB(); x += 1; return x; }
+fn h(reg u64 x) -> reg u64 { x += 2; #DSB(); #ISB(); x += 1; return x; }
+export fn inner(reg u64 x) -> reg u64 { x += 1; #ISB(); x += 1; #DSB(); #ISB(); return x; }
+export fn inner_pair(reg u64 x) -> reg u64 { x += 1; #DSB(); #ISB(); x += 1; #DSB(); #ISB(); return x; }
+export fn callee(reg u64 x) -> reg u64 { x = g(x); #DSB(); #ISB(); return x; }
+export fn callee_pair(reg u64 x) -> reg u64 { x = h(x); #DSB(); #ISB(); return x; }

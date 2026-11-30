@@ -1,0 +1,2 @@
+"$SECP/src/jasmin/x86_64/scalar.jinc", line 941 (4) to line 973 (5):
+speculative constant type checker: t ==64u carry has type #secret but should be at most #public

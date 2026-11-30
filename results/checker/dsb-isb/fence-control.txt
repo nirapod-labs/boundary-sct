@@ -1,0 +1,75 @@
+# Fence controls for -check-boundary on ARMv8-A
+date: 2026-11-27T12:47:45Z
+host: Darwin 27.0.0 arm64; Apple M4
+jasminc new: 1a385484b07981002ba5c65bf1e813514353fbaf13650c98231031f2dcc445cc, series 1 and 2 with patch 0009
+jasminc old: cf20b6248d44c4dd3211ebf26b27c0cadefab31bfe148068a4af536aa89a8b52, series 1 and 2 up to patch 0008
+jasminc new-nodsb: 6d3b6e80c69f3c7f541d0bd77e4a4b2db7fdd8470c9b642713c268d6b34dc41a, new with the edit below
+jasminc old-nodsb: 010ae4b463387ea604b683acf2657ab2cfc40f6641ec1adc59409a662fe70050, old with the edit below
+edit: -clear-regs-fence emits isb alone, in compiler/src/CIL/armv8a_params.ml (extracted code):
+  @@ -648,8 +648,7 @@
+          match crs with
+          | CRSregs -> []
+          | CRSregs_fence ->
+  -         (Lopn ([], (coq_Oarmv8a atoI (ARMv8A_op (DSB, default_opts))),
+  -           [])) :: ((Lopn ([],
+  +         ((Lopn ([],
+              (coq_Oarmv8a atoI (ARMv8A_op (ISB, default_opts))), [])) :: [])
+        in
+        let cmd =
+
+## boundary-fence.jazz, without clearing
+$ jasminc -arch armv8a -system macosx -check-boundary 16 checker/boundary-fence.jazz
+new:
+  check-boundary: bare FAIL (depth 0, cap 16): the final fence ISB may not follow ADD x0, x0, 1
+  check-boundary: pair PASS (depth 0, cap 16)
+  exit 1, assembly sha256 bfb2729ea80952cd6225380d6a35b57ff97feb6c816ef3327bf04d4a640d87da
+old:
+  check-boundary: bare PASS (depth 0, cap 16)
+  check-boundary: pair PASS (depth 0, cap 16)
+  exit 0, assembly sha256 bfb2729ea80952cd6225380d6a35b57ff97feb6c816ef3327bf04d4a640d87da
+assembly of both compilers:
+  	.global	_bare
+  	.global	_pair
+  	.p2align	2
+  _bare:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  _pair:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.ident	"Jasmin Compiler @VERSION@"
+
+## boundary-control.jazz with -clear-regs-fence, and its assembly without dsb sy
+$ jasminc -arch armv8a -system macosx -clear-regs-fence -check-boundary 16 checker/boundary-control.jazz
+new:
+  check-boundary: k FAIL (depth 0, cap 16): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+  check-boundary: f PASS (depth 2, cap 16)
+  exit 1, assembly sha256 3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc
+new-nodsb:
+  check-boundary: k FAIL (depth 0, cap 16): the final fence ISB may not follow CMP x1, x1
+  check-boundary: f FAIL (depth 2, cap 16): the final fence ISB may not follow CMP x1, x1
+  exit 1, assembly sha256 c496a46bd86a349f9557b04e09b50d62f108bba672581a8e01f46089d05e235a
+old:
+  check-boundary: k FAIL (depth 0, cap 16): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+  check-boundary: f PASS (depth 2, cap 16)
+  exit 1, assembly sha256 3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc
+old-nodsb:
+  check-boundary: k FAIL (depth 0, cap 16): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+  check-boundary: f PASS (depth 2, cap 16)
+  exit 1, assembly sha256 c496a46bd86a349f9557b04e09b50d62f108bba672581a8e01f46089d05e235a
+$ diff new new-nodsb
+  35d34
+  < 	dsb sy
+  70d68
+  < 	dsb sy
+$ cmp new old; cmp new-nodsb old-nodsb
+  equal
+  equal

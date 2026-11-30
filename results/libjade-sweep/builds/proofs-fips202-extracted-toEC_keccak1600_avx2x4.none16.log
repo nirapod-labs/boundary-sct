@@ -1,0 +1,2 @@
+"$LIBJADE/src/fips202/avx2/common/keccakf1600x4.jinc", line 30 (26-44):
+typing error: unknown variable: `KECCAK_PERMUTATION'

@@ -1,0 +1,9 @@
+round 1 start 06:34:17 loadavg { 3.14 2.85 4.28 }
+round 2 start 06:34:35 loadavg { 3.28 2.91 4.26 }
+round 3 start 06:34:55 loadavg { 3.20 2.91 4.24 }
+round 4 start 06:35:14 loadavg { 3.06 2.90 4.20 }
+round 5 start 06:35:32 loadavg { 2.88 2.87 4.16 }
+round 6 start 06:35:50 loadavg { 2.93 2.88 4.14 }
+round 7 start 06:36:08 loadavg { 2.88 2.87 4.11 }
+round 8 start 06:36:26 loadavg { 2.41 2.76 4.04 }
+end 06:36:44 loadavg { 2.17 2.69 3.99 }

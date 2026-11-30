@@ -1,0 +1,48 @@
+mlkem768 whole-file PASS typed=426
+mldsa65 whole-file PASS typed=457
+secp256k1-x86_64 whole-file FAIL typed=0
+secp256k1-aarch64 whole-file FAIL typed=0
+sha2-x86_64-portable whole-file PASS typed=148
+sha2-x86_64-shani whole-file PASS typed=148
+sha2-x86_64-avx2 whole-file PASS typed=160
+sha2-aarch64-portable whole-file PASS typed=148
+done
+secp256k1-x86_64 jz_ecdsa_sign PASS
+secp256k1-x86_64 jz_ecdsa_verify PASS
+secp256k1-x86_64 jz_keypair_create PASS
+secp256k1-x86_64 jz_keypair_sec PASS
+secp256k1-x86_64 jz_keypair_xonly_tweak_add PASS
+secp256k1-x86_64 jz_pubkey_check PASS
+secp256k1-x86_64 jz_pubkey_combine_add PASS
+secp256k1-x86_64 jz_pubkey_combine_get PASS
+secp256k1-x86_64 jz_pubkey_create PASS
+secp256k1-x86_64 jz_pubkey_decompress PASS
+secp256k1-x86_64 jz_pubkey_negate PASS
+secp256k1-x86_64 jz_pubkey_tweak_add PASS
+secp256k1-x86_64 jz_pubkey_tweak_mul PASS
+secp256k1-x86_64 jz_scalar_check PASS
+secp256k1-x86_64 jz_seckey_negate PASS
+secp256k1-x86_64 jz_seckey_tweak_add PASS
+secp256k1-x86_64 jz_seckey_tweak_mul PASS
+secp256k1-x86_64 jz_seckey_verify PASS
+secp256k1-x86_64 jz_sig_normalize PASS
+secp256k1-aarch64 jz_ecdsa_sign PASS
+secp256k1-aarch64 jz_ecdsa_verify PASS
+secp256k1-aarch64 jz_keypair_create PASS
+secp256k1-aarch64 jz_keypair_sec PASS
+secp256k1-aarch64 jz_keypair_xonly_tweak_add PASS
+secp256k1-aarch64 jz_pubkey_check PASS
+secp256k1-aarch64 jz_pubkey_combine_add PASS
+secp256k1-aarch64 jz_pubkey_combine_get PASS
+secp256k1-aarch64 jz_pubkey_create PASS
+secp256k1-aarch64 jz_pubkey_decompress PASS
+secp256k1-aarch64 jz_pubkey_negate PASS
+secp256k1-aarch64 jz_pubkey_tweak_add PASS
+secp256k1-aarch64 jz_pubkey_tweak_mul PASS
+secp256k1-aarch64 jz_scalar_check PASS
+secp256k1-aarch64 jz_seckey_negate PASS
+secp256k1-aarch64 jz_seckey_tweak_add PASS
+secp256k1-aarch64 jz_seckey_tweak_mul PASS
+secp256k1-aarch64 jz_seckey_verify PASS
+secp256k1-aarch64 jz_sig_normalize PASS
+done-slices

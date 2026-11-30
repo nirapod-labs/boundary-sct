@@ -1,0 +1,96 @@
+uptime before timing: 22:10  up 1 day,  8:04, 1 user, load averages: 3.87 3.73 4.27
+wait 16:10:19 loadavg { 3.87 3.73 4.27 }
+start 16:10:49 loadavg { 2.99 3.53 4.18 } after waiting 30 s, power Battery Power
+round 1 start 16:10:49 order 0 loadavg { 2.99 3.53 4.18 } power Battery Power
+probe round 1 secp: 6:2.87 6:2.79 6:2.87 6:2.97 6:3.09 6:3.10 6:3.06 6:3.10
+probe round 1 secp: 6:3.30 6:3.30 6:3.28 6:3.30 6:3.30 6:3.28 6:3.24 7:3.23
+probe round 1 secp: 7:3.92 7:3.94 7:3.18 7:3.89 7:3.96 7:3.98 6:3.81 6:3.94
+gate round 1 secp: passed after 20 s
+probe round 1 ctl: 6:3.98 6:3.67 6:3.96 8:3.06 8:3.95 8:4.04 7:3.92 7:3.95
+gate round 1 ctl: passed after 0 s
+round 2 start 16:11:16 order 1 loadavg { 2.23 3.29 4.07 } power Battery Power
+probe round 2 secp: 7:3.94 7:3.92 6:3.84 6:3.60 6:3.85 6:3.96 6:3.94 6:3.95
+gate round 2 secp: passed after 0 s
+probe round 2 ctl: 9:3.69 9:3.94 9:3.94 9:3.89 8:3.59 8:3.94 8:3.94 8:3.94
+gate round 2 ctl: passed after 0 s
+round 3 start 16:11:23 order 2 loadavg { 2.29 3.28 4.06 } power Battery Power
+probe round 3 secp: 6:3.92 6:3.93 6:3.98 6:3.98 6:3.86 6:3.97 6:3.98 6:3.98
+gate round 3 secp: passed after 0 s
+probe round 3 ctl: 7:3.94 7:3.98 7:3.97 7:3.94 7:3.94 7:3.98 7:3.94 7:3.87
+gate round 3 ctl: passed after 0 s
+round 4 start 16:11:28 order 3 loadavg { 2.26 3.26 4.05 } power Battery Power
+probe round 4 secp: 6:3.95 6:3.98 6:3.96 6:3.93 6:3.98 6:3.93 6:3.87 6:3.95
+gate round 4 secp: passed after 0 s
+probe round 4 ctl: 9:3.97 9:4.04 9:3.92 9:3.98 9:4.00 9:3.82 9:3.94 9:3.97
+gate round 4 ctl: passed after 0 s
+round 5 start 16:11:35 order 4 loadavg { 2.38 3.25 4.04 } power Battery Power
+probe round 5 secp: 7:3.94 7:3.94 7:3.94 7:3.94 7:3.94 7:3.94 7:3.94 7:3.92
+gate round 5 secp: passed after 0 s
+probe round 5 ctl: 6:3.94 6:3.88 6:3.91 6:3.86 7:3.50 7:3.69 9:3.76 9:3.94
+gate round 5 ctl: passed after 0 s
+round 6 start 16:11:43 order 5 loadavg { 2.91 3.35 4.06 } power Battery Power
+probe round 6 secp: 6:3.85 6:3.84 6:3.94 6:3.86 9:2.77 9:3.95 9:3.93 9:3.94
+gate round 6 secp: passed after 0 s
+probe round 6 ctl: 7:4.02 7:4.04 7:3.97 7:4.04 7:3.99 7:4.04 7:3.96 7:4.03
+gate round 6 ctl: passed after 0 s
+round 7 start 16:11:49 order 6 loadavg { 2.84 3.33 4.05 } power Battery Power
+probe round 7 secp: 9:4.02 9:4.04 9:4.04 9:4.04 9:4.04 9:4.04 9:4.04 9:4.04
+gate round 7 secp: passed after 0 s
+probe round 7 ctl: 7:3.97 7:3.87 7:3.66 7:3.81 7:3.98 7:3.87 7:3.36 7:4.01
+gate round 7 ctl: passed after 0 s
+round 8 start 16:11:53 order 7 loadavg { 3.09 3.37 4.06 } power Battery Power
+probe round 8 secp: 7:3.92 7:3.98 7:3.95 7:3.95 7:3.94 7:3.96 7:3.92 7:3.94
+gate round 8 secp: passed after 0 s
+probe round 8 ctl: 7:3.92 7:3.97 7:3.93 7:3.94 7:3.94 7:3.94 7:3.77 6:3.63
+gate round 8 ctl: passed after 0 s
+round 9 start 16:12:01 order 8 loadavg { 3.46 3.44 4.08 } power Battery Power
+probe round 9 secp: 9:3.89 9:3.94 9:3.98 9:3.92 9:3.94 9:3.94 9:3.94 9:3.94
+gate round 9 secp: passed after 0 s
+probe round 9 ctl: 7:3.89 7:4.03 7:4.04 7:4.04 7:3.93 7:4.04 7:4.04 7:4.04
+gate round 9 ctl: passed after 0 s
+round 10 start 16:12:06 order 0 loadavg { 3.34 3.42 4.07 } power Battery Power
+probe round 10 secp: 9:4.04 9:4.02 9:4.04 9:4.04 9:4.04 9:4.04 9:4.04 9:3.93
+gate round 10 secp: passed after 0 s
+probe round 10 ctl: 8:4.00 8:3.94 8:3.93 8:3.94 8:3.93 8:3.97 8:3.98 8:4.03
+gate round 10 ctl: passed after 0 s
+round 11 start 16:12:13 order 1 loadavg { 3.15 3.37 4.05 } power Battery Power
+probe round 11 secp: 7:4.04 7:4.02 7:4.04 7:3.95 7:4.00 7:4.04 7:4.04 7:3.96
+gate round 11 secp: passed after 0 s
+probe round 11 ctl: 9:3.98 9:3.98 9:3.98 9:3.96 9:3.92 9:3.96 9:3.98 9:3.98
+gate round 11 ctl: passed after 0 s
+round 12 start 16:12:19 order 2 loadavg { 3.14 3.37 4.04 } power Battery Power
+probe round 12 secp: 9:4.02 9:4.04 9:4.04 9:4.02 9:4.04 9:4.04 9:4.04 9:4.04
+gate round 12 secp: passed after 0 s
+probe round 12 ctl: 7:3.95 7:3.81 7:3.92 7:3.90 7:3.98 7:3.91 7:3.87 7:3.98
+gate round 12 ctl: passed after 0 s
+round 13 start 16:12:26 order 3 loadavg { 3.04 3.34 4.03 } power Battery Power
+probe round 13 secp: 8:4.04 8:4.04 8:4.02 8:4.04 8:4.04 8:4.04 8:4.04 8:4.02
+gate round 13 secp: passed after 0 s
+probe round 13 ctl: 9:4.13 9:4.42 9:4.42 9:4.18 9:4.04 9:4.09 9:4.37 9:4.15
+gate round 13 ctl: passed after 0 s
+round 14 start 16:12:33 order 4 loadavg { 2.96 3.32 4.01 } power Battery Power
+probe round 14 secp: 8:4.30 8:4.12 8:4.04 8:4.11 8:4.42 8:4.11 8:4.04 8:4.04
+gate round 14 secp: passed after 0 s
+probe round 14 ctl: 9:4.36 9:4.22 9:4.04 9:3.86 9:4.41 9:4.20 9:4.02 9:3.98
+gate round 14 ctl: passed after 0 s
+round 15 start 16:12:39 order 5 loadavg { 3.12 3.34 4.02 } power Battery Power
+probe round 15 secp: 7:3.98 7:3.98 7:3.98 7:3.92 7:3.94 7:3.80 7:3.92 7:3.97
+gate round 15 secp: passed after 0 s
+probe round 15 ctl: 6:3.94 6:3.94 6:3.94 6:3.94 6:3.94 6:3.94 6:3.94 6:3.94
+gate round 15 ctl: passed after 0 s
+round 16 start 16:12:46 order 6 loadavg { 3.48 3.41 4.04 } power Battery Power
+probe round 16 secp: 6:3.47 6:3.97 6:4.04 6:4.04 6:4.04 6:4.04 6:4.04 6:3.98
+gate round 16 secp: passed after 0 s
+probe round 16 ctl: 8:4.07 8:4.04 8:4.04 8:4.02 8:4.04 8:4.04 8:4.04 8:4.04
+gate round 16 ctl: passed after 0 s
+round 17 start 16:12:53 order 7 loadavg { 3.44 3.41 4.03 } power Battery Power
+probe round 17 secp: 7:3.98 7:3.95 7:4.02 7:4.04 7:4.04 7:4.04 7:3.89 7:4.04
+gate round 17 secp: passed after 0 s
+probe round 17 ctl: 9:3.94 9:3.93 9:3.94 9:3.91 9:3.94 9:3.94 9:3.94 9:3.92
+gate round 17 ctl: passed after 0 s
+round 18 start 16:12:59 order 8 loadavg { 3.41 3.40 4.02 } power Battery Power
+probe round 18 secp: 9:3.98 9:3.98 9:3.98 9:3.98 9:3.98 9:3.98 9:3.98 9:3.98
+gate round 18 secp: passed after 0 s
+probe round 18 ctl: 8:3.94 8:3.94 8:3.94 8:3.90 8:3.94 8:3.94 8:3.94 8:3.94
+gate round 18 ctl: passed after 0 s
+end 16:13:06 loadavg { 3.26 3.37 4.00 }

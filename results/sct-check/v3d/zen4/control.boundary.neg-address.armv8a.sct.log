@@ -1,0 +1,2 @@
+"neg-address.jazz", line 6 (2-18):
+speculative constant type checker: p +64u (64u) 8 *64u s has type #secret but should be at most #public

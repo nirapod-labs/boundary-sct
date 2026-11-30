@@ -1,0 +1,347 @@
+From 90c3e3ffa42f3da75080d4c50ce6e72c093fe0be Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 18:30:08 +0600
+Subject: [PATCH 1/8] Add a structure checker for export functions
+
+boundary_check.v defines check_export p jmpi_ret is_fence allow_poppc fn
+cap, a boolean function on the assembly program. It checks export fn and
+every function that fn reaches by CALL or JAL:
+- Every jump stays in its function, and every jump or branch targets a
+  label that an instruction of the body follows.
+- Every call goes to the entry label of a non-export function of lower
+  height in the call graph, so there is no recursion, and its return
+  label follows it.
+- fn has height at most cap.
+- Only subroutines return, by POPPC or by JMPI on an argument that
+  jmpi_ret accepts. No other JMPI and no SysCall occur.
+- The body of fn ends with a fence. is_fence holds on it, and it is an
+  operation with no inputs, no outputs and a semantics that succeeds.
+- Every Jcc has its label, and the label domain is small.
+This file holds the definitions only. Their soundness proof lies outside
+this tree and is about these definitions. boundary_check_params groups
+the three architecture parameters.
+
+In x86_boundary_check.v, LFENCE is the fence, no JMPI is a return, and
+POPPC is allowed. x86_lfence_is_fence_at proves by computation that
+LFENCE passes the fence test. x86_is_fence_at_LFENCE proves that only
+LFENCE with no arguments passes it.
+
+In armv8a_boundary_check.v, ISB is the fence. It is the second of the
+two instructions DSB SY; ISB that -clear-regs-fence emits. JMPI (Reg R30)
+is the return, and POPPC is rejected. armv8a_isb_is_fence_at proves that
+ISB with any options passes the fence test. armv8a_is_fence_at_ISB
+proves that only ISB with no arguments passes it.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/_CoqProject                      |   3 +
+ proofs/compiler/armv8a_boundary_check.v |  44 ++++++
+ proofs/compiler/boundary_check.v        | 177 ++++++++++++++++++++++++
+ proofs/compiler/x86_boundary_check.v    |  35 +++++
+ 4 files changed, 259 insertions(+)
+ create mode 100644 proofs/compiler/armv8a_boundary_check.v
+ create mode 100644 proofs/compiler/boundary_check.v
+ create mode 100644 proofs/compiler/x86_boundary_check.v
+
+diff --git a/proofs/_CoqProject b/proofs/_CoqProject
+index b8520b49..aa1d8112 100644
+--- a/proofs/_CoqProject
++++ b/proofs/_CoqProject
+@@ -70,6 +70,7 @@ compiler/arm_stack_zeroization.v
+ compiler/arm_stack_zeroization_proof.v
+ compiler/arm.v
+ compiler/armv8a.v
++compiler/armv8a_boundary_check.v
+ compiler/armv8a_clear_registers_proof.v
+ compiler/armv8a_decl.v
+ compiler/armv8a_extra.v
+@@ -89,6 +90,7 @@ compiler/array_copy.v
+ compiler/array_copy_proof.v
+ compiler/array_init.v
+ compiler/array_init_proof.v
++compiler/boundary_check.v
+ compiler/clear_registers.v
+ compiler/clear_registers_proof.v
+ compiler/compiler_util.v
+@@ -164,6 +166,7 @@ compiler/unrolling_proof.v
+ compiler/wint_int.v
+ compiler/wint_word.v
+ compiler/wint_word_proof.v
++compiler/x86_boundary_check.v
+ compiler/x86_clear_registers_proof.v
+ compiler/x86_decl.v
+ compiler/x86_extra.v
+diff --git a/proofs/compiler/armv8a_boundary_check.v b/proofs/compiler/armv8a_boundary_check.v
+new file mode 100644
+index 00000000..72f8d3c4
+--- /dev/null
++++ b/proofs/compiler/armv8a_boundary_check.v
+@@ -0,0 +1,44 @@
++(* ARMv8-A parameters of the boundary checker of boundary_check.v. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool eqtype seq.
++Require Import utils arch_decl boundary_check.
++Require Import armv8a_decl armv8a_instr_decl armv8a.
++
++(* ISB is the speculation barrier. Under -clear-regs-fence, register clearing
++   ends every export with two instructions, DSB SY then ISB, by
++   [armv8a_clear_registers_cmd] in armv8a_params.v. ISB comes last. For
++   the checker, DSB is an ordinary instruction. *)
++Definition armv8a_is_fence
++    (ai : @asm_i_r _ _ _ _ _ _ _ armv8a_op_decl) : bool :=
++  if ai is AsmOp (ARMv8A_op ISB _) _ then true else false.
++
++(* A subroutine returns with JMPI (Reg R30), printed as ret, since the call
++   style is ByReg, return address in R30. The checker rejects any other JMPI. *)
++Definition armv8a_jmpi_ret (a : @asm_arg _ _ _ _ _ armv8a_decl) : bool :=
++  a == Reg R30.
++
++(* POPPC never occurs on ARMv8-A. A subroutine that keeps its return
++   address on the stack reloads it into R30 and returns with JMPI. The
++   checker rejects POPPC. *)
++Definition armv8a_bcparams : @boundary_check_params _ _ _ _ _ _ armv8a :=
++  {|
++    bcp_jmpi_ret := armv8a_jmpi_ret;
++    bcp_is_fence := armv8a_is_fence;
++    bcp_allow_poppc := false;
++  |}.
++
++(* ISB, with any options, passes the checker's fence test: no inputs, no
++   outputs, a semantics that succeeds. Register clearing emits it with
++   [default_opts]. *)
++Lemma armv8a_isb_is_fence_at opts :
++  is_fence_at (asm_d := armv8a) armv8a_is_fence (AsmOp (ARMv8A_op ISB opts) [::]) = true.
++Proof. by []. Qed.
++
++Lemma armv8a_is_fence_at_ISB ai :
++  is_fence_at (asm_d := armv8a) armv8a_is_fence ai ->
++  exists opts, ai = AsmOp (ARMv8A_op ISB opts) [::].
++Proof.
++  rewrite /is_fence_at; case: ai => // -[] mn opts args /andP [].
++  case: mn => // _ /and5P [_ Hk _ _ _].
++  by case: args Hk => // _; exists opts.
++Qed.
+diff --git a/proofs/compiler/boundary_check.v b/proofs/compiler/boundary_check.v
+new file mode 100644
+index 00000000..35a54e02
+--- /dev/null
++++ b/proofs/compiler/boundary_check.v
+@@ -0,0 +1,177 @@
++(* A structure checker for export functions of an assembly program.
++
++   [check_export p jmpi_ret is_fence allow_poppc fn cap] checks the code of
++   export [fn] of [p] and of every function that [fn] reaches by CALL or JAL.
++   If it returns true, then:
++   - Every jump stays in its function, and every jump or branch targets a
++     label of its function that an instruction of the body follows.
++   - Every call goes to the entry label of a non-export function of lower
++     height in the call graph, so there is no recursion, and returns to the
++     label after the call.
++   - [fn] has height at most [cap] in the call graph.
++   - Only subroutines return, by POPPC or by JMPI on an argument that
++     [jmpi_ret] accepts. No other indirect jump and no SysCall occur.
++   - The body of [fn] ends with a speculation barrier, by [is_fence_at].
++   - Every Jcc of [p] has its label, and [p] has a small label domain,
++     [small_dom].
++   Its soundness theorem, proved outside this tree about these definitions,
++   states that these conditions give the structural hypotheses of a
++   speculative constant-time theorem at the boundary of the export.
++
++   Architecture parameters:
++   - [jmpi_ret] is the argument of the JMPI that the printer emits as a
++     return. It is [Reg R30] on ARMv8-A, and x86-64 has none.
++   - [is_fence] is the speculation barrier, LFENCE on x86-64 and ISB on ARMv8-A.
++   - [allow_poppc] allows POPPC, true on x86-64 and false on ARMv8-A.
++   x86_boundary_check.v and armv8a_boundary_check.v give their values.
++
++   jasminc -check-boundary <cap> runs [check_export] on every export after
++   assembly generation. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat eqtype seq.
++From Stdlib Require Import ZArith.
++Require Import utils oseq word var memory_model low_memory label arch_decl
++  arch_sem values.
++
++Set Implicit Arguments.
++Unset Strict Implicit.
++Unset Printing Implicit Defensive.
++
++Section PARAMS.
++
++Context `{asm_d : asm}.
++
++Record boundary_check_params := {
++  bcp_jmpi_ret : asm_arg -> bool;
++  bcp_is_fence : asm_i_r -> bool;
++  bcp_allow_poppc : bool;
++}.
++
++End PARAMS.
++
++Section CHECK.
++
++Context `{asm_d : asm}.
++
++Variable p : asm_prog.
++Variable jmpi_ret : asm_arg -> bool.
++Variable is_fence : asm_i_r -> bool.
++Variable allow_poppc : bool.
++
++Local Notation funs := (asm_funcs p).
++Local Notation labels := (label_in_asm_prog p).
++
++(* ---- Fence -------------------------------------------------------------- *)
++
++(* Descriptor of an operation with no inputs, no outputs and a semantics
++   that succeeds. Its assembly step only moves to the next instruction.
++   LFENCE and ISB satisfy it. *)
++Definition fence_desc_ok (o : asm_op_t') (args : asm_args) : bool :=
++  let d := instr_desc_op o in
++  [&& id_valid d, check_i_args_kinds (id_args_kinds d) args,
++      size (id_in d) == 0, size (id_out d) == 0
++    & is_ok (values.app_sopn _ (id_semi (sm := partial) d) [::])].
++
++Definition is_fence_at (ai : asm_i_r) : bool :=
++  is_fence ai && (if ai is AsmOp o args then fence_desc_ok o args else false).
++
++(* ---- Call graph ---------------------------------------------------------- *)
++
++Definition call_fun (ai : asm_i) : option funname :=
++  match asmi_i ai with
++  | CALL (g, _) | JAL _ (g, _) => Some g
++  | _ => None
++  end.
++
++Definition callees (f : funname) : seq funname :=
++  if get_fundef funs f is Some fd then pmap call_fun (asm_fd_body fd) else [::].
++
++Fixpoint grow (k : nat) (acc : seq funname) : seq funname :=
++  if k is k'.+1 then grow k' (undup (acc ++ flatten (map callees acc))) else acc.
++
++(* Functions reachable from [fn] by CALL/JAL, [fn] first. Soundness does
++   not need this list to be the exact closure. The checker checks that every
++   call target is in it. *)
++Definition reach (fn : funname) : seq funname :=
++  fn :: [seq g <- grow (size funs) [:: fn] | g != fn].
++
++(* Heights in the call graph, indexed like [R]. A function without calls has
++   height 0, and a caller is above its callees. The checker checks that
++   height decreases at every call, which rejects recursion. *)
++Definition hstep (R : seq funname) (h : seq nat) : seq nat :=
++  [seq (if callees f is [::] then 0
++        else (foldr maxn 0 [seq nth 0 h (seq.index g R) | g <- callees f]).+1) | f <- R].
++
++Definition heights (R : seq funname) : seq nat := ssrnat.iter (size R) (hstep R) (nseq (size R) 0).
++
++(* ---- Checks on one instruction ------------------------------------------- *)
++
++Section INSTR.
++
++Variables (R : seq funname) (H : seq nat) (fn f : funname) (c : asm_code).
++
++Definition hof (g : funname) : nat := nth 0 H (seq.index g R).
++
++(* A local label followed by an instruction. A jump target stays in the
++   body, so never in the tail or at the exit. *)
++Definition local_ok (lbl : label) : bool :=
++  if find_label lbl c is Ok j then j.+1 < size c else false.
++
++(* Return site of a call at [i], an external LABEL, the first with its name
++   in the function, in the label domain. *)
++Definition ret_site_ok (i : nat) : bool :=
++  if onth c i.+1 is Some ai then
++    if asmi_i ai is LABEL ExternalLabel l then
++      (if find_label l c is Ok j then j == i.+1 else false) && ((f, l) \in labels)
++    else false
++  else false.
++
++(* A subroutine's entry label, the first instruction of a function that is
++   not an export and has an instruction after it. *)
++Definition callee_ok (g : funname) (lbl : label) : bool :=
++  if get_fundef funs g is Some gd then
++    [&& ~~ asm_fd_export gd, 1 < size (asm_fd_body gd)
++      & if find_label lbl (asm_fd_body gd) is Ok j then j == 0 else false]
++  else false.
++
++Definition check_instr (i : nat) (ai : asm_i_r) : bool :=
++  let next := i.+1 < size c in
++  match ai with
++  | JMP (g, lbl) => (g == f) && local_ok lbl
++  | Jcc lbl _ => next && local_ok lbl
++  | JMPI arg => jmpi_ret arg && (f != fn)
++  | POPPC => allow_poppc && (f != fn)
++  | CALL (g, lbl) | JAL _ (g, lbl) =>
++      [&& next, ret_site_ok i, g \in R, g != fn, callee_ok g lbl & hof g < hof f]
++  | SysCall _ => false
++  | _ => if is_fence_at ai then next || ((f == fn) && (i.+1 == size c)) else next
++  end.
++
++End INSTR.
++
++Definition check_body R H fn f (c : asm_code) : bool :=
++  all (fun i => if onth c i is Some ai then check_instr R H fn f c i (asmi_i ai) else true)
++      (iota 0 (size c)).
++
++Definition check_fun R H fn (f : funname) : bool :=
++  if get_fundef funs f is Some fd then
++    ((f == fn) || ~~ asm_fd_export fd) && check_body R H fn f (asm_fd_body fd)
++  else false.
++
++Definition labels_okb : bool :=
++  all (fun fe => all (fun ai => if asmi_i ai is Jcc lbl _ then is_ok (find_label lbl (asm_fd_body fe.2))
++                                else true) (asm_fd_body fe.2)) funs.
++
++Definition last_fence (c : asm_code) : bool :=
++  if onth c (size c).-1 is Some ai then is_fence_at (asmi_i ai) else false.
++
++(* ---- Checker ------------------------------------------------------------- *)
++Definition check_export (fn : funname) (cap : nat) : bool :=
++  let R := reach fn in
++  let H := heights R in
++  if get_fundef funs fn is Some fd then
++    [&& asm_fd_export fd, last_fence (asm_fd_body fd), nth 0 H 0 <= cap,
++        all (check_fun R H fn) R, labels_okb & small_dom labels]
++  else false.
++
++End CHECK.
+diff --git a/proofs/compiler/x86_boundary_check.v b/proofs/compiler/x86_boundary_check.v
+new file mode 100644
+index 00000000..c4f659f1
+--- /dev/null
++++ b/proofs/compiler/x86_boundary_check.v
+@@ -0,0 +1,35 @@
++(* x86-64 parameters of the boundary checker of boundary_check.v. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool eqtype seq.
++Require Import utils arch_decl boundary_check.
++Require Import x86_decl x86_instr_decl x86.
++
++(* LFENCE is the speculation barrier. Under -clear-regs-fence, register
++   clearing ends every export with it, by [x86_clear_fence] in x86_params.v. *)
++Definition x86_is_fence (ai : @asm_i_r _ _ _ _ _ _ _ x86_op_decl) : bool :=
++  if ai is AsmOp LFENCE _ then true else false.
++
++(* x86-64 calls with CALL and returns with POPPC, in call style StackDirect,
++   so no JMPI is a return. *)
++Definition x86_jmpi_ret (_ : @asm_arg _ _ _ _ _ x86_decl) : bool := false.
++
++Definition x86_bcparams : @boundary_check_params _ _ _ _ _ _ x86 :=
++  {|
++    bcp_jmpi_ret := x86_jmpi_ret;
++    bcp_is_fence := x86_is_fence;
++    bcp_allow_poppc := true;
++  |}.
++
++(* LFENCE, as register clearing emits it, passes the checker's fence test:
++   no inputs, no outputs, a semantics that succeeds. *)
++Lemma x86_lfence_is_fence_at :
++  is_fence_at (asm_d := x86) x86_is_fence (AsmOp LFENCE [::]) = true.
++Proof. by vm_compute. Qed.
++
++Lemma x86_is_fence_at_LFENCE ai :
++  is_fence_at (asm_d := x86) x86_is_fence ai -> ai = AsmOp LFENCE [::].
++Proof.
++  rewrite /is_fence_at; case: ai => // o args /andP [].
++  case: o => // _ /and5P [_ Hk _ _ _].
++  by case: args Hk.
++Qed.

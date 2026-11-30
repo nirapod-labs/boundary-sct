@@ -1,0 +1,43 @@
+From 3b99b0d818b0e3d64b7680542ad2abed878a1c55 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Mon, 23 Nov 2026 22:07:23 +0600
+Subject: [PATCH 03/10] State the cleared-registers fact as a separate lemma
+
+clear_registers_exportcall_cleared states that at the return of an
+export compiled with the pass, cleared registers are zero and flags have
+their fixed values, for runs whose source run does not fail.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/compiler/clear_registers_proof.v | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/proofs/compiler/clear_registers_proof.v b/proofs/compiler/clear_registers_proof.v
+index 6b1091e1..5d7eb310 100644
+--- a/proofs/compiler/clear_registers_proof.v
++++ b/proofs/compiler/clear_registers_proof.v
+@@ -543,6 +543,24 @@ Proof using hcrparams.
+   exact: (eq_ex_disjoint_eq_on heqvm' hres).
+ Qed.
+ 
++(* At the return of an export compiled with the pass, every register that the
++   pass clears holds 0 on its full width and every flag has its fixed value.
++   As for the whole compiler, this holds for runs of the compiled program
++   whose source run does not fail. *)
++Lemma clear_registers_exportcall_cleared lp lp' fn lfd :
++  clear_registers_lprog lp = ok lp' ->
++  get_fundef lp.(lp_funcs) fn = Some lfd ->
++  wkequiv_io
++    (fun s1 s2 => s1 = s2)
++    (ilsem_exportcall lp fn)
++    (ilsem_exportcall lp' fn)
++    (fun _ _ _ s2' => cr_cleared lp fn lfd (evm s2')).
++Proof using hcrparams.
++  move=> hcrlp hlfd s1 s2 heq.
++  apply: xrutt_facts.xrutt_weaken (iclear_registers_lprogP hcrlp hlfd heq) => //.
++  by move=> ?? [].
++Qed.
++
+ End ITREE.
+ 
+ End CLEAR_REGISTERS.

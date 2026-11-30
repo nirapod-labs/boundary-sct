@@ -1,0 +1,102 @@
+## assembly (sha256, from gen-libjade-mmx.sh)
+28241e88a41ff0604750f6f53ef39ae794b7f13abe60b2be42147dd920127d98  mldsa65.base.s
+4cd510fe065f31587c212fc380d6463c934e06e10e61cac4706105610798c13d  mldsa65.cr.s
+b4f2e7b183a612a19e1558ef10496dd646846f324e19bc7f676cb30cbd2b7f3b  mldsa65.cr0.s
+5315937cb3eb5fc64f0edf7a66941cfb9d25869b7f04014bf61beed66d070349  mldsa65.crf.s
+981bb67b0cbd94b5df3adfa38e8f2cba13d8474546bcd4fc3efc3c647afa37c0  mldsa65.crf0.s
+18dbc9c7328915242ca5a381cd55b01737116be9decdc9ad84dfe24e5905a46f  mlkem768.base.s
+065b2b51dbc67aa191fb892bbd0203d68e9d62ce3c52b71c0809007e722711ce  mlkem768.cr.s
+0cbdf7ab8aa885bc8df31009e459e8a5c57780fd37d1706452e458c8f2d42bfd  mlkem768.cr0.s
+3db7c24b2d4943d7944c6662bd9474e59dea6898947051e03325a3fcc5942562  mlkem768.crf.s
+901ea2e3eaf56710e86eeb51f3c91eb789e1ae762f2237cf67ba1131e23361a0  mlkem768.crf0.s
+
+## (b) x87 ABI test (FTW via FNSTENV, abridged tag via FXSAVE)
+### base
+no call                    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000000  ret=0   x87 mode
+ctl_leak (must show)       FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 ...x....  ret=0   MMX mode, no EMMS
+ctl_clean (must be 0)      FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 keypair_derand    FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mlkem768 enc_derand        FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mlkem768 dec               FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mldsa65 keygen             FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xx...  ret=-384069728 MMX mode, no EMMS
+mldsa65 sign               FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xxxx.  ret=0   MMX mode, no EMMS
+mlkem768 check_pk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 check_sk          FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mldsa65 verify             FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xxxx.  ret=0   MMX mode, no EMMS
+x87_abi: 8 exports, 7 not in x87 mode
+### cr0
+no call                    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000000  ret=0   x87 mode
+ctl_leak (must show)       FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 ...x....  ret=0   MMX mode, no EMMS
+ctl_clean (must be 0)      FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 keypair_derand    FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mlkem768 enc_derand        FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mlkem768 dec               FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mldsa65 keygen             FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xx...  ret=0   MMX mode, no EMMS
+mldsa65 sign               FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xxxx.  ret=0   MMX mode, no EMMS
+mlkem768 check_pk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 check_sk          FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xxx0x...  ret=0   MMX mode, no EMMS
+mldsa65 verify             FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 xx0xxxx.  ret=0   MMX mode, no EMMS
+x87_abi: 8 exports, 7 not in x87 mode
+### cr
+no call                    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000000  ret=0   x87 mode
+ctl_leak (must show)       FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 ...x....  ret=0   MMX mode, no EMMS
+ctl_clean (must be 0)      FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 keypair_derand    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mlkem768 enc_derand        FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mlkem768 dec               FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 keygen             FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 sign               FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 0000000.  ret=0   x87 mode
+mlkem768 check_pk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 check_sk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 verify             FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 0000000.  ret=0   x87 mode
+x87_abi: 8 exports, 0 not in x87 mode
+### crf
+no call                    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000000  ret=0   x87 mode
+ctl_leak (must show)       FTW=aaaa abridged=ff  1.5L*3.0L = -nan   mm0-7 ...x....  ret=0   MMX mode, no EMMS
+ctl_clean (must be 0)      FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 keypair_derand    FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mlkem768 enc_derand        FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mlkem768 dec               FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 keygen             FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 sign               FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 0000000.  ret=0   x87 mode
+mlkem768 check_pk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 ........  ret=0   x87 mode
+mlkem768 check_sk          FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 00000...  ret=0   x87 mode
+mldsa65 verify             FTW=ffff abridged=00  1.5L*3.0L = 4.5    mm0-7 0000000.  ret=0   x87 mode
+x87_abi: 8 exports, 0 not in x87 mode
+
+## (c) residue
+# formosa-libjade from source, base; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+mlkem768 keypair_derand    gpr  3 [ r8 r9 r11 ]  vec 60 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 13832 B  output-matches 32  nondet 0
+mlkem768 enc_derand        gpr  0 [ ]  vec 38 words [ zmm0 zmm4 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 18024 B  output-matches 10  nondet 0
+mlkem768 dec               gpr  5 [ rcx rdx r8 r9 r11 ]  vec 42 words [ zmm0 zmm1 zmm3 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 19080 B  output-matches 4  nondet 0
+mldsa65 keygen             gpr  2 [ r9 r11 ]  vec 50 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 62536 B  output-matches 0  nondet 0
+mldsa65 sign               gpr  0 [ ]  vec 42 words [ zmm1 zmm3 zmm4^ zmm6 zmm7 zmm8 zmm9 zmm10^ zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 118056 B  output-matches 0  nondet 0
+# formosa-libjade from source, cr; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+mlkem768 keypair_derand    gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 13832 B  output-matches 0  nondet 0
+mlkem768 enc_derand        gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 18024 B  output-matches 0  nondet 0
+mlkem768 dec               gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 19080 B  output-matches 0  nondet 0
+mldsa65 keygen             gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 62536 B  output-matches 0  nondet 0
+mldsa65 sign               gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 118056 B  output-matches 0  nondet 0
+# formosa-libjade from source, crf; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+mlkem768 keypair_derand    gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 13832 B  output-matches 0  nondet 0
+mlkem768 enc_derand        gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 18024 B  output-matches 0  nondet 0
+mlkem768 dec               gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 19080 B  output-matches 0  nondet 0
+mldsa65 keygen             gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 62536 B  output-matches 0  nondet 0
+mldsa65 sign               gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched 118056 B  output-matches 0  nondet 0
+
+## (d) output equivalence (base vs cr, crf, cr0, crf0)
+RETURN-REGISTER mldsa65 keygen secret A variant __cr: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret A variant __crf: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret A variant __cr0: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret A variant __crf0: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret B variant __cr: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret B variant __crf: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret B variant __cr0: 0x61195e6600a0 vs 0
+RETURN-REGISTER mldsa65 keygen secret B variant __crf0: 0x61195e6600a0 vs 0
+equiv: 40 comparisons, 0 with different outputs, 8 with a different return register

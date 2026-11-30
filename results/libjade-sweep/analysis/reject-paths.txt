@@ -1,0 +1,86 @@
+# reject_paths.py on the nine exports that mmx_mode.py finds in both modes; LINE=taken|fall forces the reject branch found by the witness to its accepting side
+# reject_paths.py: e77c18d060ee1d62b17048b2cefa41fb46858889998e284bb0d87fd18916207c
+$ reject_paths.py mlkem512.base.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py mlkem512.base.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand 2100=taken
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand	2100=taken	MMX
+$ reject_paths.py mlkem768.base.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py mlkem768.base.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand 2881=taken
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	2881=taken	MMX
+$ reject_paths.py mlkem1024.base.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py mlkem1024.base.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand 4189=taken
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand	4189=taken	MMX
+$ reject_paths.py mldsa44.base.s ml_dsa_44_sign
+mldsa44.base.s	ml_dsa_44_sign	-	MMX x87
+$ reject_paths.py mldsa44.base.s ml_dsa_44_sign 75=taken
+mldsa44.base.s	ml_dsa_44_sign	75=taken	MMX
+$ reject_paths.py mldsa44.base.s ml_dsa_44_verify
+mldsa44.base.s	ml_dsa_44_verify	-	MMX x87
+$ reject_paths.py mldsa44.base.s ml_dsa_44_verify 26=taken
+mldsa44.base.s	ml_dsa_44_verify	26=taken	MMX x87
+$ reject_paths.py mldsa44.base.s ml_dsa_44_verify 26=taken 528=fall
+mldsa44.base.s	ml_dsa_44_verify	26=taken 528=fall	MMX
+$ reject_paths.py mldsa65.base.s ml_dsa_65_sign
+mldsa65.base.s	ml_dsa_65_sign	-	MMX x87
+$ reject_paths.py mldsa65.base.s ml_dsa_65_sign 75=taken
+mldsa65.base.s	ml_dsa_65_sign	75=taken	MMX
+$ reject_paths.py mldsa65.base.s ml_dsa_65_verify
+mldsa65.base.s	ml_dsa_65_verify	-	MMX x87
+$ reject_paths.py mldsa65.base.s ml_dsa_65_verify 26=taken
+mldsa65.base.s	ml_dsa_65_verify	26=taken	MMX x87
+$ reject_paths.py mldsa65.base.s ml_dsa_65_verify 26=taken 578=fall
+mldsa65.base.s	ml_dsa_65_verify	26=taken 578=fall	MMX
+$ reject_paths.py mldsa87.base.s ml_dsa_87_sign
+mldsa87.base.s	ml_dsa_87_sign	-	MMX x87
+$ reject_paths.py mldsa87.base.s ml_dsa_87_sign 75=taken
+mldsa87.base.s	ml_dsa_87_sign	75=taken	MMX
+$ reject_paths.py mldsa87.base.s ml_dsa_87_verify
+mldsa87.base.s	ml_dsa_87_verify	-	MMX x87
+$ reject_paths.py mldsa87.base.s ml_dsa_87_verify 26=taken
+mldsa87.base.s	ml_dsa_87_verify	26=taken	MMX x87
+$ reject_paths.py mldsa87.base.s ml_dsa_87_verify 26=taken 678=fall
+mldsa87.base.s	ml_dsa_87_verify	26=taken 678=fall	MMX
+$ reject_paths.py asm/mlkem/avx2/mlkem512_avx2_sct.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand
+asm/mlkem/avx2/mlkem512_avx2_sct.s	jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py asm/mlkem/avx2/mlkem512_avx2_sct.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand 2097=taken
+asm/mlkem/avx2/mlkem512_avx2_sct.s	jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand	2097=taken	MMX
+$ reject_paths.py asm/mlkem/avx2/mlkem768_avx2_sct.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand
+asm/mlkem/avx2/mlkem768_avx2_sct.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py asm/mlkem/avx2/mlkem768_avx2_sct.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand 2878=taken
+asm/mlkem/avx2/mlkem768_avx2_sct.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	2878=taken	MMX
+$ reject_paths.py asm/mlkem/avx2/mlkem1024_avx2_sct.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand
+asm/mlkem/avx2/mlkem1024_avx2_sct.s	jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand	-	MMX x87
+$ reject_paths.py asm/mlkem/avx2/mlkem1024_avx2_sct.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand 4186=taken
+asm/mlkem/avx2/mlkem1024_avx2_sct.s	jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand	4186=taken	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa44_avx2_sct.s ml_dsa_44_sign
+asm/mldsa/avx2/mldsa44_avx2_sct.s	ml_dsa_44_sign	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa44_avx2_sct.s ml_dsa_44_sign 74=taken
+asm/mldsa/avx2/mldsa44_avx2_sct.s	ml_dsa_44_sign	74=taken	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa44_avx2_sct.s ml_dsa_44_verify
+asm/mldsa/avx2/mldsa44_avx2_sct.s	ml_dsa_44_verify	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa44_avx2_sct.s ml_dsa_44_verify 26=taken
+asm/mldsa/avx2/mldsa44_avx2_sct.s	ml_dsa_44_verify	26=taken	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa44_avx2_sct.s ml_dsa_44_verify 26=taken 523=fall
+asm/mldsa/avx2/mldsa44_avx2_sct.s	ml_dsa_44_verify	26=taken 523=fall	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa65_avx2_sct.s ml_dsa_65_sign
+asm/mldsa/avx2/mldsa65_avx2_sct.s	ml_dsa_65_sign	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa65_avx2_sct.s ml_dsa_65_sign 74=taken
+asm/mldsa/avx2/mldsa65_avx2_sct.s	ml_dsa_65_sign	74=taken	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa65_avx2_sct.s ml_dsa_65_verify
+asm/mldsa/avx2/mldsa65_avx2_sct.s	ml_dsa_65_verify	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa65_avx2_sct.s ml_dsa_65_verify 26=taken
+asm/mldsa/avx2/mldsa65_avx2_sct.s	ml_dsa_65_verify	26=taken	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa65_avx2_sct.s ml_dsa_65_verify 26=taken 573=fall
+asm/mldsa/avx2/mldsa65_avx2_sct.s	ml_dsa_65_verify	26=taken 573=fall	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa87_avx2_sct.s ml_dsa_87_sign
+asm/mldsa/avx2/mldsa87_avx2_sct.s	ml_dsa_87_sign	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa87_avx2_sct.s ml_dsa_87_sign 74=taken
+asm/mldsa/avx2/mldsa87_avx2_sct.s	ml_dsa_87_sign	74=taken	MMX
+$ reject_paths.py asm/mldsa/avx2/mldsa87_avx2_sct.s ml_dsa_87_verify
+asm/mldsa/avx2/mldsa87_avx2_sct.s	ml_dsa_87_verify	-	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa87_avx2_sct.s ml_dsa_87_verify 26=taken
+asm/mldsa/avx2/mldsa87_avx2_sct.s	ml_dsa_87_verify	26=taken	MMX x87
+$ reject_paths.py asm/mldsa/avx2/mldsa87_avx2_sct.s ml_dsa_87_verify 26=taken 673=fall
+asm/mldsa/avx2/mldsa87_avx2_sct.s	ml_dsa_87_verify	26=taken 673=fall	MMX

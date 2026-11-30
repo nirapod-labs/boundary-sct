@@ -1,0 +1,2 @@
+"$SHA2/src/aarch64/sha2/sha256_compress.jinc", line 81 (10-19):
+typing error: unknown primitive: "VADD_4u32"

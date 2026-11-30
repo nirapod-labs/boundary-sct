@@ -1,0 +1,18 @@
+date: 2026-11-27T04:32:24Z
+host: Darwin 27.0.0 arm64
+== upstream: 1a54c9292f4d, tree 3f404dda835de8931ee1663ef243f41590c56ac6
+   built in 413 s
+== old: 29333f98be41, tree 6134991e2ff1ee7a1c674e0a3564baa5b7769ed6
+   built in 355 s
+== boundary: ccea46362036, tree 3fc8c6d1e73bd3db789d6c0ec9578f1e04619219
+   built in 352 s
+== pin: 87a265eccd7e, tree cfd72699bdbfbbbb5fbff8ac1253f2b804afbbae
+   built in 445 s
+== simd: 230f2c261e88, tree bdd54ba817c339d617783b9893375ccf10255470
+   built in 439 s
+== sha256
+cf20b6248d44c4dd3211ebf26b27c0cadefab31bfe148068a4af536aa89a8b52  jasminc-boundary
+11c25605016f3d77de91a74a80cf2addf90a8e88b4f6c227079435d82552ecfa  jasminc-old
+dc7e6430bb8ab227df7ba57d8669b9c0a71a0be00ac78640989b40c73cae9c0f  jasminc-pin
+888123164becb4825889fda8356d33f9e0f7731d697cd401e700634a591f8b3f  jasminc-simd
+137e6def32d51cc7679381184bf092a3eda8c36b7c1a08e5226916c0fa1ef875  jasminc-upstream

@@ -1,0 +1,7 @@
+/* Security types:
+modmsf jz_pubkey_combine_get : #transient * #transient ->
+                   #secret
+                   output corruption: #transient
+ constraints:
+
+*/

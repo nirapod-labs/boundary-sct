@@ -1,0 +1,3 @@
+check-boundary: ml_dsa_44_verify PASS (depth 4, cap 16)
+check-boundary: ml_dsa_44_sign PASS (depth 4, cap 16)
+check-boundary: ml_dsa_44_keygen PASS (depth 3, cap 16)

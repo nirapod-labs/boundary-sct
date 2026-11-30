@@ -1,0 +1,21 @@
+# generation: $JASMIN_S12/compiler/_build/default/entry/jasminc.exe (Jasmin b3b90d4177041a86d860661e2488cec48917de44, status '0' changed), sha256 0f78a6c59fe042c6ffd67e4c52d54bd32ee9ca377095a23699d66d05e0d511aa
+generation: 50 s
+ctl: built
+secp: built
+sha2: built
+libjade: built
+25390747936090554301040b41985a774b39f7ad84ddd73070369543d4c3e4b0  ctl.clear-regs-fence.s
+4cd1d5f4fdaf53aa614fd24a1d6fcc8ec13eb2a985861de46381817a67a2cd47  ctl.clear-regs.s
+e2c3f42c99741cb35e79feb7d3bd5460e7092f7480795d031ce2aedff2ead1a6  ctl.none.s
+fbf61b5fca895e72eb6c33d5057233a61330a75c4b8d7f05d5cd09988a912d85  mldsa65.clear-regs-fence.s
+9824bf8d2ffeedb659418d28bb396cce405182a303c2b3852c20ee1bc81151b2  mldsa65.clear-regs.s
+b39074e1768f0d1c01cb5a2d65df5040ef2aa71be575f4d24456b8b753a16a68  mldsa65.none.s
+a5a2b2af5248f4e983a8b2030e929977fb61fcad62163ce4645f1814fdf9db57  mlkem768.clear-regs-fence.s
+6bcafe82b827559acba7c2490064175e79b60dc41ce9072401870d3d485e1d64  mlkem768.clear-regs.s
+2802433eecd66cd40d343eb21a40d58b45ddbde0b5390da158cc0c96cf82e84a  mlkem768.none.s
+95de048bd8bf55bf7e3243526d473a4297da0b4006be41806fdac491d8cc7ac7  secp.clear-regs-fence.s
+551740b639dba5312c204d25d340016ce7d0290253842e9d52074ab765466d01  secp.clear-regs.s
+a20ca1828aee91aa3a66bb81acd2430ecf90419a7bb1f5249874fbda695ce3ed  secp.none.s
+cd62bd999cb4d1e663b0eacf71b0e4de11a3f69fc3b372f0a7edfe35df60cd51  sha2.clear-regs-fence.s
+a16ef5b2c07847d8c61f52840a1a99489999673585c2659091be5508b7610ea0  sha2.clear-regs.s
+edf09a4894a0429c197e2ec2fce39674118473a5a603c0ac46c66df605d866cb  sha2.none.s

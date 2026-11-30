@@ -1,0 +1,27 @@
+# Exit sequence of jz_seckey_verify in secp.clear-regs-fence.s (ARMv8-A), lines 8670 to 8692
+# of the file whose sha256 is listed in the .env records:
+# 4edc55d1c8516775555c78da28f74b60230e3f277509f86049996f5062cd99ea  aarch64/secp.clear-regs-fence.s
+# Command: sed -n '8670,8692p' secp.clear-regs-fence.s
+	eor 	x0, x0, #1
+	mov 	x1, #0
+	mov 	x2, #0
+	mov 	x3, #0
+	mov 	x4, #0
+	mov 	x5, #0
+	mov 	x6, #0
+	mov 	x7, #0
+	mov 	x8, #0
+	mov 	x9, #0
+	mov 	x10, #0
+	mov 	x11, #0
+	mov 	x12, #0
+	mov 	x13, #0
+	mov 	x14, #0
+	mov 	x15, #0
+	mov 	x16, #0
+	mov 	x17, #0
+	cmp 	x1, x1
+	dsb sy
+	isb
+	ldr 	x30, [sp], #16
+	ret

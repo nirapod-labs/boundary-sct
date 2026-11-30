@@ -1,0 +1,2 @@
+"$SECP/src/jasmin/aarch64/scalar.jinc", line 609 (30-31):
+speculative constant type checker: r has type #[ptr = transient, val = { n = ?9284, s = secret}] but should be at most #public

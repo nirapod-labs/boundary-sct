@@ -1,0 +1,13 @@
+// Control program for jasminc -check-boundary (run.sh) and ../cost.
+// f: an export with two levels of internal calls (call depth 2).
+// k: an export that calls #randombytes, a SysCall, which the checker
+//    rejects by design.
+fn g(reg u64 x) -> reg u64 { x += 2; return x; }
+fn h(reg u64 x) -> reg u64 { x = g(x); x += x; return x; }
+export fn f(reg u64 x) -> reg u64 { x += 1; x = h(x); return x; }
+export fn k(reg u64 x) -> reg u64 {
+  stack u8[8] b;
+  b = #randombytes(b);
+  x = b[:u64 0];
+  return x;
+}

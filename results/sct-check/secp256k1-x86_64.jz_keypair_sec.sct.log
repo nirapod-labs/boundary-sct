@@ -1,0 +1,7 @@
+/* Security types:
+modmsf jz_keypair_sec : #transient * #transient ->
+                   #public
+                   output corruption: #transient
+ constraints:
+
+*/

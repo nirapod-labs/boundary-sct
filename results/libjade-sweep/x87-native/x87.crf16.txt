@@ -1,0 +1,52 @@
+control   ctl_mmx         must be MMX            ret=-               FTW=aaaa abridged=ff 1.5L*3.0L=-nan  mm0-7 ...x....  MMX mode
+control   ctl_emms        must be x87            ret=-               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ...x....  x87 mode
+control   ctl_none        must be x87            ret=-               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem512  keypair_derand  valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  enc_derand      valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  dec             valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  check_pk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem512  check_sk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  enc_derand      pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  check_pk        pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem512  dec             sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem512  check_sk        sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  keypair_derand  valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  enc_derand      valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  dec             valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  check_pk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem768  check_sk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  enc_derand      pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  check_pk        pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem768  dec             sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem768  check_sk        sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 keypair_derand  valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 enc_derand      valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 dec             valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 check_pk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem1024 check_sk        valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 enc_derand      pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 check_pk        pk fails modulus       ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 ........  x87 mode
+mlkem1024 dec             sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mlkem1024 check_sk        sk fails hash          ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mldsa44   keygen          valid                  ret=-               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mldsa44   sign            valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa44   verify          valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa44   sign            context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa44   verify          context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa44   verify          wrong challenge        ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa44   verify          malformed              ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   keygen          valid                  ret=-               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mldsa65   sign            valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   verify          valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   sign            context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   verify          context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   verify          wrong challenge        ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa65   verify          malformed              ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   keygen          valid                  ret=-               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 00000...  x87 mode
+mldsa87   sign            valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   verify          valid                  ret=0               FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   sign            context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   verify          context 256 bytes      ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   verify          wrong challenge        ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+mldsa87   verify          malformed              ret=-1              FTW=ffff abridged=00 1.5L*3.0L=4.5   mm0-7 0000000.  x87 mode
+x87_all: 48 calls, 0 in MMX mode, 0 unexpected results

@@ -1,0 +1,1231 @@
+From 77e0cf430b49462669e919e4158bba5ac158f14b Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 16:57:34 +0600
+Subject: [PATCH 10/10] Clear MMX registers that an export may write, then run
+ EMMS
+
+In clear_registers.v, add the parameter crp_regs_if_written, the
+registers to clear only in exports whose code, or code of a local
+function that they reach by call or goto, may write them. cr_written
+decides this by a syntactic analysis of the linear program, in which an
+undefined function or another export counts as writing all of them.
+cleared_regs depends on the program and the function. The pass checks
+that the appended command calls no function and writes no such register
+that it does not clear.
+
+On x86-64, crp_regs_if_written holds the MMX registers. When one is
+cleared, the command ends with movq r64 -> mm for each of them, a MOVX
+from the first cleared general-purpose register, then EMMS. Both come
+before the comparison and the optional LFENCE. An export that writes no
+MMX register gets neither. ARMv8-A has no such register.
+
+Proofs:
+- clear_registers_proof.v has cr_cmd_specI_tl, by which the tail of the
+  command may clear registers too, and cr_cmd_spec_subset. By
+  cleared_regs_ext, the analysis depends only on the number of functions
+  and on the writes and calls of each one. By
+  cleared_regs_clear_registers, every register cleared in the compiled
+  function is one that the pass clears.
+- x86_clear_registers_proof.v covers moves to MMX registers, and the
+  tail with EMMS.
+- In it_compiler_proof.v, cleared_regs_tunnel shows that tunneling keeps
+  the cleared registers. ideal_regs takes the list of cleared extra
+  registers and states that they are 0 at the assembly level.
+  it_compile_prog_to_asm_ideal_regsP gives it for cleared_written fn,
+  the list computed on the assembled linear program.
+
+Print Assumptions it_compile_prog_to_asm_ideal_regsP gives the 27
+axioms of it_compile_prog_to_asmP.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ changes/01-feature/clear-registers.md       |  14 +-
+ proofs/compiler/armv8a_params.v             |   1 +
+ proofs/compiler/clear_registers.v           | 130 ++++++++-
+ proofs/compiler/clear_registers_proof.v     | 275 +++++++++++++++++---
+ proofs/compiler/it_compiler_proof.v         | 125 +++++++--
+ proofs/compiler/x86_clear_registers_proof.v | 183 +++++++++++--
+ proofs/compiler/x86_params.v                |  57 +++-
+ 7 files changed, 680 insertions(+), 105 deletions(-)
+
+diff --git a/changes/01-feature/clear-registers.md b/changes/01-feature/clear-registers.md
+index 86edce8d..11e5bd7f 100644
+--- a/changes/01-feature/clear-registers.md
++++ b/changes/01-feature/clear-registers.md
+@@ -5,8 +5,12 @@
+   on x86-64 and `DSB SY; ISB` on ARMv8-A. On x86-64, the pass clears
+   general-purpose registers and `XMM0`-`XMM15`, with `vpxor` on the whole
+   `YMM` register, which needs AVX2. Under the Windows calling convention, it
+-  keeps the callee-saved `RDI`, `RSI` and `XMM6`-`XMM15`. On ARMv8-A, it
+-  clears `X0`-`X17`. The pass is proved correct, and the lemma
+-  `it_compile_prog_to_asm_ideal_regsP` states that at the return of the
+-  compiled assembly export, cleared registers are zero and flags have their
+-  fixed values. ARM Cortex-M and RISC-V reject both options.
++  keeps the callee-saved `RDI`, `RSI` and `XMM6`-`XMM15`. It also clears the
++  MMX registers that the code of the export, or of a function it calls, may
++  write, for instance with `#spill_to_mmx`, then runs `EMMS`, since the
++  System V ABI requires x87 mode at the return of a function. An export that
++  writes no MMX register gets neither. On ARMv8-A, it clears `X0`-`X17`. The
++  pass is proved correct, and the lemma `it_compile_prog_to_asm_ideal_regsP`
++  states that at the return of the compiled assembly export, cleared
++  registers, MMX registers included, are zero and flags have their fixed
++  values. ARM Cortex-M and RISC-V reject both options.
+diff --git a/proofs/compiler/armv8a_params.v b/proofs/compiler/armv8a_params.v
+index 2e6f8993..a375d0b2 100644
+--- a/proofs/compiler/armv8a_params.v
++++ b/proofs/compiler/armv8a_params.v
+@@ -459,6 +459,7 @@ Definition armv8a_clear_registers_cmd
+ Definition armv8a_crparams : clear_registers_params :=
+   {|
+     crp_regs := armv8a_clear_regs;
++    crp_regs_if_written := [::];
+     crp_flags := armv8a_clear_flags;
+     crp_cmd := armv8a_clear_registers_cmd;
+   |}.
+diff --git a/proofs/compiler/clear_registers.v b/proofs/compiler/clear_registers.v
+index fe78502e..09f3ecb3 100644
+--- a/proofs/compiler/clear_registers.v
++++ b/proofs/compiler/clear_registers.v
+@@ -9,16 +9,20 @@
+    Parameters:
+    - [crp_regs] lists registers to consider. The pass removes callee-saved
+      registers, the stack pointer and result registers.
++   - [crp_regs_if_written]: registers to consider only if the code of the
++     export, or of a function it calls, may write them (MMX registers on
++     x86-64), with the same removals;
+    - [crp_flags] lists flags and their values after the command, for the
+      proof.
+    - [crp_cmd : clear_registers_strategy -> seq var -> cexec (lcmd * Sv.t)]
+      gives linear code that clears a given list of registers, and the set of
+      variables that it writes. *)
+ 
+-From mathcomp Require Import ssreflect ssrfun ssrbool seq eqtype.
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat seq eqtype.
+ 
+ Require Import
+   expr
++  fexpr
+   linear
+   utils.
+ Require Import compiler_util linear_util.
+@@ -63,6 +67,9 @@ Record clear_registers_params {asm_op : Type} {asmop : asmOp asm_op} :=
+   {
+     crp_regs : seq var;
+       (* registers to clear unless callee-saved or results *)
++    crp_regs_if_written : seq var;
++      (* registers to clear, under the same condition, only if code of the
++         export or of a function it calls may write them *)
+     crp_flags : seq (var * bool);
+       (* flags and their values after the command *)
+     crp_cmd :
+@@ -77,10 +84,89 @@ Definition clear_registers_unsupported {asm_op : Type} {asmop : asmOp asm_op}
+   : clear_registers_params :=
+   {|
+     crp_regs := [::];
++    crp_regs_if_written := [::];
+     crp_flags := [::];
+     crp_cmd := fun _ _ => Error E.not_supported;
+   |}.
+ 
++(* -------------------------------------------------------------------- *)
++(* Registers that an export's code may write. *)
++
++Section WRITTEN.
++
++Context
++  {pd: PointerData}
++  {asm_op : Type} {asmop: asmOp asm_op}
++  {ovmi : one_varmap_info}.
++
++(* Variables that [i] writes as a destination. A system call is C code. It
++   destroys registers, by [syscall_kill], but leaves no value of Jasmin code
++   in them, so only its results count. *)
++Definition linstr_written (i : linstr_r) : Sv.t :=
++  match i with
++  | Lopn xs _ _ =>
++      foldr (fun x s => if x is LLvar y then Sv.add (v_var y) s else s) Sv.empty xs
++  | Lsyscall o => sv_of_list id (syscall_sig o).(scs_vout)
++  | Lcall (Some ra) _ => Sv.singleton (v_var ra)
++  | LstoreLabel x _ => Sv.singleton x
++  | _ => Sv.empty
++  end.
++
++Definition lcmd_written (c : lcmd) : Sv.t :=
++  foldr (fun i s => Sv.union (linstr_written (li_i i)) s) Sv.empty c.
++
++(* Functions that [c] calls or jumps to. An indirect jump, [Ligoto], is a
++   return to the caller, whose code is already taken into account. *)
++Definition lcmd_callees (c : lcmd) : seq funname :=
++  pmap
++    (fun i =>
++       match li_i i with
++       | Lcall _ (f, _) | Lgoto (f, _) => Some f
++       | _ => None
++       end)
++    c.
++
++Context (unknown : Sv.t) (lp : lprog) (root : funname).
++
++(* Functions whose code is taken into account: [root] and local functions.
++   The front end inlines an export called from Jasmin code, so no call
++   reaches one. A reached export would count as unknown code. *)
++Definition cr_known (f : funname) : bool :=
++  if get_fundef lp.(lp_funcs) f is Some fd then (f == root) || ~~ lfd_export fd
++  else false.
++
++Definition cr_callees (f : funname) : seq funname :=
++  if cr_known f then
++    if get_fundef lp.(lp_funcs) f is Some fd then lcmd_callees fd.(lfd_body)
++    else [::]
++  else [::].
++
++(* Functions reachable from [fs] in at most [n] steps. [n] is the number of
++   functions, enough to reach every function reachable from [root]. *)
++Fixpoint cr_reach_aux (n : nat) (fs : seq funname) : seq funname :=
++  if n is S m then
++    let gs := undup (fs ++ flatten (map cr_callees fs)) in
++    if size gs == size fs then fs else cr_reach_aux m gs
++  else fs.
++
++Definition cr_reach : seq funname :=
++  cr_reach_aux (S (size lp.(lp_funcs))) [:: root].
++
++(* Variables that the code of [f] may write. Unknown code may write any
++   register of [unknown]. *)
++Definition cr_fn_written (f : funname) : Sv.t :=
++  if cr_known f then
++    if get_fundef lp.(lp_funcs) f is Some fd then lcmd_written fd.(lfd_body)
++    else unknown
++  else unknown.
++
++(* Variables that the code of [root], or of a function it calls, may
++   write. *)
++Definition cr_written : Sv.t :=
++  foldr (fun f s => Sv.union (cr_fn_written f) s) Sv.empty cr_reach.
++
++End WRITTEN.
++
+ Section CLEAR_REGISTERS.
+ 
+ Context
+@@ -94,28 +180,54 @@ Context
+ Definition cr_kept (rspn : Ident.ident) (lfd : lfundef) : Sv.t :=
+   Sv.add (vid rspn) (Sv.union callee_saved (sv_of_list v_var lfd.(lfd_res))).
+ 
+-Definition cleared_regs (rspn : Ident.ident) (lfd : lfundef) : seq var :=
+-  [seq x <- crp_regs crparams | ~~ Sv.mem x (cr_kept rspn lfd) ].
++(* Registers of [crp_regs_if_written] that the pass clears in [fn], those
++   that its code, or code of a function it calls, may write. *)
++Definition cleared_written_regs (lp : lprog) (fn : funname) (lfd : lfundef)
++  : seq var :=
++  let w :=
++    cr_written (sv_of_list id (crp_regs_if_written crparams)) lp fn
++  in
++  [seq x <- crp_regs_if_written crparams
++     | Sv.mem x w && ~~ Sv.mem x (cr_kept lp.(lp_rsp) lfd) ].
++
++Definition cleared_regs (lp : lprog) (fn : funname) (lfd : lfundef) : seq var :=
++  [seq x <- crp_regs crparams | ~~ Sv.mem x (cr_kept lp.(lp_rsp) lfd) ]
++  ++ cleared_written_regs lp fn lfd.
+ 
+-Definition clear_registers_lfd_body rspn lfd crs : cexec lfundef :=
+-  Let: (cmd, vars) := crp_cmd crparams crs (cleared_regs rspn lfd) in
++Definition clear_registers_lfd_body lp fn lfd crs : cexec lfundef :=
++  let xs := cleared_regs lp fn lfd in
++  Let: (cmd, vars) := crp_cmd crparams crs xs in
+   Let _ :=
+-    assert (disjoint vars (cr_kept rspn lfd))
++    assert (disjoint vars (cr_kept lp.(lp_rsp) lfd))
+            (E.error
+              (pp_box
+                [:: pp_s "The register clearing code modified registers that";
+                    pp_s "should be unchanged per the calling conventions"]))
+   in
++  (* The command must leave the analysis of [lp] unchanged. *)
++  Let _ :=
++    assert (nilp (lcmd_callees cmd))
++           (E.error (pp_s "The register clearing code calls a function"))
++  in
++  Let _ :=
++    assert
++      (all (fun x => ~~ Sv.mem x (lcmd_written cmd) || (x \in xs))
++         (crp_regs_if_written crparams))
++      (E.error
++        (pp_box
++          [:: pp_s "The register clearing code writes registers that";
++              pp_s "it does not clear"]))
++  in
+   ok (map_lfundef (fun c => c ++ cmd) lfd).
+ 
+-Definition clear_registers_lfd rspn fn (lfd : lfundef) : cexec lfundef :=
++Definition clear_registers_lfd lp fn (lfd : lfundef) : cexec lfundef :=
+   if crs_of_fn fn is Some crs then
+-    if lfd_export lfd then clear_registers_lfd_body rspn lfd crs
++    if lfd_export lfd then clear_registers_lfd_body lp fn lfd crs
+     else ok lfd
+   else ok lfd.
+ 
+ Definition clear_registers_lprog (lp : lprog) : cexec lprog :=
+-  Let lp_funs := map_cflprog_name (clear_registers_lfd lp.(lp_rsp)) lp.(lp_funcs) in
++  Let lp_funs := map_cflprog_name (clear_registers_lfd lp) lp.(lp_funcs) in
+   ok
+     {|
+       lp_rip := lp_rip lp;
+diff --git a/proofs/compiler/clear_registers_proof.v b/proofs/compiler/clear_registers_proof.v
+index 86aeaf41..53c29723 100644
+--- a/proofs/compiler/clear_registers_proof.v
++++ b/proofs/compiler/clear_registers_proof.v
+@@ -51,6 +51,107 @@ Proof.
+   by rewrite Vm.setP_eq (hty f1 b1) // in_cons eqxx.
+ Qed.
+ 
++(* -------------------------------------------------------------------- *)
++(* Facts on the analysis of registers that an export may write. *)
++
++Section WRITTEN.
++
++Context
++  {asm_op : Type} {asmop : asmOp asm_op}
++  {ovmi : one_varmap_info}.
++
++Lemma lcmd_written_cat c1 c2 :
++  Sv.Equal (lcmd_written (c1 ++ c2))
++    (Sv.union (lcmd_written c1) (lcmd_written c2)).
++Proof.
++  rewrite /lcmd_written; elim: c1 => [|i c1 ih] /=; first by SvD.fsetdec.
++  by move: ih; SvD.fsetdec.
++Qed.
++
++Lemma lcmd_callees_cat c1 c2 :
++  lcmd_callees (c1 ++ c2) = lcmd_callees c1 ++ lcmd_callees c2.
++Proof. by rewrite /lcmd_callees pmap_cat. Qed.
++
++Lemma cr_writtenP unknown lp root x :
++  Sv.In x (cr_written unknown lp root) <->
++  exists2 f, f \in cr_reach lp root & Sv.In x (cr_fn_written unknown lp root f).
++Proof.
++  rewrite /cr_written; elim: (cr_reach lp root) => [|f fs ih] /=.
++  + split; last by case.
++    by move=> h; exfalso; SvD.fsetdec.
++  rewrite Sv.union_spec ih; split.
++  + case=> [h | [g hg h]].
++    * by exists f => //; rewrite mem_head.
++    by exists g => //; rewrite in_cons hg orbT.
++  case=> g; rewrite in_cons => /orP [/eqP -> | hg] h; first by left.
++  by right; exists g.
++Qed.
++
++Lemma cr_reach_ext lp1 lp2 root :
++  size lp1.(lp_funcs) = size lp2.(lp_funcs) ->
++  cr_callees lp1 root =1 cr_callees lp2 root ->
++  cr_reach lp1 root = cr_reach lp2 root.
++Proof.
++  move=> hsz hc; rewrite /cr_reach hsz.
++  elim: (size _).+1 [:: root] => [//|n ih] fs /=.
++  by rewrite (eq_map hc); case: eqP => // _; apply: ih.
++Qed.
++
++Section EXT.
++
++Context (lp1 lp2 : lprog) (root : funname).
++
++Hypothesis hsize : size lp1.(lp_funcs) = size lp2.(lp_funcs).
++
++Hypothesis hinfo : forall f,
++  match get_fundef lp1.(lp_funcs) f, get_fundef lp2.(lp_funcs) f with
++  | Some fd1, Some fd2 =>
++      [/\ lfd_export fd1 = lfd_export fd2
++        , lcmd_callees fd1.(lfd_body) = lcmd_callees fd2.(lfd_body)
++        & lcmd_written fd1.(lfd_body) = lcmd_written fd2.(lfd_body) ]
++  | None, None => True
++  | _, _ => False
++  end.
++
++Lemma cr_known_ext f : cr_known lp1 root f = cr_known lp2 root f.
++Proof using hinfo.
++  rewrite /cr_known; move: (hinfo f).
++  by case: get_fundef => [fd1|]; case: get_fundef => [fd2|] //= [-> _ _].
++Qed.
++
++Lemma cr_callees_ext : cr_callees lp1 root =1 cr_callees lp2 root.
++Proof using hinfo.
++  move=> f; rewrite /cr_callees cr_known_ext; case: (cr_known lp2 root f) => //.
++  move: (hinfo f).
++  by case: get_fundef => [fd1|]; case: get_fundef => [fd2|] //= [_ -> _].
++Qed.
++
++Lemma cr_written_ext unknown :
++  cr_written unknown lp1 root = cr_written unknown lp2 root.
++Proof using hsize hinfo.
++  rewrite /cr_written (cr_reach_ext hsize cr_callees_ext).
++  elim: (cr_reach lp2 root) => //= f fs ->.
++  congr Sv.union.
++  rewrite /cr_fn_written cr_known_ext; case: (cr_known lp2 root f) => //.
++  move: (hinfo f).
++  by case: get_fundef => [fd1|]; case: get_fundef => [fd2|] //= [_ _ ->].
++Qed.
++
++Context {pd : PointerData}.
++
++Lemma cleared_regs_ext crp lfd1 lfd2 :
++  lp1.(lp_rsp) = lp2.(lp_rsp) ->
++  lfd1.(lfd_res) = lfd2.(lfd_res) ->
++  cleared_regs crp lp1 root lfd1 = cleared_regs crp lp2 root lfd2.
++Proof using hsize hinfo.
++  move=> hrsp hres.
++  by rewrite /cleared_regs /cleared_written_regs /cr_kept hrsp hres cr_written_ext.
++Qed.
++
++End EXT.
++
++End WRITTEN.
++
+ Section WITH_PARAMS.
+ 
+ Context
+@@ -80,6 +181,16 @@ Definition cr_cmd_spec (xs : seq var) (flags : seq (var * bool)) cmd vars : Prop
+       & forall f b, (f, b) \in flags -> vm'.[f] = Vbool b
+     ].
+ 
++Lemma cr_cmd_spec_subset xs ys flags cmd vars :
++  {subset xs <= ys} ->
++  cr_cmd_spec ys flags cmd vars ->
++  cr_cmd_spec xs flags cmd vars.
++Proof.
++  move=> hsub h lp fn lc hlin ls hfn hpc.
++  have [vm' [hsem heq hcl hflags]] := h lp fn lc hlin ls hfn hpc.
++  by exists vm'; split => // x /hsub; apply: hcl.
++Qed.
++
+ Definition is_not_label (i : linstr_r) : bool :=
+   if i is Llabel _ _ then false else true.
+ 
+@@ -171,7 +282,7 @@ Proof.
+   move=> y; rewrite in_cons => /orP [/eqP -> // | ]; exact: hfl2.
+ Qed.
+ 
+-Lemma cr_cmd_specI xs flags cs tl vars :
++Lemma cr_cmd_specI_tl xs ys flags cs tl vars :
+   cr_zero_spec ->
+   mapM zero xs = ok cs ->
+   (forall lp fn lc ls,
+@@ -181,10 +292,11 @@ Lemma cr_cmd_specI xs flags cs tl vars :
+      (forall x, x \in xs -> cleared (lvm ls) x) ->
+      exists vm',
+        [/\ lsem_n lp (endpc lp fn) ls (setpc (lset_vm ls vm') (size lc + size tl))
+-         , lvm ls =[\ fl ] vm'
++         , lvm ls =[\ Sv.union (sv_of_list id ys) fl ] vm'
++         , forall y, y \in ys -> cleared vm' y
+          & forall f b, (f, b) \in flags -> vm'.[f] = Vbool b ]) ->
+-  Sv.Subset (Sv.union (sv_of_list id xs) fl) vars ->
+-  cr_cmd_spec xs flags (map (MkLI dummy_instr_info) (cs ++ tl)) vars.
++  Sv.Subset (Sv.union (sv_of_list id (xs ++ ys)) fl) vars ->
++  cr_cmd_spec (xs ++ ys) flags (map (MkLI dummy_instr_info) (cs ++ tl)) vars.
+ Proof.
+   move=> hzero his htl hsub lp fn lc.
+   rewrite map_cat => hlin ls hfn hpc.
+@@ -194,22 +306,54 @@ Proof.
+     is_linear_of lp fn
+       ((lc ++ map (MkLI dummy_instr_info) cs) ++ map (MkLI dummy_instr_info) tl).
+   + by rewrite -catA.
+-  have [|vm2 [hsem2 heq2 hflags]] :=
++  have [|vm2 [hsem2 heq2 hys2 hflags]] :=
+     htl lp fn _ (setpc (lset_vm ls vm1) (size lc + size cs)) hlin2 hfn _ hxs1.
+   + by rewrite /= size_cat size_map.
++  have hxs : Sv.Subset (sv_of_list id xs) (sv_of_list id (xs ++ ys)).
++  + by move=> x /sv_of_listP hx; apply/sv_of_listP; rewrite map_cat mem_cat hx.
++  have hys : Sv.Subset (sv_of_list id ys) (sv_of_list id (xs ++ ys)).
++  + move=> x /sv_of_listP hx; apply/sv_of_listP.
++    by rewrite map_cat mem_cat hx orbT.
+   exists vm2; split.
+   + apply: (lsem_n_trans hsem1).
+     by move: hsem2; rewrite /= !size_cat !size_map addnA.
+   + apply: (eq_exT (vm2 := vm1)).
+-    * by apply: eq_exI heq1.
++    * by apply: eq_exI heq1; SvD.fsetdec.
+     by apply: eq_exI heq2; SvD.fsetdec.
+-  + move=> x hx; rewrite /cleared -(heq2 x (hfl1 x hx)).
+-    exact: hxs1.
++  + move=> x; rewrite mem_cat => /orP [hx | hy]; last exact: hys2.
++    case hxy: (x \in ys); first exact: hys2.
++    rewrite /cleared -(heq2 x); first exact: hxs1.
++    move=> /Sv.union_spec [/sv_of_listP | ]; first by rewrite map_id hxy.
++    exact: hfl1 x hx.
+   exact: hflags.
+ Qed.
+ 
++Lemma cr_cmd_specI xs flags cs tl vars :
++  cr_zero_spec ->
++  mapM zero xs = ok cs ->
++  (forall lp fn lc ls,
++     is_linear_of lp fn (lc ++ map (MkLI dummy_instr_info) tl) ->
++     lfn ls = fn ->
++     lpc ls = size lc ->
++     (forall x, x \in xs -> cleared (lvm ls) x) ->
++     exists vm',
++       [/\ lsem_n lp (endpc lp fn) ls (setpc (lset_vm ls vm') (size lc + size tl))
++         , lvm ls =[\ fl ] vm'
++         & forall f b, (f, b) \in flags -> vm'.[f] = Vbool b ]) ->
++  Sv.Subset (Sv.union (sv_of_list id xs) fl) vars ->
++  cr_cmd_spec xs flags (map (MkLI dummy_instr_info) (cs ++ tl)) vars.
++Proof.
++  move=> hzero his htl hsub.
++  rewrite -(cats0 xs).
++  apply: (cr_cmd_specI_tl hzero his); last by rewrite cats0.
++  move=> lp fn lc ls hlin hfn hpc hxs.
++  have [vm' [hsem heq hflags]] := htl lp fn lc ls hlin hfn hpc hxs.
++  by exists vm'; split => //; apply: eq_exI heq; SvD.fsetdec.
++Qed.
++
+ End CMD.
+ 
++
+ Section CLEAR_REGISTERS.
+ 
+ Context
+@@ -235,7 +379,7 @@ Lemma clear_registers_lprog_get_fundef_aux lp lp' fn :
+   clear_registers_lprog lp = ok lp' ->
+   if get_fundef lp.(lp_funcs) fn is Some lfd then
+     exists2 lfd',
+-      clear_registers_lfd lp.(lp_rsp) fn lfd = ok lfd' &
++      clear_registers_lfd lp fn lfd = ok lfd' &
+       get_fundef lp'.(lp_funcs) fn = Some lfd'
+   else get_fundef lp'.(lp_funcs) fn = None.
+ Proof.
+@@ -247,19 +391,22 @@ Lemma clear_registers_lprog_get_fundef lp lp' fn lfd :
+   clear_registers_lprog lp = ok lp' ->
+   get_fundef lp.(lp_funcs) fn = Some lfd ->
+   exists2 lfd',
+-    clear_registers_lfd lp.(lp_rsp) fn lfd = ok lfd' &
++    clear_registers_lfd lp fn lfd = ok lfd' &
+     get_fundef lp'.(lp_funcs) fn = Some lfd'.
+ Proof. by move=> /(clear_registers_lprog_get_fundef_aux fn) /[swap] ->. Qed.
+ 
+ (* The pass leaves [lfd] unchanged, or appends a command to its body. *)
+-Lemma clear_registers_lfdE rspn fn lfd lfd' :
+-  clear_registers_lfd rspn fn lfd = ok lfd' ->
++Lemma clear_registers_lfdE lp fn lfd lfd' :
++  clear_registers_lfd lp fn lfd = ok lfd' ->
+   lfd' = lfd /\ (crs_of_fn fn = None \/ ~~ lfd_export lfd) \/
+   exists crs cmd vars,
+     [/\ crs_of_fn fn = Some crs
+       , lfd_export lfd
+-      , crp_cmd crs (cleared_regs crparams rspn lfd) = ok (cmd, vars)
+-      , disjoint vars (cr_kept rspn lfd)
++      , crp_cmd crs (cleared_regs crparams lp fn lfd) = ok (cmd, vars)
++      , disjoint vars (cr_kept lp.(lp_rsp) lfd)
++      , nilp (lcmd_callees cmd)
++      , (forall x, x \in crp_regs_if_written crparams ->
++           Sv.In x (lcmd_written cmd) -> x \in cleared_regs crparams lp fn lfd)
+       & lfd' = map_lfundef (cat^~ cmd) lfd ].
+ Proof.
+   rewrite /clear_registers.clear_registers_lfd.
+@@ -267,12 +414,14 @@ Proof.
+   case hexp: lfd_export; last by move=> [<-]; left; auto.
+   rewrite /clear_registers_lfd_body.
+   t_xrbindP=> -[cmd vars] hcmd.
+-  t_xrbindP=> hdisj <-.
+-  by right; exists crs, cmd, vars; split.
++  t_xrbindP=> hdisj hnil hwr <-.
++  right; exists crs, cmd, vars; split => //.
++  move=> x hx /Sv_memP hw.
++  by move/allP: hwr => /(_ x hx); rewrite hw.
+ Qed.
+ 
+-Lemma clear_registers_lfd_invariants rspn fn lfd lfd' :
+-  clear_registers_lfd rspn fn lfd = ok lfd' ->
++Lemma clear_registers_lfd_invariants lp fn lfd lfd' :
++  clear_registers_lfd lp fn lfd = ok lfd' ->
+   [/\ lfd_info lfd = lfd_info lfd'
+     , lfd_align lfd = lfd_align lfd'
+     , lfd_tyin lfd = lfd_tyin lfd'
+@@ -284,21 +433,89 @@ Lemma clear_registers_lfd_invariants rspn fn lfd lfd' :
+     , lfd_stk_max lfd = lfd_stk_max lfd'
+     & lfd_frame_size lfd = lfd_frame_size lfd'
+     /\ lfd_align_args lfd = lfd_align_args lfd'].
+-Proof. by move=> /clear_registers_lfdE [[-> _] | [crs [cmd [vars [_ _ _ _ ->]]]]]. Qed.
++Proof. by move=> /clear_registers_lfdE [[-> _] | [crs [cmd [vars [_ _ _ _ _ _ ->]]]]]. Qed.
+ 
+-Lemma clear_registers_lfd_cat rspn fn lfd lfd' :
+-  clear_registers_lfd rspn fn lfd = ok lfd' ->
++Lemma clear_registers_lfd_cat lp fn lfd lfd' :
++  clear_registers_lfd lp fn lfd = ok lfd' ->
+   exists cmd,
+     [/\ label_in_lcmd cmd = [::]
+       & lfd' = map_lfundef (cat^~ cmd) lfd ].
+ Proof using hcrparams.
+-  move=> /clear_registers_lfdE [[-> _] | [crs [cmd [vars [_ _ hcmd _ ->]]]]].
++  move=> /clear_registers_lfdE [[-> _] | [crs [cmd [vars [_ _ hcmd _ _ _ ->]]]]].
+   + exists [::]; split => //.
+     by case: lfd => > /=; rewrite /map_lfundef /= cats0.
+   exists cmd; split => //.
+   exact/label_in_lcmd_not_label/(hcrparams.(hcrp_cmd_no_lbl) hcmd).
+ Qed.
+ 
++(* The pass adds nothing to the analysis result, except in the command it
++   appends to an export, which writes only registers that it clears. So every
++   register cleared in the compiled function is one that the pass clears. *)
++Lemma cleared_regs_clear_registers lp lp' fn lfd lfd' :
++  clear_registers_lprog lp = ok lp' ->
++  get_fundef lp.(lp_funcs) fn = Some lfd ->
++  get_fundef lp'.(lp_funcs) fn = Some lfd' ->
++  {subset cleared_regs crparams lp' fn lfd' <= cleared_regs crparams lp fn lfd}.
++Proof.
++  move=> hcrlp hlfd hlfd'.
++  have [lfd'' hcr] := clear_registers_lprog_get_fundef hcrlp hlfd.
++  rewrite hlfd' => -[?]; subst lfd''.
++  have [_ hrsp _] := clear_registers_lprog_invariants hcrlp.
++  have [_ _ _ _ _ hres _ _ _ _] := clear_registers_lfd_invariants hcr.
++  have hkept : cr_kept lp'.(lp_rsp) lfd' = cr_kept lp.(lp_rsp) lfd.
++  + by rewrite /cr_kept -hrsp -hres.
++  have hget g :
++    match get_fundef lp.(lp_funcs) g, get_fundef lp'.(lp_funcs) g return Prop with
++    | Some fd, Some fd' => clear_registers_lfd lp g fd = ok fd'
++    | None, None => True
++    | _, _ => False
++    end.
++  + have := clear_registers_lprog_get_fundef_aux g hcrlp.
++    case: (get_fundef lp.(lp_funcs) g) => [fd [fd' hcrg ->] | ->] //=.
++  have hknown g : cr_known lp' fn g = cr_known lp fn g.
++  + rewrite /cr_known; move: (hget g).
++    case: (get_fundef lp.(lp_funcs) g) => [fd|];
++      case: (get_fundef lp'.(lp_funcs) g) => [fd'|] //=.
++    by move=> /clear_registers_lfd_invariants [_ _ _ _ _ _ -> _ _ _].
++  have hcallees : cr_callees lp' fn =1 cr_callees lp fn.
++  + move=> g; rewrite /cr_callees hknown; case: (cr_known lp fn g) => //.
++    move: (hget g).
++    case: (get_fundef lp.(lp_funcs) g) => [fd|];
++      case: (get_fundef lp'.(lp_funcs) g) => [fd'|] //=.
++    move=> /clear_registers_lfdE
++      [[-> _] // | [crs [cmd [vars [_ _ _ _ /nilP hnil _ ->]]]]] /=.
++    by rewrite lcmd_callees_cat hnil cats0.
++  have hsize : size lp'.(lp_funcs) = size lp.(lp_funcs).
++  + move: hcrlp; rewrite /clear_registers.clear_registers_lprog.
++    by t_xrbindP=> funs hfuns <- /=; rewrite (size_mapM hfuns).
++  have hreach := cr_reach_ext hsize hcallees.
++  move=> x; rewrite {1}/cleared_regs mem_cat => /orP [hs | ].
++  + by rewrite /cleared_regs mem_cat -hkept hs.
++  rewrite /cleared_written_regs mem_filter.
++  move=> /andP [/andP [/Sv_memP hw hnk] hx].
++  have /cr_writtenP [g hg hwg] := hw.
++  rewrite hreach in hg.
++  have [hgx | //] :
++    Sv.In x (cr_fn_written (sv_of_list id (crp_regs_if_written crparams)) lp fn g)
++    \/ x \in cleared_regs crparams lp fn lfd.
++  + move: hwg; rewrite /cr_fn_written hknown.
++    case hk: (cr_known lp fn g); last by move=> ?; left.
++    move: (hget g) hk; rewrite /cr_known.
++    case hgf: (get_fundef lp.(lp_funcs) g) => [fd|];
++      case: (get_fundef lp'.(lp_funcs) g) => [fd'|] //= hcrg hk.
++    move: hcrg => /clear_registers_lfdE
++      [[-> _] | [crs [cmd [vars [_ hexpg _ _ _ hwr ->]]]]] /= hw';
++      first by left.
++    move: hw' => /(lcmd_written_cat _ _ x) /Sv.union_spec [h | h]; first by left.
++    right.
++    have /eqP ? : g == fn by move: hk; rewrite hexpg /= orbF.
++    subst g; move: hgf; rewrite hlfd => -[?]; subst fd.
++    exact: hwr x hx h.
++  rewrite /cleared_regs mem_cat; apply/orP; right.
++  rewrite /cleared_written_regs mem_filter -hkept hnk hx !andbT.
++  by apply/Sv_memP/cr_writtenP; exists g.
++Qed.
++
+ Lemma find_instrP lp lp' s i :
+   clear_registers_lprog lp = ok lp' ->
+   find_instr lp s = Some i ->
+@@ -323,8 +540,8 @@ Proof using hcrparams.
+   by rewrite (find_instrP hcrlp hfind).
+ Qed.
+ 
+-Lemma label_in_lcmdP rspn fn lfd lfd' :
+-  clear_registers_lfd rspn fn lfd = ok lfd' ->
++Lemma label_in_lcmdP lp fn lfd lfd' :
++  clear_registers_lfd lp fn lfd = ok lfd' ->
+   label_in_lcmd lfd'.(lfd_body) = label_in_lcmd lfd.(lfd_body).
+ Proof using hcrparams.
+   move=> /clear_registers_lfd_cat [cmd [hnoext ->]] /=.
+@@ -342,8 +559,8 @@ Proof using hcrparams.
+   by t_xrbindP=> _ _ fd' /label_in_lcmdP <- <- lp_funcs' /ih <- <- /=.
+ Qed.
+ 
+-Lemma find_labelP rspn fn lfd lfd' lbl pc :
+-  clear_registers_lfd rspn fn lfd = ok lfd' ->
++Lemma find_labelP lp fn lfd lfd' lbl pc :
++  clear_registers_lfd lp fn lfd = ok lfd' ->
+   find_label lbl lfd.(lfd_body) = ok pc ->
+   find_label lbl lfd'.(lfd_body) = ok pc.
+ Proof using hcrparams.
+@@ -473,7 +690,7 @@ End EXPORT.
+ Definition cr_cleared lp fn lfd (vm : Vm.t) :=
+   crs_of_fn fn <> None ->
+   lfd_export lfd ->
+-  (forall x, x \in cleared_regs crparams lp.(lp_rsp) lfd -> cleared vm x)
++  (forall x, x \in cleared_regs crparams lp fn lfd -> cleared vm x)
+   /\ (forall f b, (f, b) \in crp_flags crparams -> vm.[f] = Vbool b).
+ 
+ Definition cr_post lp fn lfd (s1 s2 s1' s2' : estate) :=
+@@ -497,7 +714,7 @@ Proof using hcrparams.
+   rewrite hlfd' /= 2!bind_ret_l.
+   set s1 := (ls_export_initial (escs s) (emem s) (evm s) fn).
+   have hpre1: s1 = s1 /\ (lfn s1 = fn -> lpc s1 <= size (lfd_body lfd)) by split.
+-  have [[? hnone] | [crs [cmd [vars [hcrs hexport hcmd hdisj ?]]]]] :=
++  have [[? hnone] | [crs [cmd [vars [hcrs hexport hcmd hdisj _ _ ?]]]]] :=
+     clear_registers_lfdE hcr; subst lfd'.
+   + (* Nothing appended. *)
+     apply xrutt_facts.xrutt_bind with (fun _ _ => lfd_export lfd).
+@@ -637,7 +854,7 @@ Proof using hcrparams.
+   move=> hcrlp hlfd.
+   have [lfd' hcr hlfd'] := clear_registers_lprog_get_fundef hcrlp hlfd.
+   rewrite /ilsem_exportcall hlfd' /= bind_ret_l.
+-  have [[? hnone] | [crs [cmd [vars [hcrs hexport hcmd hdisj ?]]]]] :=
++  have [[? hnone] | [crs [cmd [vars [hcrs hexport hcmd hdisj _ _ ?]]]]] :=
+     clear_registers_lfdE hcr; subst lfd'.
+   + apply: core_logics.lutt_weaken (core_logics.lutt_true _) => // s' _ hc hex.
+     by case: hnone => [// | /negP].
+diff --git a/proofs/compiler/it_compiler_proof.v b/proofs/compiler/it_compiler_proof.v
+index 9afe902a..7eaacc41 100644
+--- a/proofs/compiler/it_compiler_proof.v
++++ b/proofs/compiler/it_compiler_proof.v
+@@ -1510,6 +1510,42 @@ exists ptr; split=> //.
+ by rewrite -hmem'.
+ Qed.
+ 
++(* Tunneling changes neither the writes nor the calls of a function, hence
++   not the registers that register clearing clears. *)
++Lemma tunnel_lcmd_written fn c :
++  clear_registers.lcmd_written (tunneling.tunnel_lcmd fn c)
++  = clear_registers.lcmd_written c.
++Proof.
++rewrite /tunneling.tunnel_lcmd /tunneling.tunnel_engine /tunneling.tunnel_head.
++move: (tunneling.tunnel_plan _ _ _) => uf.
++rewrite /clear_registers.lcmd_written; elim: c => //= -[ii i] c ->.
++by case: i => // -[fn' l] /=; case: eqP.
++Qed.
++
++Lemma tunnel_lcmd_callees fn c :
++  clear_registers.lcmd_callees (tunneling.tunnel_lcmd fn c)
++  = clear_registers.lcmd_callees c.
++Proof.
++rewrite /tunneling.tunnel_lcmd /tunneling.tunnel_engine /tunneling.tunnel_head.
++move: (tunneling.tunnel_plan _ _ _) => uf.
++rewrite /clear_registers.lcmd_callees; elim: c => //= -[ii i] c ->.
++by case: i => // -[fn' l] /=; case: eqP.
++Qed.
++
++Lemma cleared_regs_tunnel crp lp fn lfd :
++  clear_registers.cleared_regs crp (tunneling.tunnel_lprog lp) fn
++    (tunneling.tunnel_lfundef fn lfd)
++  = clear_registers.cleared_regs crp lp fn lfd.
++Proof.
++apply: clear_registers_proof.cleared_regs_ext => //.
++- by rewrite /tunneling.tunnel_lprog /= /tunneling.tunnel_funcs size_map.
++move=> f.
++rewrite /tunneling.tunnel_lprog /= /tunneling.tunnel_funcs /get_fundef.
++elim: (lp_funcs lp) => [|[g fd] fs ih] //=.
++case: eqP => //= _.
++by rewrite tunnel_lcmd_callees tunnel_lcmd_written.
++Qed.
++
+ (* Register clearing on the final linear program, after tunneling. Every run
+    of [fn] that returns has its cleared registers at 0 and its flags at
+    their fixed values. It is a property of [tp] alone, for every initial
+@@ -1530,10 +1566,6 @@ rewrite print_linearP => cp ok_cp.
+ rewrite print_linearP => tp' ok_tp.
+ rewrite print_linearP => ?; subst tp'.
+ move=> get_tfd s.
+-have [_ [rsp_cp_tp _]] := [elaborate
+-  it_tunneling_proof.tunnel_program_invariants ok_tp].
+-have [_ rsp_zp_cp _] := [elaborate
+-  clear_registers_proof.clear_registers_lprog_invariants ok_cp].
+ have heq : isem_linear cp fn s ≈ isem_linear tp fn s.
+ - exact: [elaborate tunnel_funcs ok_tp fn s].
+ rewrite -heq /isem_linear.
+@@ -1547,15 +1579,16 @@ case get_zfd: get_fundef => [zfd|]; last first.
+ move=> [cfd ok_cfd get_cfd].
+ have := [elaborate get_fundef_tunnel_program ok_tp get_cfd].
+ rewrite get_tfd => -[?]; subst lfd.
+-have [_ _ _ _ _ res_cfd exp_cfd _ _ _] := [elaborate
++have [_ _ _ _ _ _ exp_cfd _ _ _] := [elaborate
+   clear_registers_proof.clear_registers_lfd_invariants ok_cfd].
+ apply: lutt_weaken (clear_registers_proof.clear_registers_exportcall_cleared_all
+   (wE := with_Error0) (hap_hcrp haparams) s ok_cp get_zfd) => //.
+ move=> s' hcl hcrs hexp.
+ have [hregs hflags] := hcl hcrs (etrans exp_cfd hexp).
+-split=> // x hx; apply: hregs; move: hx.
+-rewrite /clear_registers.cleared_regs /clear_registers.cr_kept /=.
+-by rewrite rsp_zp_cp rsp_cp_tp res_cfd.
++split=> // x hx; apply: hregs.
++apply: (clear_registers_proof.cleared_regs_clear_registers ok_cp get_zfd get_cfd).
++move: ok_tp hx; rewrite /tunneling.tunnel_program; case: ifP => // _ [<-].
++by rewrite cleared_regs_tunnel.
+ Qed.
+ 
+ End BACK_END.
+@@ -1622,16 +1655,22 @@ move: hnb; case: r => //= ?; by rewrite truncate_word_u.
+ Qed.
+ 
+ (* Register state that register clearing, in clear_registers.v, fixes at
+-   the return of an export function [xfd]. Every register of the clear list
+-   [crp_regs] that is neither callee-saved nor a result register of [xfd]
+-   holds 0 on its full width, and every flag of [crp_flags] holds its fixed
+-   value.
+-   - General and vector registers, XMM/YMM on x86-64, are covered.
+-   - MMX registers, [regx], are not. The pass does not clear them, since
+-     writing them switches the x87 unit to MMX mode.
+-   - Callee-saved registers are absent. [iasmsem_exportcall] itself checks
+-     that they hold their initial values at the return. *)
+-Definition ideal_regs (xfd : asm_fundef) (t' : asmmem) : Prop :=
++   the return of an export function [xfd]:
++   - Every register of the clear list [crp_regs] that is neither
++     callee-saved nor a result register of [xfd] holds 0 on its full width.
++     These are general registers and vector registers, XMM/YMM on x86-64.
++   - Every extra register in [xr] holds 0. Extra registers are [regx], MMX
++     on x86-64. [xr] lists the registers of [crp_regs_if_written] that the
++     pass clears, those that the export's code may write according to the
++     syntactic analysis [clear_registers.cleared_written_regs]. This
++     definition does not state that the export leaves the others unchanged.
++   - Every flag of [crp_flags] holds its fixed value.
++   Callee-saved registers are absent. [iasmsem_exportcall] itself checks that
++   they hold their initial values at the return.
++   On x86-64, the pass also executes EMMS after clearing MMX registers, so
++   that the x87 unit is in x87 mode at the return. This model has no x87 tag
++   word, so this fact is not stated here. *)
++Definition ideal_regs (xr : seq var) (xfd : asm_fundef) (t' : asmmem) : Prop :=
+   let crp := ap_crp aparams in
+   let kept r := (r \in callee_saved) || (r \in xfd.(asm_fd_res)) in
+   [/\ forall r : reg_t,
+@@ -1640,6 +1679,7 @@ Definition ideal_regs (xfd : asm_fundef) (t' : asmmem) : Prop :=
+     , forall r : xreg_t,
+         to_var r \in clear_registers.crp_regs crp -> ~~ kept (AXReg r) ->
+         t'.(asm_xreg) r = 0%R
++    , forall r : regx_t, to_var r \in xr -> t'.(asm_regx) r = 0%R
+     & forall (f : rflag_t) b,
+         (to_var f, b) \in clear_registers.crp_flags crp -> t'.(asm_flag) f = Def b ].
+ 
+@@ -1653,9 +1693,10 @@ Lemma lom_eqv_ideal_regs rip_id (lp : lprog) fn lfd xfd ls xm :
+     (clear_registers_info cparams) lp fn lfd (evm ls) ->
+   clear_registers_info cparams fn <> None ->
+   lfd_export lfd ->
+-  ideal_regs xfd xm.
++  ideal_regs (clear_registers.cleared_written_regs (ap_crp aparams) lp fn lfd)
++    xfd xm.
+ Proof.
+-move=> hrsp hres [_ _ _ _ R _ X F] hcl hcrs hexp.
++move=> hrsp hres [_ _ _ _ R RX X F] hcl hcrs hexp.
+ have [hregs hflags] := hcl hcrs hexp.
+ have hkept : forall a,
+     (forall a', var_of_asm_typed_reg a' = var_of_asm_typed_reg a -> a' = a) ->
+@@ -1664,7 +1705,8 @@ have hkept : forall a,
+     clear_registers_proof.cleared (evm ls) (var_of_asm_typed_reg a).
+ - move=> a hinj hin; rewrite negb_or => /andP [hncs hnres].
+   apply: hregs.
+-  rewrite /clear_registers.cleared_regs mem_filter hin andbT.
++  rewrite /clear_registers.cleared_regs mem_cat mem_filter hin andbT.
++  apply/orP; left.
+   have hcs : forall a', a' \in callee_saved ->
+       var_of_asm_typed_reg a' <> var_of_asm_typed_reg a.
+   + by move=> a' ha' /hinj ?; subst a'; rewrite ha' in hncs.
+@@ -1690,6 +1732,11 @@ split.
+     hkept (AXReg r) (fun a' h => to_var_typed_xreg (esym h)) hin hnk.
+   case: hty => ?; subst ws.
+   by have := X r; rewrite hv /= => /word_uincl_eq <-.
++- move=> r hin.
++  have [ws [/= hty hv]] : clear_registers_proof.cleared (evm ls) (to_var r).
++  + by apply: hregs; rewrite /clear_registers.cleared_regs mem_cat hin orbT.
++  case: hty => ?; subst ws.
++  by have := RX r; rewrite hv /= => /word_uincl_eq <-.
+ move=> f b hin.
+ have := F f; rewrite (hflags _ _ hin).
+ by case: (asm_flag xm f) => [b'|] //= ->.
+@@ -1731,6 +1778,16 @@ Definition back_end_to_asm_post fn xfd (s : fstate) (t : asmmem) (s' : fstate) (
+     & zeroized_s fn ms mt mt'
+   ].
+ 
++(* Extra registers that register clearing sets to 0 in [fn], as in
++   [ideal_regs], computed on the linear program that the back end produces
++   from [sp] and assembles. *)
++Definition back_end_cleared_written fn : seq var :=
++  if compiler_back_end aparams cparams entries sp is Ok lp then
++    if get_fundef lp.(lp_funcs) fn is Some lfd then
++      clear_registers.cleared_written_regs (ap_crp aparams) lp fn lfd
++    else [::]
++  else [::].
++
+ (* [back_end_to_asm_post], and [ideal_regs] when register clearing is enabled
+    for [fn]. *)
+ Lemma it_compiler_back_end_to_asm_crP {fn} :
+@@ -1745,7 +1802,8 @@ Lemma it_compiler_back_end_to_asm_crP {fn} :
+           (isem_asm xp fn)
+           (fun s t s' t' =>
+              back_end_to_asm_post fn xfd s t s' t'
+-             /\ (clear_registers_info cparams fn <> None -> ideal_regs xfd t'))
++             /\ (clear_registers_info cparams fn <> None ->
++                 ideal_regs (back_end_cleared_written fn) xfd t'))
+    ].
+ Proof using haparams print_linearP.
+ rewrite /compiler_back_end_to_asm; t_xrbindP=> lp ok_lp ok_xp ok_fn.
+@@ -1825,7 +1883,11 @@ apply: (
+   exact: Meq.
+ - move=> fs ls xm fs' xm' _ [_ Meq] [ls' [hcl [hvals hmm' hscs' hzero]] Meq'].
+   split; last first.
+-  + move=> hcrs; apply: (lom_eqv_ideal_regs _ _ Meq' hcl hcrs lfd_export).
++  + move=> hcrs.
++    have -> : back_end_cleared_written fn
++              = clear_registers.cleared_written_regs (ap_crp aparams) lp fn lfd.
++    * by rewrite /back_end_cleared_written ok_lp /= get_lfd.
++    apply: (lom_eqv_ideal_regs _ _ Meq' hcl hcrs lfd_export).
+     * exact: ok_lp_rsp.
+     by rewrite hxfd.
+   split.
+@@ -1916,6 +1978,15 @@ Definition full_post fn xfd (s : fstate) (t : asmmem) (s' : fstate) (t' : asmmem
+     , List.Forall2 (value_in_mem mt') (take n ress) (take n argt)
+     & values_uincl (drop n ress) rest ].
+ 
++(* Extra registers that register clearing sets to 0 in [fn], as in
++   [ideal_regs]. They are those of [crp_regs_if_written], MMX on x86-64,
++   that the compiled linear code of [fn], or of a function it calls, may
++   write. *)
++Definition cleared_written fn : seq var :=
++  if compiler_front_end aparams cparams entries up is Ok sp then
++    back_end_cleared_written entries sp fn
++  else [::].
++
+ (* [full_post], and [ideal_regs] when register clearing is enabled for [fn].
+    [it_compile_prog_to_asmP] and [it_compile_prog_to_asm_ideal_regsP] are
+    its two halves. *)
+@@ -1931,7 +2002,8 @@ Lemma it_compile_prog_to_asm_crP {fn} :
+           (isem_asm xp fn)
+           (fun s t s' t' =>
+              full_post fn xfd s t s' t'
+-             /\ (clear_registers_info cparams fn <> None -> ideal_regs xfd t'))
++             /\ (clear_registers_info cparams fn <> None ->
++                 ideal_regs (cleared_written fn) xfd t'))
+    ].
+ Proof using haparams print_uprogP print_sprogP print_linearP.
+ rewrite /compile_prog_to_asm; t_xrbindP => sp ok_sp ok_xp ok_fn.
+@@ -2092,7 +2164,7 @@ apply: xrutt_weaken_v1;
+ - move=> T1 T2 e1 t1 e2 t2 hpost T3 e3 [hpre3 hpre13] hpre32.
+   by case: e1 t1 hpost hpre13 => //.
+ - move=> fs' xm' [] fs_sp' h_fe_post [hinv' [h_be_post' hcr]].
+-  split; last exact: hcr.
++  split; last by rewrite /cleared_written ok_sp; exact: hcr.
+   have h_be_post := conj hinv' h_be_post'.
+   clear hinv' h_be_post' hcr.
+   split.
+@@ -2184,7 +2256,8 @@ Lemma it_compile_prog_to_asm_ideal_regsP {fn} :
+           (full_pre fn xfd)
+           (isem_unit up fn)
+           (isem_asm xp fn)
+-          (fun s t s' t' => full_post fn xfd s t s' t' /\ ideal_regs xfd t')
++          (fun s t s' t' =>
++             full_post fn xfd s t s' t' /\ ideal_regs (cleared_written fn) xfd t')
+    ].
+ Proof using haparams print_uprogP print_sprogP print_linearP.
+ move=> ok_xp ok_fn hcrs.
+diff --git a/proofs/compiler/x86_clear_registers_proof.v b/proofs/compiler/x86_clear_registers_proof.v
+index 662d6209..22ce2758 100644
+--- a/proofs/compiler/x86_clear_registers_proof.v
++++ b/proofs/compiler/x86_clear_registers_proof.v
+@@ -66,15 +66,115 @@ Lemma x86_CMP0 :
+   = ok [:: Vbool false; Vbool false; Vbool false; Vbool true; Vbool true].
+ Proof. by rewrite /exec_sopn /= truncate_word_u. Qed.
+ 
++Lemma x86_clear_flags_bool f b : (f, b) \in x86_clear_flags -> vtype f = abool.
++Proof.
++  rewrite /x86_clear_flags !inE.
++  by case/orP => [|/orP[|/orP[|/orP[]]]] /eqP [-> _].
++Qed.
++
+ Lemma x86_clear_flagsP vm f b :
+   (f, b) \in x86_clear_flags -> (set_flags vm x86_clear_flags).[f] = Vbool b.
+ Proof.
+-  apply: set_flagsP.
+-  + have -> : map fst x86_clear_flags = map to_var [:: OF; CF; SF; PF; ZF ] by [].
+-    have hinj : injective (to_var : rflag -> var) by move=> ?? h; apply: inj_to_var h.
+-    by rewrite (map_inj_uniq hinj).
+-  move=> f' b'; rewrite /x86_clear_flags !inE.
+-  by case/orP => [|/orP[|/orP[|/orP[]]]] /eqP [-> _].
++  apply: set_flagsP; last exact: x86_clear_flags_bool.
++  have -> : map fst x86_clear_flags = map to_var [:: OF; CF; SF; PF; ZF ] by [].
++  have hinj : injective (to_var : rflag -> var) by move=> ?? h; apply: inj_to_var h.
++  by rewrite (map_inj_uniq hinj).
++Qed.
++
++Lemma x86_clear_regxP lp r x ls :
++  vtype x = aword U64 ->
++  (lvm ls).[r] = @Vword U64 0%R ->
++  eval_instr lp (MkLI dummy_instr_info (x86_clear_regx r x)) ls
++  = ok (lnext_pc (lset_vm ls (lvm ls).[x <- @Vword U64 0%R])).
++Proof.
++  move=> hty hr.
++  rewrite /eval_instr /= /get_var hr /= /exec_sopn /= truncate_word_u /=.
++  by rewrite set_var_truncate //= hty.
++Qed.
++
++Lemma x86_clear_regxsP lp fn r ms lc lc' ls :
++  (forall x, x \in ms -> vtype x = aword U64 /\ x != r) ->
++  is_linear_of lp fn
++    (lc ++ map (MkLI dummy_instr_info) (map (x86_clear_regx r) ms) ++ lc') ->
++  lfn ls = fn ->
++  lpc ls = size lc ->
++  (lvm ls).[r] = @Vword U64 0%R ->
++  exists vm',
++    [/\ lsem_n lp (endpc lp fn) ls (setpc (lset_vm ls vm') (size lc + size ms))
++      , lvm ls =[\ sv_of_list id ms ] vm'
++      , vm'.[r] = @Vword U64 0%R
++      & forall x, x \in ms -> vm'.[x] = @Vword U64 0%R ].
++Proof.
++  elim: ms lc ls => [|x ms ih] lc ls hms hlin hfn hpc hr.
++  + exists (lvm ls); split => //.
++    rewrite addn0 -hpc.
++    by case: ls {hlin hfn hpc hr} => *; apply: lsem_n_0.
++  have [hx hxr] := hms x (mem_head _ _).
++  have hms' : forall y, y \in ms -> vtype y = aword U64 /\ y != r.
++  + by move=> y hy; apply: hms; rewrite in_cons hy orbT.
++  set vm1 := (lvm ls).[x <- @Vword U64 0%R].
++  have hev := x86_clear_regxP lp hx hr.
++  have hlin' :
++    is_linear_of lp fn
++      ((lc ++ [:: MkLI dummy_instr_info (x86_clear_regx r x)])
++        ++ map (MkLI dummy_instr_info) (map (x86_clear_regx r) ms) ++ lc').
++  + by rewrite -catA.
++  have hr1 : vm1.[r] = @Vword U64 0%R by rewrite /vm1 Vm.setP_neq.
++  have [|vm2 [hsem2 heq2 hr2 hms2]] :=
++    ih _ (lnext_pc (lset_vm ls vm1)) hms' hlin' hfn _ hr1.
++  + by rewrite /= hpc size_cat addn1.
++  exists vm2; split => //.
++  + apply: (lsem_n_eval_lin (n := 0) hlin hfn) => //.
++    * by rewrite addn0.
++    * exact: hev.
++    by move: hsem2; rewrite /= size_cat /= addn1 addSnnS.
++  + apply: (eq_exT (vm2 := vm1)).
++    * apply: (eq_exI (s2 := Sv.singleton x)).
++      + by rewrite sv_of_list_cons; SvD.fsetdec.
++      move=> y hy; rewrite /vm1 Vm.setP_neq //.
++      by apply/eqP => ?; subst y; apply: hy; SvD.fsetdec.
++    by apply: eq_exI heq2; rewrite sv_of_list_cons; SvD.fsetdec.
++  move=> y; rewrite in_cons => /orP [/eqP -> | hy]; last exact: hms2.
++  case hxin: (x \in ms); first exact: hms2.
++  rewrite -(heq2 x) /=; first by rewrite /vm1 Vm.setP_eq hx.
++  by move=> /sv_of_listP; rewrite map_id hxin.
++Qed.
++
++(* End of the command, EMMS if some MMX register is cleared, then the
++   comparison and the barrier. *)
++Lemma x86_clear_tailP lp fn crs r (ms : seq var) lc ls :
++  is_linear_of lp fn
++    (lc ++ map (MkLI dummy_instr_info)
++             ((if ms is [::] then [::] else [:: x86_emms ])
++                ++ x86_clear_cmp r :: x86_clear_fence crs)) ->
++  lfn ls = fn ->
++  lpc ls = size lc ->
++  (lvm ls).[r] = @Vword U64 0%R ->
++  lsem_n lp (endpc lp fn) ls
++    (setpc (lset_vm ls (set_flags (lvm ls) x86_clear_flags))
++       (size lc + size ((if ms is [::] then [::] else [:: x86_emms ])
++                          ++ x86_clear_cmp r :: x86_clear_fence crs))).
++Proof.
++  move=> hlin hfn hpc hr.
++  case: ms hlin => [|_ _] /= hlin.
++  + apply: (lsem_n_eval_lin (n := 0) hlin hfn); first by rewrite addn0.
++    * reflexivity.
++    * by rewrite /eval_instr /= /get_var hr /= x86_CMP0 /=.
++    case: crs hlin => hlin /=.
++    * by rewrite /lnext_pc /= hpc addn1; apply: lsem_n_0.
++    apply: (lsem_n_eval_lin (n := 1) hlin) => //.
++    * by rewrite /= hpc addn1.
++    by rewrite /lnext_pc /= hpc -addn2; apply: lsem_n_0.
++  apply: (lsem_n_eval_lin (n := 0) hlin hfn) => //.
++  + by rewrite addn0.
++  apply: (lsem_n_eval_lin (n := 1) hlin) => //.
++  + by rewrite /= hpc addn1.
++  + by rewrite /eval_instr /= /get_var hr /= x86_CMP0 /=.
++  case: crs hlin => hlin /=.
++  + by rewrite /lnext_pc /= hpc -addn2; apply: lsem_n_0.
++  apply: (lsem_n_eval_lin (n := 2) hlin) => //.
++  + by rewrite /= hpc -addn2.
++  by rewrite /lnext_pc /= hpc -addn3; apply: lsem_n_0.
+ Qed.
+ 
+ Lemma x86_clear_registers_cmdP crs xs cmd vars :
+@@ -83,22 +183,53 @@ Lemma x86_clear_registers_cmdP crs xs cmd vars :
+ Proof.
+   rewrite /x86_clear_registers_cmd.
+   case hr: [seq _ <- _ | _] => [//|r rs].
+-  t_xrbindP=> cs hcs <- <-.
+-  have : r \in [seq x <- xs | vtype x == aword U64 ] by rewrite hr mem_head.
++  t_xrbindP=> cs hcs hmms <- <-.
++  have : r \in [seq x <- x86_gp_regs xs | vtype x == aword U64 ].
++  + by rewrite hr mem_head.
+   rewrite mem_filter => /andP [/eqP hrty hrin].
+-  apply: (cr_cmd_specI x86_clear_regP hcs); last by rewrite /fl; SvD.fsetdec.
+-  move=> lp fn lc ls hlin hfn hpc /(_ r hrin) [ws [hws hr0]].
++  have hrr : ~~ is_regx r.
++  + by move: hrin; rewrite /x86_gp_regs mem_filter => /andP [? _].
++  have hms : forall x, x \in x86_mmx_regs xs -> vtype x = aword U64 /\ x != r.
++  + move=> x hx; split; first by move/allP: hmms => /(_ x hx) /eqP.
++    apply/eqP => ?; subst x.
++    by move: hx; rewrite /x86_mmx_regs mem_filter (negbTE hrr).
++  have hsub : {subset xs <= x86_gp_regs xs ++ x86_mmx_regs xs}.
++  + move=> x hx.
++    by rewrite mem_cat /x86_gp_regs /x86_mmx_regs !mem_filter hx !andbT; case: is_regx.
++  apply: (cr_cmd_spec_subset hsub).
++  apply: (cr_cmd_specI_tl x86_clear_regP hcs); last first.
++  + move=> y /Sv.union_spec [/sv_of_listP | hy]; last first.
++    * by apply/Sv.union_spec; right; move: hy; rewrite /fl.
++    rewrite map_id mem_cat /x86_gp_regs /x86_mmx_regs !mem_filter.
++    by move=> /orP [] /andP [_ hy]; apply/Sv.union_spec; left;
++      apply/sv_of_listP; rewrite map_id.
++  move=> lp fn lc ls hlin hfn hpc hcl.
++  have [ws [hws hr0]] := hcl r hrin.
+   move: hws; rewrite hrty => -[?]; subst ws.
+-  exists (set_flags (lvm ls) x86_clear_flags); split.
+-  + apply: (lsem_n_eval_lin (n := 0) hlin hfn); first by rewrite addn0.
+-    + reflexivity.
+-    + by rewrite /eval_instr /= /get_var hr0 /= x86_CMP0 /=.
+-    case: crs hlin => hlin /=.
+-    + by rewrite /lnext_pc /= hpc addn1; apply: lsem_n_0.
+-    apply: (lsem_n_eval_lin (n := 1) hlin) => //.
+-    + by rewrite /= hpc addn1.
+-    by rewrite /lnext_pc /= hpc -addn2; apply: lsem_n_0.
+-  + exact: set_flags_eq_ex.
++  move: hlin; rewrite map_cat => hlin.
++  have [vm1 [hsem1 heq1 hr1 hms1]] := x86_clear_regxsP hms hlin hfn hpc hr0.
++  set ms := x86_mmx_regs xs in hms hlin hsem1 heq1 hms1 *.
++  exists (set_flags vm1 x86_clear_flags); split.
++  + apply: (lsem_n_trans hsem1).
++    rewrite size_cat size_map addnA.
++    have hlin1 :
++      is_linear_of lp fn
++        ((lc ++ map (MkLI dummy_instr_info) (map (x86_clear_regx r) ms))
++          ++ map (MkLI dummy_instr_info)
++               ((if ms is [::] then [::] else [:: x86_emms ])
++                  ++ x86_clear_cmp r :: x86_clear_fence crs)).
++    + by rewrite -catA.
++    have := x86_clear_tailP (ls := setpc (lset_vm ls vm1) (size lc + size ms)) hlin1 hfn.
++    by rewrite /= size_cat !size_map => /(_ erefl hr1).
++  + apply: (eq_exT (vm2 := vm1)).
++    * by apply: eq_exI heq1; SvD.fsetdec.
++    apply: (eq_exI _ (@set_flags_eq_ex vm1 x86_clear_flags)).
++    by rewrite /fl; SvD.fsetdec.
++  + move=> y hy; have [hyty _] := hms y hy.
++    rewrite /cleared -(@set_flags_eq_ex vm1 x86_clear_flags y).
++    * by exists U64; rewrite hms1.
++    move=> /sv_of_listP /mapP [[f b] /x86_clear_flags_bool hf /= ?]; subst y.
++    by rewrite hf in hyty.
+   exact: x86_clear_flagsP.
+ Qed.
+ 
+@@ -108,11 +239,13 @@ Lemma x86_clear_registers_cmd_no_lbl crs xs cmd vars :
+ Proof.
+   rewrite /x86_clear_registers_cmd.
+   case: [seq _ <- _ | _] => [//|r rs].
+-  t_xrbindP=> cs hcs <- _.
+-  rewrite all_map all_cat; apply/andP; split; last by case: crs.
+-  elim: (mapM_Forall2 hcs) => // x i xs' cs' + _ ih.
+-  rewrite /= ih andbT /x86_clear_reg.
+-  by case: eqP => _; [move=> [<-] | case: eqP => _ // [<-]].
++  t_xrbindP=> cs hcs _ <- _.
++  rewrite all_map !all_cat; apply/andP; split.
++  + elim: (mapM_Forall2 hcs) => // x i xs' cs' + _ ih.
++    rewrite /= ih andbT /x86_clear_reg.
++    by case: eqP => _; [move=> [<-] | case: eqP => _ // [<-]].
++  rewrite all_map; apply/andP; split; first by apply/allP => ? _ /=.
++  by case: (x86_mmx_regs xs) => [|??]; case: crs.
+ Qed.
+ 
+ Lemma x86_hcrparams : h_clear_registers_params x86_crparams.
+diff --git a/proofs/compiler/x86_params.v b/proofs/compiler/x86_params.v
+index c905107c..ed075e35 100644
+--- a/proofs/compiler/x86_params.v
++++ b/proofs/compiler/x86_params.v
+@@ -290,13 +290,17 @@ Definition x86_szparams : stack_zeroization_params :=
+ (* Every general-purpose register except RSP, and every XMM register. All
+    are caller-saved under System V. The pass removes results and registers
+    that the calling convention marks callee-saved: RBX, RBP, R12-R15 and,
+-   under Windows, RDI, RSI, XMM6-XMM15. MMX registers are not cleared, since
+-   writing them switches the x87 unit to MMX mode. *)
++   under Windows, RDI, RSI, XMM6-XMM15. *)
+ Definition x86_clear_regs : seq var :=
+   map to_var [:: RAX; RCX; RDX; RBX; RBP; RSI; RDI;
+                  R8; R9; R10; R11; R12; R13; R14; R15 ]
+   ++ map to_var xmm_registers.
+ 
++(* MMX registers are cleared only in exports that may write them. Code can
++   put secrets there with #spill_to_mmx. Writing one switches the x87 unit
++   to MMX mode, which the System V ABI forbids at the return of a function. *)
++Definition x86_clear_regs_if_written : seq var := map to_var regxs.
++
+ Definition x86_clear_flags : seq (var * bool) :=
+   [:: (to_var OF, false); (to_var CF, false); (to_var SF, false);
+       (to_var PF, true); (to_var ZF, true) ].
+@@ -314,22 +318,52 @@ Definition x86_clear_reg (x : var) : cexec linstr_r :=
+     ok (Lopn [:: xi ] (Oasm (ExtOp (Oset0 U256))) [::])
+   else Error (clear_registers.E.error (compiler_util.pp_s "unexpected register type")).
+ 
++Definition x86_gp_regs (xs : seq var) : seq var := [seq x <- xs | ~~ is_regx x ].
++Definition x86_mmx_regs (xs : seq var) : seq var := [seq x <- xs | is_regx x ].
++
++(* [x = #MOVX_64(r)], where [r] holds 0. MOVX is the model's instruction
++   that moves a general-purpose register to an MMX register. Its 64-bit form,
++   [movq mm, r64], sets the whole MMX register. *)
++Definition x86_clear_regx (r x : var) : linstr_r :=
++  Lopn [:: LLvar (mk_var_i x) ] (Ox86 (MOVX U64)) [:: Rexpr (Fvar (mk_var_i r)) ].
++
++Definition x86_emms : linstr_r := Lopn [::] (Ox86 EMMS) [::].
++
++Definition x86_clear_cmp (r : var) : linstr_r :=
++  let ri := Rexpr (Fvar (mk_var_i r)) in
++  Lopn x86_clear_lflags (Ox86 (CMP U64)) [:: ri; ri ].
++
++Definition x86_clear_fence (crs : clear_registers_strategy) : seq linstr_r :=
++  if crs is CRSregs_fence then [:: Lopn [::] (Ox86 LFENCE) [::] ] else [::].
++
+ (* Implementation:
+-     x = #set0() for every register x to clear
+-     ?{flags} = #CMP(r, r) where r is a cleared general-purpose register
++     x = #set0() for every general-purpose or XMM register x to clear
++     x = #MOVX_64(r) for every MMX register x to clear, then EMMS, if there is
++       an MMX register to clear. Otherwise nothing, since writing an MMX
++       register would itself switch the x87 unit to MMX mode.
++     ?{flags} = #CMP(r, r)
+      LFENCE (strategy CRSregs_fence)
++   where r is the first cleared general-purpose register.
++   EMMS comes after the moves. It leaves MMX registers unchanged and only
++   marks x87 registers empty, which returns the x87 unit to x87 mode. This
++   model has no x87 tag word, so in the proof EMMS has no effect. x87 mode
++   at the return lies outside the model.
+    The comparison sets OF, CF, SF, PF, ZF and AF, which the model omits, to
+    fixed values. After [xor] alone, AF is architecturally undefined. *)
+ Definition x86_clear_registers_cmd
+   (crs : clear_registers_strategy) (xs : seq var) : cexec (lcmd * Sv.t) :=
+-  if [seq x <- xs | vtype x == aword U64 ] is r :: _ then
+-    Let cmd := mapM x86_clear_reg xs in
+-    let ri := Rexpr (Fvar (mk_var_i r)) in
+-    let cmp := Lopn x86_clear_lflags (Ox86 (CMP U64)) [:: ri; ri ] in
+-    let fence :=
+-      if crs is CRSregs_fence then [:: Lopn [::] (Ox86 LFENCE) [::] ] else [::]
++  if [seq x <- x86_gp_regs xs | vtype x == aword U64 ] is r :: _ then
++    Let cmd := mapM x86_clear_reg (x86_gp_regs xs) in
++    Let _ :=
++      assert (all (fun x => vtype x == aword U64) (x86_mmx_regs xs))
++        (clear_registers.E.error (compiler_util.pp_s "unexpected register type"))
++    in
++    let emms := if x86_mmx_regs xs is [::] then [::] else [:: x86_emms ] in
++    let cmd :=
++      map (MkLI dummy_instr_info)
++        (cmd ++ map (x86_clear_regx r) (x86_mmx_regs xs)
++             ++ emms ++ x86_clear_cmp r :: x86_clear_fence crs)
+     in
+-    let cmd := map (MkLI dummy_instr_info) (cmd ++ cmp :: fence) in
+     let vars := sv_of_list fst x86_clear_flags in
+     ok (cmd, Sv.union (sv_of_list id xs) vars)
+   else Error (clear_registers.E.error (compiler_util.pp_s "no general-purpose register to clear")).
+@@ -337,6 +371,7 @@ Definition x86_clear_registers_cmd
+ Definition x86_crparams : clear_registers_params :=
+   {|
+     crp_regs := x86_clear_regs;
++    crp_regs_if_written := x86_clear_regs_if_written;
+     crp_flags := x86_clear_flags;
+     crp_cmd := x86_clear_registers_cmd;
+   |}.

@@ -1,0 +1,63 @@
+# nirapod-sha2 x86_64 unit x86_64_shani (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw ff ff ff
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha256                 gpr  1 [ rcx ]  vec 16 words [ zmm0 zmm1 zmm4 zmm5 zmm6 zmm7 zmm10 zmm12 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus raw sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha512                 gpr  5 [ rcx rdx r9 r10 r11 ]  vec 40 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 5  nondet 0
+fpstatus raw sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha256            gpr  1 [ rcx ]  vec 16 words [ zmm0 zmm1 zmm4 zmm5 zmm6 zmm7 zmm10 zmm12 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   648 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha512            gpr  5 [ rcx rdx r9 r10 r11 ]  vec 40 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 5  nondet 0
+fpstatus raw hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   360 B  output-matches 0  nondet 0
+fpstatus api sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1832 B  output-matches 0  nondet 0
+fpstatus api sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   776 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2600 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+# nirapod-sha2 x86_64 unit x86_64_avx2 (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw ff ff ff
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha256                 gpr  4 [ rcx rdx r9 r11 ]  vec 26 words [ zmm0 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10^ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   872 B  output-matches 0  nondet 0
+fpstatus raw sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha512                 gpr  4 [ rcx rdx r9 r11 ]  vec 40 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 4  nondet 0
+fpstatus raw sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha256            gpr  4 [ rcx rdx r9 r11 ]  vec 26 words [ zmm0 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10^ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1288 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha512            gpr  4 [ rcx rdx r9 r11 ]  vec 40 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 4  nondet 0
+fpstatus raw hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   360 B  output-matches 0  nondet 0
+fpstatus api sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1832 B  output-matches 0  nondet 0
+fpstatus api sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   776 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2600 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+# nirapod-sha2 x86_64 unit x86_64_portable (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw ff ff ff
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha256                 gpr  3 [ rdx r9 r10 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   312 B  output-matches 0  nondet 0
+fpstatus raw sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw sha512                 gpr  3 [ rdx r9 r10 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   472 B  output-matches 1  nondet 0
+fpstatus raw sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha256            gpr  3 [ rdx r9 r10 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   680 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+raw hmac_sha512            gpr  3 [ rdx r9 r10 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1160 B  output-matches 1  nondet 0
+fpstatus raw hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   360 B  output-matches 0  nondet 0
+fpstatus api sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1832 B  output-matches 0  nondet 0
+fpstatus api sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   776 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2600 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | mxcsr 00001f80 00001f80 00001f80 | fcw 037f 037f 037f | fsw 0000 0000 0000 | ftw 00 00 00

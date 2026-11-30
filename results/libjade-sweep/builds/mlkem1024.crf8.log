@@ -1,0 +1,5 @@
+check-boundary: jade_kem_mlkem_mlkem1024_amd64_avx2_check_sk PASS (depth 2, cap 8)
+check-boundary: jade_kem_mlkem_mlkem1024_amd64_avx2_check_pk PASS (depth 2, cap 8)
+check-boundary: jade_kem_mlkem_mlkem1024_amd64_avx2_dec PASS (depth 5, cap 8)
+check-boundary: jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand PASS (depth 5, cap 8)
+check-boundary: jade_kem_mlkem_mlkem1024_amd64_avx2_keypair_derand PASS (depth 5, cap 8)

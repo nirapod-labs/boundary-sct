@@ -1,0 +1,1229 @@
+From 5f4e7a55776cdd6949133b9b6abfaad96aa050e9 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 21:20:08 +0600
+Subject: [PATCH 6/8] Carry return-address integrity through the last passes
+ and to assembly
+
+- linear_ra defines termination by fuel as lterm and plain stretches as
+  nrun, and transports lra_run along a pass that appends code to an
+  export.
+- In ra_passes, stack zeroization, register clearing and tunneling keep
+  lra_run, given the shape of the appended commands, sz_cmd_ok and
+  cr_cmd_ok.
+- asm_ra states the discipline on assembly runs, asm_ra_run.
+- asm_gen_proof adds imatch_state_ra, a step of imatch_state_step that
+  keeps the discipline, and iasm_gen_exportcall_ra for the run of an
+  export.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/_CoqProject          |   2 +
+ proofs/arch/asm_gen_proof.v | 326 ++++++++++++++++++++++++
+ proofs/arch/asm_ra.v        | 130 ++++++++++
+ proofs/compiler/ra_passes.v | 484 ++++++++++++++++++++++++++++++++++++
+ proofs/lang/linear_ra.v     | 189 ++++++++++++++
+ 5 files changed, 1131 insertions(+)
+ create mode 100644 proofs/arch/asm_ra.v
+ create mode 100644 proofs/compiler/ra_passes.v
+
+diff --git a/proofs/_CoqProject b/proofs/_CoqProject
+index 613af2da..8582efe3 100644
+--- a/proofs/_CoqProject
++++ b/proofs/_CoqProject
+@@ -46,6 +46,7 @@ arch/arm_expand_imm.v
+ arch/asm_invariant.v
+ arch/asm_gen.v
+ arch/asm_gen_proof.v
++arch/asm_ra.v
+ arch/label.v
+ arch/sem_params_of_arch_extra.v
+ compiler/allocation.v
+@@ -128,6 +129,7 @@ compiler/makeReferenceArguments_proof.v
+ compiler/merge_varmaps.v
+ compiler/post_unrolling_check.v
+ compiler/propagate_inline.v
++compiler/ra_passes.v
+ compiler/propagate_inline_proof.v
+ compiler/riscv.v
+ compiler/riscv_decl.v
+diff --git a/proofs/arch/asm_gen_proof.v b/proofs/arch/asm_gen_proof.v
+index 81890b28..8e9dc31f 100644
+--- a/proofs/arch/asm_gen_proof.v
++++ b/proofs/arch/asm_gen_proof.v
+@@ -31,6 +31,7 @@ Require Import
+   sem_params_of_arch_extra.
+ Require Export asm_gen.
+ Require Import relational_logic.
++Require Import linear_ra asm_ra.
+ Import Utf8.
+ Import oseq.
+ 
+@@ -2212,6 +2213,331 @@ Proof using hagparams ok_p'.
+   by apply: asm_pos_incr hok_i hac heq hip; rewrite /= ok_c.
+ Qed.
+ 
++Lemma imatch_state_ra1 endpc' xs ls' i sg sg1 :
++  onth (asm_c xs) (asm_ip xs) = Some i →
++  (endpc' == (asm_f xs, asm_ip xs)) = false →
++  asm_ra_next p' xpredT xs sg sg1 →
++  (exists2 xs' : asm_state,
++       eval_instr p' (asmi_i i) xs = ok xs' &
++       exists2 lc' : lcmd,
++         ssrfun.omap lfd_body (get_fundef (lp_funcs p) (lfn ls')) = Some lc' & match_state rip ls' lc' xs') →
++  exists2 xs', asm_ra_path p' xpredT endpc' xs sg xs' sg1 & inv ls' xs'.
++Proof.
++  move=> hnth hend hn [xs' hev hinv]; exists xs' => //.
++  have hne : (asm_f xs, asm_ip xs) <> endpc' by move=> h; move: hend; rewrite h eqxx.
++  have hf : fetch_and_eval p' xs = ok xs' by rewrite /fetch_and_eval hnth.
++  exact: (arpS hne hf hn (arp0 _ _ _ _ _)).
++Qed.
++
++(* [imatch_state_step] for one successful step of a linear program, with
++   the call/return discipline. Each linear step is a stretch of assembly run
++   with the same pushes and pops. *)
++Lemma imatch_state_ra endpc endpc' ls xs ls' sg sg1 :
++  wf_endpc endpc endpc' ->
++  inv ls xs ->
++  untilpc endpc ls ->
++  linear_sem.step p ls = ok ls' ->
++  lra_next p ls sg sg1 ->
++  exists2 xs', asm_ra_path p' xpredT endpc' xs sg xs' sg1 & inv ls' xs'.
++Proof using hagparams ok_p'.
++  move=> hwfend [lc omap_lc] ms /eqP hnend hstep hnext.
++  move: hstep; rewrite /step /find_instr.
++  case ok_fd: get_fundef omap_lc => [fd|] //= [?]; subst lc.
++  case ok_i: (oseq.onth (lfd_body _) _) => [ i | //= ] hsem.
++  case: (ms) => hloeq heqf hass hip.
++  move: (hass); rewrite (onth_split ok_i) /assemble_c mapM_cat /=; t_xrbindP.
++  move=> ac ac0 hac ac' aci haci ac1 hac1 <- <-.
++  rewrite flatten_cat /= => heq.
++  have hnth: onth (asm_c xs) (asm_ip xs) = onth (aci ++ flatten ac1) 0.
++  + rewrite -hip (onth_split ok_i) /asm_pos /assemble_c take_cat size_take.
++    case: (ltnP (lpc ls) (size (lfd_body fd))) ok_i => [hn ok_i| /onth_default -> //].
++    by rewrite ltnn subnn take0 cats0 hac /= -heq onth_cat ltnn subnn.
++  have hnthk: forall k, onth (asm_c xs) (asm_ip xs + k) = onth (aci ++ flatten ac1) k.
++  + move=> k; rewrite -hip (onth_split ok_i) /asm_pos /assemble_c take_cat size_take.
++    case: (ltnP (lpc ls) (size (lfd_body fd))) ok_i => [hn ok_i| /onth_default -> //].
++    by rewrite ltnn subnn take0 cats0 hac /= -heq onth_cat ltnNge leq_addr /= addKn.
++  have hpc : forall pc, asm_ip xs <= pc < asm_ip xs + size aci -> (endpc' == (asm_f xs, pc)) = false.
++  + move=> pc hpc.
++    case: eqP => //= ?; subst endpc'.
++    case: hwfend; case: endpc hnend => /= fn pc1 hnend ?; subst fn.
++    rewrite -heqf ok_fd.
++    have [ fd' ->] := ok_get_fundef ok_fd.
++    rewrite /assemble_fd hass /=; t_xrbindP => ???????? [?]; subst fd' pc1 => /=.
++    rewrite -heq !size_cat.
++    move: hip; rewrite /asm_pos /assemble_c hac /= => h1 h2.
++    move /andP: hpc => [/leP h3 /ltP h4].
++    move: h1 h2 h3 h4; rewrite /addn.
++    Lia.lia.
++  rewrite /inv.
++  case: i ok_i haci hsem => /= li_ii [].
++  - move=> lvs op pes; rewrite /linear_sem.eval_instr /=.
++    case hdecl : is_declassify => [ d | ]; last first.
++    + t_xrbindP.
++      move=> honth c hopc ? args ok_args res ok_res m hw ?; subst aci ls'.
++      have [m' hf hloeq'] := assemble_sopnP ok_args ok_res hw hopc hloeq.
++      rewrite /= ok_fd /=.
++      have [xs' hrun hms] :
++        let: ls' := of_estate m (lfn ls) (lpc ls).+1 in
++        exists2 xs',
++          asmsem_body_n p' endpc' (size [seq {| asmi_ii := li_ii; asmi_i := AsmOp x.1 x.2 |} | x <- c]).-1 xs = ok (inl xs')
++          & match_state rip ls' (lfd_body fd) xs';
++        last first.
++      + have ? : sg1 = sg by move: hnext; rewrite /lra_next /find_instr ok_fd /= honth.
++        subst sg1.
++        exists xs'; last by eexists; eauto.
++        apply: (asm_ra_path_plain xpredT sg hrun) => k hk.
++        rewrite hnthk.
++        have hlt : k < size c.
++        + have := assemble_sopn_pos hopc.
++          by move: hk; rewrite size_map; case: (size c) => //= n hk _; rewrite ltnS.
++        move: (flatten ac1) => t; clear hk.
++        elim: (c) k hlt => [ | x c' ih] [ | k'] //= hk'; [by eexists | exact: ih].
++      move=> {hloeq hnth hnthk}.
++      case: xs ms hass hf hip heqf heq hpc => /= m0 f c0 ip ms hass hf ??? hpc; subst f ip c0.
++      have [heq1 heq2] := asm_pos_AsmOp hdecl honth hac hopc.
++      have := istep_AsmOp (endpc' := endpc') (c' := [::]) (ls := ls) hass hloeq' _ _ hf.
++      rewrite /= addn0 heq1.
++      move=> [] //.
++      + by apply: assemble_sopn_pos hopc.
++      + rewrite -heq1; exact hpc.
++      by eauto.
++    have := is_declassifyP op; rewrite hdecl => {hdecl} ?; subst op.
++    t_xrbindP => honth i hi ?; subst aci.
++    case: d hi honth => [aty | len].
++    + case: pes => // e [] //=; t_xrbindP => lty hlty a.
++      move=> h0 ? honth ??? <- ?.
++      rewrite /exec_sopn /=; t_xrbindP => ???? <- ?.
++      case: lvs honth => // honth [?] ?; subst.
++      apply (imatch_state_ra1 hnth) => /=.
++      + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++      + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= honth /=.
++      exists (st_update_next xs xs) => //.
++      rewrite ok_fd; eexists; first reflexivity.
++      constructor => //.
++      rewrite /asm_pos /= (onth_split honth).
++      rewrite take_cat size_take.
++      rewrite (onth_size honth) -(addn1 (lpc _)) lt_nm_n sub_nmn /= take0 assemble_c_cat.
++      by move: hip; rewrite /asm_pos /assemble_c hac /= hlty /= h0 /= size_cat /= addn1 => ->.
++    case: pes => //= -[] //= e [] //; t_xrbindP => a h0 ? honth ???? [] ???; subst.
++    rewrite /exec_sopn /=; t_xrbindP => ??????; subst.
++    case: lvs honth => // honth [?] ?; subst.
++    apply (imatch_state_ra1 hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= honth /=.
++    exists (st_update_next xs xs) => //.
++    rewrite ok_fd; eexists; first reflexivity.
++    constructor => //.
++    rewrite /asm_pos /= (onth_split honth).
++    rewrite take_cat size_take.
++    rewrite (onth_size honth) -(addn1 (lpc _)) lt_nm_n sub_nmn /= take0 assemble_c_cat.
++    by move: hip; rewrite /asm_pos /assemble_c hac /= h0 /= size_cat /= addn1 => ->.
++
++  - move=> sc ok_i [?] hev; subst aci.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= ok_i /=.
++    by have [_ ] := match_state_SysCall_eval hloeq ok_fd heqf hass hac heq hip hnth ok_i hev.
++
++  - move=> [xlr | ] r ok_i.
++    + case heqlr: to_reg => [lr /= | //] [?]; subst aci.
++      rewrite /linear_sem.eval_instr => /=; t_xrbindP => _ l hgetpc.
++      t_xrbindP=> ptr /o2rP ptr_eq vm hset hjump.
++      apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++      + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++      + rewrite /asm_ra_next hnth /=; exists ptr; split.
++        * rewrite /return_address_from.
++          have /= := assemble_get_label_after_pc hass ok_i _ heqf hip _ hgetpc.
++          rewrite heqlr ok_fd /= => /(_ _ erefl erefl) [] _ ->.
++          by rewrite -assemble_prog_labels -heqf ptr_eq.
++        move: hnext; rewrite /lra_next /find_instr ok_fd /= ok_i /= /call_word hgetpc ptr_eq.
++        by move=> [w [<-] ->].
++      rewrite /return_address_from.
++      have /= := assemble_get_label_after_pc hass ok_i _ heqf hip _ hgetpc.
++      rewrite heqlr ok_fd /= => /(_ _ erefl erefl) [] _ ->.
++      rewrite -assemble_prog_labels -heqf ptr_eq.
++      apply: eval_jumpP; last by apply hjump.
++      rewrite /st_update_next /=.
++      apply: lom_eqv_veneer_kill.
++      have : write_var xlr (Vword ptr) (to_estate ls) = ok {| escs := lscs ls; emem := lmem ls; evm := vm |}.
++      + by rewrite /write_var /= hset.
++      have {}heqlr := of_varI heqlr.
++      by move=> /(lom_eqv_write_var MSB_CLEAR hloeq) -/(_ _ heqlr).
++    move=> [?]; subst aci.
++    rewrite /linear_sem.eval_instr => /=; t_xrbindP=> _ wsp vsp hsp htow_sp l hgetpc.
++    rewrite heqf.
++    t_xrbindP=> ptr /o2rP ptr_eq m1 hm1 /= => hjump.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + rewrite /asm_ra_next hnth /=; exists ptr; split.
++      * rewrite /return_address_from.
++        have /= := assemble_get_label_after_pc hass ok_i _ heqf hip _ hgetpc.
++        rewrite ok_fd /= => /(_ _ erefl erefl) [] _ ->.
++        by rewrite -assemble_prog_labels ptr_eq.
++      move: hnext; rewrite /lra_next /find_instr ok_fd /= ok_i /= /call_word hgetpc heqf ptr_eq.
++      by move=> [w [<-] ->].
++    rewrite /return_address_from.
++    have /= := assemble_get_label_after_pc hass ok_i _ heqf hip _ hgetpc.
++    rewrite ok_fd /= => /(_ _ erefl erefl) [] _ ->.
++    rewrite -assemble_prog_labels ptr_eq.
++    rewrite /eval_PUSH truncate_word_u /=.
++    rewrite to_var_rsp in hsp.
++    have -> := var_of_regP_eq hloeq hsp htow_sp.
++    rewrite /mem_write_mem; case: (hloeq) => /= _ <- _ _ _ _ _ _.
++    rewrite hm1 /=; apply: eval_jumpP; last by apply hjump.
++    apply: lom_eqv_veneer_kill.
++    set vrspi := {| v_var := to_var ad_rsp; v_info := dummy_var_info |}.
++    set vmsp := (X in lom_eqv _ {| escs := _; emem := _; evm := X |} _).
++    have : write_var vrspi (Vword (wsp -  wrepr reg_size (wsize_size reg_size))) (to_estate ls) = ok {| escs := lscs ls; emem := lmem ls; evm := vmsp |}.
++    + rewrite /vmsp /write_var /= /to_estate //= /with_vm /=.
++      by have [ ->] := to_var_rsp.
++    move=> /(lom_eqv_write_var MSB_CLEAR hloeq) -/(_ ad_rsp erefl).
++    by case=> *; constructor => //.
++  - move=> hok_i [?]; subst aci; rewrite /linear_sem.eval_instr /=.
++    t_xrbindP=> wsp vsp hsp htow_sp ptr ok_ptr r /o2rP ptr_eq hjump.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + rewrite /asm_ra_next hnth /=; exists ptr; split.
++      * rewrite /asm_ret_word /eval_POP truncate_word_u /=.
++        have hsp' := hsp; rewrite to_var_rsp in hsp'.
++        have -> := var_of_regP_eq hloeq hsp' htow_sp.
++        case: (hloeq) => /= _ <- _ _ _ _ _ _.
++        by rewrite ok_ptr.
++      move: hnext; rewrite /lra_next /find_instr ok_fd /= hok_i /= /ret_word hsp /= htow_sp /= ok_ptr.
++      by move=> [w [<-] ->].
++    rewrite /eval_POP truncate_word_u /=.
++    rewrite to_var_rsp in hsp.
++    have -> := var_of_regP_eq hloeq hsp htow_sp.
++    case: (hloeq) => /= _ <- _ _ _ _ _ _.
++    rewrite ok_ptr /=.
++    change reg_size with Uptr in ptr.
++    replace (decode_label _ ptr) with (Some r);
++      last by rewrite -assemble_prog_labels.
++    apply: eval_jumpP; last by apply hjump.
++    set vi := {| v_var := to_var ad_rsp; v_info := dummy_var_info |}.
++    set ls1 := (X in to_estate X).
++    have : write_var vi (Vword (wsp +  wrepr reg_size (wsize_size reg_size))) (to_estate ls) = ok {| escs := lscs ls; emem := lmem ls; evm := lvm ls1 |}.
++    + rewrite /write_var /= /to_estate //= /with_vm /=.
++      by have [ ->] := to_var_rsp.
++    move=> /(lom_eqv_write_var MSB_CLEAR hloeq) -/(_ ad_rsp erefl).
++    by case=> *; constructor => //.
++  - move=> hok_i [?] [?]; subst aci ls'.
++    apply (imatch_state_ra1 (ls' := (setpc ls (lpc ls).+1)) hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= hok_i /=.
++    eexists; first reflexivity.
++    rewrite ok_fd /=; eexists; first eauto.
++    constructor => //; rewrite /setpc /=.
++    by apply: asm_pos_incr hok_i hac heq hip.
++  - move=> k lbl hok_i [?] [?]; subst aci ls'.
++    apply (imatch_state_ra1 (ls' := (setpc ls (lpc ls).+1)) hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= hok_i /=.
++    eexists; first reflexivity.
++    rewrite ok_fd /=; eexists; first eauto.
++    constructor => //; rewrite /setpc /=.
++    by apply: asm_pos_incr hok_i hac heq hip.
++  - move=> r hok_i [?] hi; subst aci.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= hok_i /=.
++    by apply: eval_jumpP; last by apply hi.
++  - rewrite /linear_sem.eval_instr /=; t_xrbindP=> e hok_i ok_e.
++    move => d ok_d ? ptr v ok_v hto; have := hto.
++    move=> /to_wordI[? [? [? /word_uincl_truncate hptr]]]; subst.
++    move=> r /o2rP ptr_eq.
++    change reg_size with Uptr in ptr => hdec.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + rewrite /asm_ra_next hnth /=; exists ptr; split.
++      * rewrite /asm_ret_word.
++        by have [v' -> /value_uinclE /= [? [? [-> /hptr /= ->]]]] := eval_assemble_word hloeq ok_e ok_d ok_v.
++      move: hnext hto; rewrite /lra_next /find_instr ok_fd /= hok_i /= /ret_word ok_v /= => hn hto'.
++      by move: hn; rewrite hto' => -[w [<-] ->].
++    move: hdec.
++    have [v' -> /value_uinclE /= [? [? [-> /hptr /= ->]]]] := eval_assemble_word hloeq ok_e ok_d ok_v.
++    rewrite -assemble_prog_labels /= ptr_eq.
++    by apply eval_jumpP.
++  - move => x lbl hok_i.
++    case ok_r_x': (of_var x) => [r|//]; have ok_r_x := of_varI ok_r_x'.
++    move=> /= [?] hev; subst aci.
++    apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++    + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++    + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr ok_fd /= hok_i /=.
++    move: hev; rewrite /linear_sem.eval_instr /=.
++    rewrite heqf -assemble_prog_labels.
++    t_xrbindP=> ptr /o2rP -> vm ok_vm <-{ls'}.
++    eexists; first reflexivity.
++    rewrite ok_fd /=; eexists; first by eauto.
++    constructor => //=.
++    + move: ok_r_x; change x with (v_var (VarI x dummy_var_info)).
++      apply: lom_eqv_write_var; first exact: hloeq.
++      by rewrite /write_var ok_vm.
++    by apply: asm_pos_incr hok_i hac heq hip => /=; rewrite ok_r_x'.
++  rewrite /linear_sem.eval_instr => /=.
++  t_xrbindP => cnd lbl hok_i cndt ok_c ? b v ok_v ok_b; subst aci.
++  case: hloeq => eqscs eqm hrip hd eqr eqrx eqx eqf.
++  have [v' ok_v' hvv'] := hagp_eval_assemble_cond hagparams eqr eqf ok_c ok_v.
++  case: v ok_v ok_b hvv' => // [ b' | [] // ] ok_b [?]; subst b'.
++  rewrite ok_fd /=; case: v' ok_v' => // b1 ok_v' ? h; subst b1.
++  apply (imatch_state_ra1 (ls' := ls') hnth) => /=.
++  + by apply hpc; rewrite /= leqnn addn1 ltnSn.
++  + by rewrite /asm_ra_next hnth /=; move: hnext; rewrite /lra_next /find_instr /= ok_fd /= hok_i /=.
++  move: h.
++  rewrite /eval_Jcc; case: b ok_b ok_v' => ok_b ok_v';
++    rewrite /eval_cond_mem /=;
++    case: (eval_cond _ _) ok_v' => // [ b | [] // ] [->] {b} /=.
++  + t_xrbindP => pc ok_pc ?; subst ls' => /=.
++    rewrite ok_fd /= (assemble_c_find_label hass ok_pc) /=.
++    do 2 (eexists; first reflexivity).
++    by constructor => //; apply: find_label_asm_posS ok_pc hass.
++  move => [?]; subst ls'; rewrite ok_fd /=.
++  do 2!(eexists; first reflexivity).
++  constructor => //; rewrite /setpc /=.
++  by apply: asm_pos_incr hok_i hac heq hip; rewrite /= ok_c.
++Qed.
++
++
++Lemma iasm_gen_ra endpc endpc' ls xs sg :
++  wf_endpc endpc endpc' -> inv ls xs ->
++  lra_run p (untilpc endpc) ls sg -> asm_ra_run p' xpredT endpc' xs sg.
++Proof using hagparams ok_p'.
++  move=> hwfend hinv hr; elim: hr xs hinv => {ls sg} [ls sg hc | ls sg ls1 sg1 hc hs hn _ ih] xs hinv.
++  + apply: ara_end; symmetry.
++    move: hc; rewrite /untilpc negbK => /eqP ?; subst endpc.
++    case: hinv => lc omap_lc ms.
++    case: hwfend; case: endpc' => fn' k /= ?; subst fn'.
++    case ok_fd : get_fundef omap_lc => [fd | ] //= [?]; subst lc.
++    have [ fd' ok_fd' hass] := ok_get_fundef ok_fd.
++    rewrite ok_fd' => -[hsz ->].
++    case: ms => ? ->; rewrite /asm_pos.
++    rewrite hsz take_size => heq; rewrite heq => <-.
++    by move: hass; rewrite /assemble_fd heq; t_xrbindP => *; subst.
++  have [xs' hpath hinv'] := imatch_state_ra hwfend hinv hc hs hn.
++  exact: asm_ra_run_path hpath (ih _ hinv').
++Qed.
++
++Lemma iasm_gen_exportcall_ra fn (ls : estate) xm fd xfd :
++  lom_eqv rip ls xm ->
++  get_fundef (lp_funcs p) fn = Some fd ->
++  get_fundef (asm_funcs p') fn = Some xfd ->
++  lra_run p (linear_sem.endpc p fn) (ls_export_initial (escs ls) (emem ls) (evm ls) fn) [::] ->
++  asm_ra_run p' xpredT (fn, size (asm_fd_body xfd))
++    {| asm_m := xm; asm_f := fn; asm_c := asm_fd_body xfd; asm_ip := 0 |} [::].
++Proof using hagparams ok_p'.
++  move=> M ok_fd ok_xfd hr.
++  have [ fd' ok_fd' ] := ok_get_fundef ok_fd.
++  rewrite ok_xfd in ok_fd'; case: ok_fd' => ?; subst fd'.
++  case/assemble_fdI => _ _ [] c [] ? [] ? [] ok_c ? ? hxfd _; subst xfd => /=.
++  have hwfend : wf_endpc (fn, size (lfd_body fd)) (fn, size c).
++  + by rewrite /wf_endpc /= ok_fd ok_xfd /=.
++  apply: (iasm_gen_ra hwfend); last first.
++  + exact: lra_run_ext (endpc_untilpc ok_fd) hr.
++  rewrite /inv ok_fd /=; eexists; first by eauto.
++  constructor => //.
++  + by move: M; rewrite /ls_export_initial /= /to_estate; case: (ls) => //=.
++  by rewrite /asm_pos take0.
++Qed.
++
+ Lemma imatch_state_sem endpc endpc' ls xs :
+   wf_endpc endpc endpc' ->
+   inv ls xs ->
+diff --git a/proofs/arch/asm_ra.v b/proofs/arch/asm_ra.v
+new file mode 100644
+index 00000000..7e52fb16
+--- /dev/null
++++ b/proofs/arch/asm_ra.v
+@@ -0,0 +1,130 @@
++(* * Return-address integrity of assembly runs *)
++
++(* By [asm_ra_run p isret ep js sg], along the run of [p] from [js] up to
++   position [ep], every return reads the word that its matching call wrote.
++   A shadow stack [sg] of words records them:
++   - CALL and JAL push the word they write, by [return_address_from].
++   - POPPC, and JMPI on an argument that [isret] accepts, read a word that
++     must be on top of [sg], and pop it.
++   Every step succeeds, and the run reaches [ep].
++
++   [asm_ra_path] is a finite stretch of such a run. [asm_ra_path_plain]
++   gives one for straight-line code that neither calls nor returns. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat eqtype seq.
++Require Import utils oseq word var memory_model low_memory label arch_decl
++  arch_sem values.
++
++Set Implicit Arguments.
++Unset Strict Implicit.
++Unset Printing Implicit Defensive.
++
++Section RA.
++
++Context {syscall_state : Type} {sc_sem : syscall.syscall_sem syscall_state}
++  `{asm_d : asm} {call_conv : calling_convention} {asm_scsem : asm_syscall_sem}
++  {vregs : veneer_regs_info} {avs : asm_veneer_sem}.
++
++Variable p : asm_prog.
++Variable isret : asm_arg -> bool.
++
++(* Word read by a return. POPPC pops it, and JMPI reads its argument. *)
++Definition asm_ret_word (ai : asm_i_r) (js : asm_state) : option pointer :=
++  match ai with
++  | POPPC => if eval_POP js is Ok (_, w) then Some w else None
++  | JMPI d =>
++      if (eval_asm_arg (AK_mem Aligned) (asm_m js) d (lword Uptr) >>= to_pointer) is Ok w
++      then Some w else None
++  | _ => None
++  end.
++
++(* One step of the shadow stack. *)
++Definition asm_ra_next (js : asm_state) (sg sg1 : seq pointer) : Prop :=
++  match onth (asm_c js) (asm_ip js) with
++  | Some ai =>
++      match asmi_i ai with
++      | CALL _ | JAL _ _ => exists ra, return_address_from p js = Some ra /\ sg1 = ra :: sg
++      | POPPC => exists w, asm_ret_word POPPC js = Some w /\ sg = w :: sg1
++      | JMPI d =>
++          if isret d then exists w, asm_ret_word (JMPI d) js = Some w /\ sg = w :: sg1
++          else sg1 = sg
++      | _ => sg1 = sg
++      end
++  | None => sg1 = sg
++  end.
++
++Inductive asm_ra_run (ep : funname * nat) : asm_state -> seq pointer -> Prop :=
++| ara_end js sg : (asm_f js, asm_ip js) = ep -> asm_ra_run js sg
++| ara_step js sg js1 sg1 :
++    (asm_f js, asm_ip js) <> ep -> fetch_and_eval p js = ok js1 -> asm_ra_next js sg sg1 ->
++    asm_ra_run js1 sg1 -> asm_ra_run js sg.
++
++Inductive asm_ra_path (ep : funname * nat) : asm_state -> seq pointer -> asm_state -> seq pointer -> Prop :=
++| arp0 js sg : asm_ra_path js sg js sg
++| arpS js sg js1 sg1 js2 sg2 :
++    (asm_f js, asm_ip js) <> ep -> fetch_and_eval p js = ok js1 -> asm_ra_next js sg sg1 ->
++    asm_ra_path js1 sg1 js2 sg2 -> asm_ra_path js sg js2 sg2.
++
++Lemma asm_ra_run_path ep js sg js' sg' :
++  asm_ra_path ep js sg js' sg' -> asm_ra_run ep js' sg' -> asm_ra_run ep js sg.
++Proof.
++  elim => // j0 g0 j1 g1 j2 g2 hne hs hn _ ih h.
++  exact: ara_step hne hs hn (ih h).
++Qed.
++
++Lemma asm_ra_path_trans ep js1 sg1 js2 sg2 js3 sg3 :
++  asm_ra_path ep js1 sg1 js2 sg2 -> asm_ra_path ep js2 sg2 js3 sg3 ->
++  asm_ra_path ep js1 sg1 js3 sg3.
++Proof.
++  elim => // j0 g0 j1 g1 j2 g2 hne hs hn _ ih h.
++  exact: arpS hne hs hn (ih h).
++Qed.
++
++(* ---- Straight-line code ---------------------------------------------- *)
++
++Definition asm_plain (ai : asm_i_r) : bool :=
++  match ai with
++  | AsmOp _ _ | Declassify_val _ _ | Declassify_mem _ _ | ALIGN | LABEL _ _ | STORELABEL _ _
++  | SysCall _ => true
++  | _ => false
++  end.
++
++Lemma asm_plain_step js js1 ai :
++  onth (asm_c js) (asm_ip js) = Some ai -> asm_plain (asmi_i ai) ->
++  fetch_and_eval p js = ok js1 ->
++  [/\ asm_f js1 = asm_f js, asm_c js1 = asm_c js & asm_ip js1 = (asm_ip js).+1].
++Proof.
++  rewrite /fetch_and_eval => -> + ; rewrite /eval_instr.
++  case: (asmi_i ai) => //=.
++  + by move=> _ [<-].
++  + by move=> k l _ [<-].
++  + by move=> d l _; case: encode_label => // w [<-].
++  + by move=> o args _; t_xrbindP => m _ <-.
++  + by move=> o _; t_xrbindP => m _ <-.
++  + by move=> ty a _ [<-].
++  by move=> z a _ [<-].
++Qed.
++
++Lemma asm_plain_next js sg ai :
++  onth (asm_c js) (asm_ip js) = Some ai -> asm_plain (asmi_i ai) -> asm_ra_next js sg sg.
++Proof. by rewrite /asm_ra_next => ->; case: (asmi_i ai). Qed.
++
++Lemma asm_ra_path_plain ep n js js' sg :
++  asmsem_body_n p ep n js = ok (inl js') ->
++  (forall k, k <= n -> exists2 ai, onth (asm_c js) (asm_ip js + k) = Some ai & asm_plain (asmi_i ai)) ->
++  asm_ra_path ep js sg js' sg.
++Proof.
++  elim: n js => [ | n ih] js /=; rewrite /asmsem_body.
++  + case: eqP => // hne; case hs: fetch_and_eval => [js1 | ] //= [<-] hk.
++    have [ai hai hpl] := hk 0 (leqnn _); rewrite addn0 in hai.
++    exact: (arpS (fun h => hne (esym h)) hs (asm_plain_next sg hai hpl) (arp0 _ _ _)).
++  case: eqP => // hne; case hs: fetch_and_eval => [js1 | ] //= hn hk.
++  have [ai hai hpl] := hk 0 (leq0n _); rewrite addn0 in hai.
++  have [hf hc hip] := asm_plain_step hai hpl hs.
++  apply: (arpS (fun h => hne (esym h)) hs (asm_plain_next sg hai hpl)).
++  apply: (ih js1 hn) => k hk'.
++  have [ai' hai' hpl'] := hk k.+1 hk'.
++  by exists ai' => //; rewrite hc hip addSnnS.
++Qed.
++
++End RA.
+diff --git a/proofs/compiler/ra_passes.v b/proofs/compiler/ra_passes.v
+new file mode 100644
+index 00000000..ee323760
+--- /dev/null
++++ b/proofs/compiler/ra_passes.v
+@@ -0,0 +1,484 @@
++(* * Return-address integrity through the last linear passes *)
++
++(* The linearization proof gives return-address integrity, [lra_run] in
++   lang/linear_ra.v, for the run of an export of the linearized program.
++   Three more passes of the back end then transform the linear program:
++   - stack zeroization, which appends a command to the body of an export.
++   - register clearing, which appends a command to the body of an export.
++   - tunneling, which redirects jumps to the end of chains of labels and
++     local gotos.
++   Each pass keeps [lra_run], for a terminating run of the transformed
++   program:
++   - [sz_lra_run] and [cr_lra_run]. Steps of the old body are steps of the
++     new one. The appended command is plain, without call or return, and
++     its steps stay in it.  This needs the shape of the command that the
++     architecture emits, [sz_cmd_ok] and [cr_cmd_ok], a hypothesis on each
++     architecture.
++   - [tunnel_lra_run]. A redirected jump skips steps of the old program that
++     only execute labels and local gotos. [tunnel_plan_wf_ra] is the proof of
++     [it_tunneling_proof.tunnel_plan_wf] with plain stretches in place of
++     runs. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat eqtype seq.
++From Coq Require Import Utf8.
++Require oseq.
++Require Import seq_extra utils compiler_util label linear linear_sem linear_facts linear_util
++  linear_ra psem sem_one_varmap.
++Require Import stack_zeroization stack_zeroization_proof clear_registers
++  clear_registers_proof tunneling unionfind it_tunneling_proof.
++
++Set SsrOldRewriteGoalsOrder.
++
++#[local] Existing Instance withsubword.
++#[local] Existing Instance do_enforce_defined_variables.
++
++Section WITH_PARAMS.
++
++Context
++  {asm_op syscall_state : Type}
++  {ep : EstateParams syscall_state}
++  {spp : SemPexprParams}
++  {sip : SemInstrParams asm_op syscall_state}
++  {ovm_i : one_varmap_info}
++  {vinfo : veneer_info}.
++
++(* ---------------------------------------------------------------------- *)
++(* Steps of plain instructions                                             *)
++
++Lemma all_onth_ra {T} (P : pred T) c i x : all P c -> oseq.onth c i = Some x -> P x.
++Proof.
++  elim: c i => [ | y c ih] [ | i] //= /andP [hy hc]; [by move=> [<-] | exact: ih].
++Qed.
++
++Lemma step_next P s s1 i :
++  find_instr P s = Some i -> step P s = ok s1 ->
++  match li_i i with
++  | Lopn _ _ _ | Lalign | Llabel _ _ => true
++  | _ => false
++  end ->
++  lfn s1 = lfn s /\ lpc s1 = (lpc s).+1.
++Proof.
++  rewrite /step => -> ; rewrite /eval_instr.
++  case: (li_i i) => //=.
++  + by move=> xs o es; t_xrbindP => *; subst.
++  + by move=> [<-].
++  by move=> k l [<-].
++Qed.
++
++Lemma eval_jump_local P fn lfd lbl s s1 :
++  get_fundef (lp_funcs P) fn = Some lfd ->
++  eval_jump P (fn, lbl) s = ok s1 ->
++  exists2 pc, find_label lbl (lfd_body lfd) = ok pc & lfn s1 = fn /\ lpc s1 = pc.+1.
++Proof.
++  move=> hget; rewrite /eval_jump hget /=; t_xrbindP => pc hpc <-.
++  by exists pc.
++Qed.
++
++Lemma find_label_fresh lbl c1 c2 pc :
++  ~ has (is_label lbl) c1 ->
++  find_label lbl (c1 ++ c2) = ok pc ->
++  size c1 <= pc < size (c1 ++ c2).
++Proof.
++  move=> /negP hn; rewrite /find_label find_cat (negbTE hn).
++  case: ifP => // hlt [<-].
++  by rewrite leq_addr hlt.
++Qed.
++
++(* ---------------------------------------------------------------------- *)
++(* Stack zeroization                                                      *)
++
++Section SZ.
++
++Context
++  (szparams : stack_zeroization_params)
++  (hszparams : h_stack_zeroization_params szparams)
++  (szs_of_fn : funname -> option (stack_zero_strategy * wsize)).
++
++(* The command may contain operations, labels, and branches to the fresh
++   label that it receives. *)
++Definition sz_instr_ok (lbl : label) (i : linstr) : bool :=
++  match li_i i with
++  | Lopn _ _ _ | Lalign | Llabel _ _ => true
++  | Lcond _ l => l == lbl
++  | _ => false
++  end.
++
++Definition sz_cmd_ok : Prop :=
++  forall szs rspn lbl ws_align ws stk_max cmd vars,
++    szp_cmd szparams szs rspn lbl ws_align ws stk_max = ok (cmd, vars) ->
++    all (sz_instr_ok lbl) cmd.
++
++Hypothesis hszcmd : sz_cmd_ok.
++
++Lemma stack_zeroization_lfd_cat rspn fn lfd lfd' :
++  stack_zeroization_lfd szparams szs_of_fn rspn fn lfd = ok lfd' ->
++  exists2 cmd, lfd_body lfd' = lfd_body lfd ++ cmd & all (sz_instr_ok (next_lfd_lbl lfd)) cmd.
++Proof using hszcmd.
++  rewrite /stack_zeroization_lfd.
++  case: szs_of_fn => [[szs ws] | ]; last by move=> [<-]; exists [::]; rewrite ?cats0.
++  case: andb; last by move=> [<-]; exists [::]; rewrite ?cats0.
++  rewrite /stack_zeroization_lfd_body.
++  t_xrbindP=> _ _ _ [cmd vars] hcmd.
++  t_xrbindP=> _ _ <- /=.
++  by exists cmd => //; apply: hszcmd hcmd.
++Qed.
++
++Lemma sz_lra_run lp lp' fn lfd s sg :
++  stack_zeroization_lprog szparams szs_of_fn lp = ok lp' ->
++  get_fundef (lp_funcs lp) fn = Some lfd ->
++  lra_run lp (endpc lp fn) s sg -> lterm lp' (endpc lp' fn) s ->
++  lra_run lp' (endpc lp' fn) s sg.
++Proof using hszparams hszcmd.
++  move=> hsz hget.
++  have [lfd' hzero hget'] := stack_zeroization_lprog_get_fundef hsz hget.
++  have [cmd hbody hall] := stack_zeroization_lfd_cat hzero.
++  have [_ hrsp _] := stack_zeroization_lprog_invariants hsz.
++  have hstep : forall s0 s1, step lp s0 = ok s1 -> step lp' s0 = ok s1.
++  + by move=> s0 s1; apply: (stack_zeroization_lprog_lsem1 hszparams hsz).
++  have hfind : forall s0 i, find_instr lp s0 = Some i -> find_instr lp' s0 = Some i.
++  + by move=> s0 i; apply: (stack_zeroization_proof.find_instrP hsz).
++  have hlab := stack_zeroization_proof.label_in_lprogP hszparams hsz.
++  have hlbl : forall s0 l, get_label_after_pc lp s0 = ok l -> get_label_after_pc lp' s0 = ok l.
++  + by move=> s0 l; apply: (stack_zeroization_proof.get_label_after_pcP hsz).
++  apply: (lra_run_extend hstep hfind hlab (esym hrsp) hlbl hget hget' hbody).
++  move=> {}s {}sg hfn hpc hterm.
++  have hfresh : ~ has (is_label (next_lfd_lbl lfd)) (lfd_body lfd) by apply: next_lfd_lblP.
++  have hcmd : forall k i, size (lfd_body lfd) <= k -> oseq.onth (lfd_body lfd') k = Some i ->
++      sz_instr_ok (next_lfd_lbl lfd) i.
++  + move=> k i hk; rewrite hbody oseq.onth_cat ltnNge hk /= => hi.
++    exact: all_onth_ra hall hi.
++  have hb : size (lfd_body lfd) <= lpc s <= size (lfd_body lfd').
++  + by rewrite hpc leqnn hbody size_cat leq_addr.
++  have hcond : forall s0, lfn s0 = fn -> endpc lp' fn s0 = (lpc s0 != size (lfd_body lfd')).
++  + by move=> s0 hfn0; rewrite /endpc hfn0 eqxx hget'.
++  apply: (lra_run_tail hget' hcond _ _ sg hfn hb hterm).
++  + move=> s0 s1 hfn0 /andP [hlo hhi] hs.
++    have hfi : oseq.onth (lfd_body lfd') (lpc s0) = Some (nth dummy_linstr (lfd_body lfd') (lpc s0)).
++    + exact: linear_facts.onth_nth_size.
++    have hfind0 : find_instr lp' s0 = Some (nth dummy_linstr (lfd_body lfd') (lpc s0)).
++    + by rewrite /find_instr hfn0 hget'.
++    have := hcmd _ _ hlo hfi; rewrite /sz_instr_ok.
++    case hi: li_i => //.
++    1-3: by move=> _; have [-> ->] := step_next hfind0 hs (ltac:(by rewrite hi));
++          split => //; rewrite (leq_trans hlo (leqnSn _)).
++    move=> /eqP ?; subst.
++    move: hs; rewrite /step hfind0 /eval_instr hi; t_xrbindP => b v _ _.
++    case: b.
++    + rewrite hfn0 => /(eval_jump_local hget') [pc hpc0 [-> ->]]; split => //.
++      move: hpc0; rewrite hbody => /(find_label_fresh hfresh) /andP [h1 h2].
++      by rewrite (leq_trans h1 (leqnSn _)).
++    move=> [<-] /=; split => //.
++    by rewrite (leq_trans hlo (leqnSn _)).
++  move=> k i hk hi; have := hcmd _ _ hk hi; rewrite /sz_instr_ok.
++  by case: li_i.
++Qed.
++
++End SZ.
++
++(* ---------------------------------------------------------------------- *)
++(* Register clearing                                                      *)
++
++Section CR.
++
++Context
++  (crparams : clear_registers_params)
++  (hcrparams : h_clear_registers_params crparams)
++  (crs_of_fn : funname -> option clear_registers_strategy).
++
++(* The command contains only operations. *)
++Definition cr_instr_ok (i : linstr) : bool :=
++  if li_i i is Lopn _ _ _ then true else false.
++
++Definition cr_cmd_ok : Prop :=
++  forall crs xs cmd vars, crp_cmd crparams crs xs = ok (cmd, vars) -> all cr_instr_ok cmd.
++
++Hypothesis hcrcmd : cr_cmd_ok.
++
++Lemma clear_registers_lfd_ok lp fn lfd lfd' :
++  clear_registers_lfd crparams crs_of_fn lp fn lfd = ok lfd' ->
++  exists2 cmd, lfd_body lfd' = lfd_body lfd ++ cmd & all cr_instr_ok cmd.
++Proof using hcrcmd.
++  move=> /clear_registers_lfdE [[-> _] | [crs [cmd [vars [_ _ hcmd _ _ _ ->]]]]].
++  + by exists [::]; rewrite ?cats0.
++  by exists cmd => //; apply: hcrcmd hcmd.
++Qed.
++
++Lemma cr_lra_run lp lp' fn lfd s sg :
++  clear_registers_lprog crparams crs_of_fn lp = ok lp' ->
++  get_fundef (lp_funcs lp) fn = Some lfd ->
++  lra_run lp (endpc lp fn) s sg -> lterm lp' (endpc lp' fn) s ->
++  lra_run lp' (endpc lp' fn) s sg.
++Proof using hcrparams hcrcmd.
++  move=> hcr hget.
++  have [lfd' hcrf hget'] := clear_registers_lprog_get_fundef hcr hget.
++  have [cmd hbody hall] := clear_registers_lfd_ok hcrf.
++  have [_ hrsp _] := clear_registers_lprog_invariants hcr.
++  have hstep : forall s0 s1, step lp s0 = ok s1 -> step lp' s0 = ok s1.
++  + by move=> s0 s1; apply: (clear_registers_lprog_lsem1 hcrparams hcr).
++  have hfind : forall s0 i, find_instr lp s0 = Some i -> find_instr lp' s0 = Some i.
++  + by move=> s0 i; apply: (clear_registers_proof.find_instrP hcrparams hcr).
++  have hlab := clear_registers_proof.label_in_lprogP hcrparams hcr.
++  have hlbl : forall s0 l, get_label_after_pc lp s0 = ok l -> get_label_after_pc lp' s0 = ok l.
++  + by move=> s0 l; apply: (clear_registers_proof.get_label_after_pcP hcrparams hcr).
++  apply: (lra_run_extend hstep hfind hlab (esym hrsp) hlbl hget hget' hbody).
++  move=> {}s {}sg hfn hpc hterm.
++  have hcmd : forall k i, size (lfd_body lfd) <= k -> oseq.onth (lfd_body lfd') k = Some i ->
++      cr_instr_ok i.
++  + move=> k i hk; rewrite hbody oseq.onth_cat ltnNge hk /= => hi.
++    exact: all_onth_ra hall hi.
++  have hb : size (lfd_body lfd) <= lpc s <= size (lfd_body lfd').
++  + by rewrite hpc leqnn hbody size_cat leq_addr.
++  have hcond : forall s0, lfn s0 = fn -> endpc lp' fn s0 = (lpc s0 != size (lfd_body lfd')).
++  + by move=> s0 hfn0; rewrite /endpc hfn0 eqxx hget'.
++  apply: (lra_run_tail hget' hcond _ _ sg hfn hb hterm).
++  + move=> s0 s1 hfn0 /andP [hlo hhi] hs.
++    have hfi : oseq.onth (lfd_body lfd') (lpc s0) = Some (nth dummy_linstr (lfd_body lfd') (lpc s0)).
++    + exact: linear_facts.onth_nth_size.
++    have hfind0 : find_instr lp' s0 = Some (nth dummy_linstr (lfd_body lfd') (lpc s0)).
++    + by rewrite /find_instr hfn0 hget'.
++    have := hcmd _ _ hlo hfi; rewrite /cr_instr_ok.
++    case hi: li_i => // _.
++    have [-> ->] := step_next hfind0 hs (ltac:(by rewrite hi)).
++    by rewrite hfn0 (leq_trans hlo (leqnSn _)).
++  move=> k i hk hi; have := hcmd _ _ hk hi; rewrite /cr_instr_ok.
++  by case: li_i.
++Qed.
++
++End CR.
++
++(* ---------------------------------------------------------------------- *)
++(* Tunneling                                                              *)
++
++Section TUNNEL.
++
++Context (p p' : lprog) (pp' : tunnel_program p = ok p').
++
++Lemma nrun_trans cond s1 s2 s3 : nrun p cond s1 s2 -> nrun p cond s2 s3 -> nrun p cond s1 s3.
++Proof.
++  elim => // s s' s'' hc hs hpl _ ih h; apply: nrunS hc hs hpl (ih h).
++Qed.
++
++(* [it_tunneling_proof.path_to], with a plain stretch in place of a run. *)
++Definition path_to_ra fn endpc l l' :=
++  forall s1 s2,
++    eval_jump p (fn, l) s1 = ok s2 ->
++    exists2 s3, nrun p (untilpc endpc) s2 s3 & eval_jump p (fn, l') s1 = ok s3.
++
++Definition path_to0_ra fn endpc l l' :=
++  l = l' \/ path_to_ra fn endpc l l'.
++
++Lemma path_to_ra_trans l2 l1 l3 fn endpc :
++  path_to_ra fn endpc l1 l2 ->
++  path_to_ra fn endpc l2 l3 ->
++  path_to_ra fn endpc l1 l3.
++Proof.
++  move=> h12 h23 s1 s2 hj1.
++  have [s3 hsem1 hj2] := h12 s1 s2 hj1.
++  rewrite (to_estate_eq_eval_jump p (fn, l2) (eval_jump_to_estate hj1)) in hj2.
++  have [s4 hsem2 hj3] := h23 s2 s3 hj2.
++  exists s4; first exact: nrun_trans hsem1 hsem2.
++  rewrite -hj3.
++  apply/to_estate_eq_eval_jump/(eval_jump_to_estate hj1).
++Qed.
++
++Lemma path_to0_ra_trans l2 l1 l3 fn endpc :
++  path_to0_ra fn endpc l1 l2 ->
++  path_to0_ra fn endpc l2 l3 ->
++  path_to0_ra fn endpc l1 l3.
++Proof.
++  move=> [-> // | h1] [ <-| h2].
++  + by rewrite /path_to0_ra; auto.
++  have := path_to_ra_trans h1 h2; rewrite /path_to0_ra; auto.
++Qed.
++
++Definition wf_uf_ra fn endpc (uf:LUF.unionfind) :=
++  forall l, path_to0_ra fn endpc l (LUF.find uf l).
++
++(* The proof of [it_tunneling_proof.tunnel_plan_wf_aux], with [path_to_ra].
++   Its two one-step paths execute a label and a local goto. *)
++Lemma tunnel_plan_wf_ra_aux endpc fn fd :
++  wfend p endpc ->
++  get_fundef (lp_funcs p) fn = Some fd ->
++  let lc := lfd_body fd in
++  forall lc2 i lc1 uf,
++    lc1 ++ i :: lc2 = lc ->
++    (forall l, LUF.find uf l <> l -> l \in labels_of_body lc1) ->
++    wf_uf_ra fn endpc uf ->
++    wf_uf_ra fn endpc (pairfoldl (tunnel_chart fn) uf i lc2).
++Proof using pp'.
++  move=> hend hget /=.
++  move/andP: (p_wf pp') => -[_ /allInP] /=.
++  move=> /(_ _ (get_fundef_in' hget)) /= /andP [hu hgoto].
++  elim => //= i2 lc2 ih i1 lc1 uf hcat hfind hwf.
++  apply (ih i2 (rcons lc1 i1) (tunnel_chart fn uf i1 i2)).
++  + by rewrite cat_rcons.
++  + move=> l; rewrite /tunnel_chart labels_of_body_rcons.
++    case: i1 hcat => ii1 [] /=; try by move=> > _ /hfind ->.
++    case => /=; last by move=> > _ /hfind ->.
++    move=> l1 hcat.
++    have hl1 : LUF.find uf l1 = l1.
++    + case: ((LUF.find uf l1) =P l1) => // /hfind hin.
++      move: hu; rewrite -hcat labels_of_body_cat cat_uniq.
++      move=> /and3P [_ /hasP] []; exists l1 => //.
++      by rewrite labels_of_body_cons /= eqxx.
++    case: i2 hcat => ii2 [] /=; try by move=> > _ /hfind ->.
++    + case; last by move=> > _ /hfind ->.
++      move=> l2 hcat; rewrite LUF.find_union hl1 eq_sym (eq_sym l).
++      case: eqP; last by move=> _ /hfind ->.
++      move=> <- _; rewrite orbC.
++      by case: eqP => // /hfind ->.
++    move=> [fn'  l']; case: eqP => _; last by move=> _ /hfind ->.
++    move=> hcat; rewrite LUF.find_union hl1 eq_sym (eq_sym l).
++    case: eqP; last by move=> _ /hfind ->.
++    move=> <- _; rewrite orbC.
++    by case: eqP => // /hfind ->.
++  rewrite /tunnel_chart.
++  case: i1 hcat => ii1 [] // [] // l1 hcat.
++  have hl1 : LUF.find uf l1 = l1.
++  + case: ((LUF.find uf l1) =P l1) => // /hfind hin.
++    move: hu; rewrite -hcat labels_of_body_cat cat_uniq.
++    move=> /and3P [_ /hasP] []; exists l1 => //.
++    by rewrite labels_of_body_cons /= eqxx.
++  have hcond : forall s1, untilpc endpc (setcpc s1 fn (size lc1).+1).
++  + move=> s1; rewrite /untilpc /=; apply/eqP => ?; subst endpc.
++    move: hend; rewrite /wfend /= hget => hsz.
++    have := eval_jump_label2 (p := p) s1 hget hu hcat.
++    by move=> [_ + _]; rewrite hsz.
++  case: i2 hcat => ii2 [] // [] //.
++  + move=> l2 hcat.
++    have hl2 : LUF.find uf l2 = l2.
++    + case: ((LUF.find uf l2) =P l2) => // /hfind hin.
++      move: hu; rewrite -hcat labels_of_body_cat cat_uniq.
++      move=> /and3P [_ /hasP] []; exists l2 => //.
++      by rewrite !labels_of_body_cons /= eqxx /= orbT.
++    move=> l; rewrite LUF.find_union hl1 hl2 eq_sym.
++    have p12 : path_to_ra fn endpc l1 l2.
++    + move=> s1 s2.
++      have [hj hsz hfindi]:= eval_jump_label2 s1 hget hu hcat.
++      rewrite hj => -[?]; subst s2.
++      exists (setcpc s1 fn (size lc1).+2).
++      + apply: (nrunS (hcond s1)); last exact: nrun0.
++        + by rewrite /step hfindi.
++        by rewrite hfindi => _ [<-].
++      rewrite -cat_rcons in hcat.
++      by have := eval_jump_label s1 hget hu hcat; rewrite size_rcons.
++    case: eqP => hfl; last by apply hwf.
++    apply path_to0_ra_trans with l1.
++    + by rewrite -hfl; apply hwf.
++    by rewrite /path_to0_ra; auto.
++  move=> fn' l2; case: eqP => // ? hcat; subst fn'.
++  move=> l; rewrite LUF.find_union hl1 eq_sym.
++  have p12 : path_to_ra fn endpc l1 l2.
++  + move=> s1 s2.
++    have [hj hsz hfindi]:= eval_jump_label2 s1 hget hu hcat.
++    rewrite hj => -[?]; subst s2.
++    move: hgoto; rewrite -hcat /goto_targets pmap_cat /= all_cat /=.
++    move=> /and3P [_ + _]; rewrite eqxx /= hcat => /labels_of_find [pc hpc].
++    exists (setcpc s1 fn pc.+1).
++    + apply: (nrunS (hcond s1)); last exact: nrun0.
++      + by rewrite /step hfindi /= /eval_instr /= hget /= hpc /=.
++      by rewrite hfindi => _ [<-].
++    by rewrite hget /= hpc.
++  case: eqP => hfl; last by apply hwf.
++  apply path_to0_ra_trans with l1; first by rewrite -hfl; apply hwf.
++  apply path_to0_ra_trans with l2; last by apply hwf.
++  rewrite /path_to0_ra; auto.
++Qed.
++
++Lemma tunnel_plan_wf_ra endpc fn fd :
++  wfend p endpc ->
++  get_fundef (lp_funcs p) fn = Some fd ->
++  let lc := lfd_body fd in
++  let uf := tunnel_plan fn LUF.empty lc in
++  wf_uf_ra fn endpc uf.
++Proof using pp'.
++  move=> hend hget /=.
++  rewrite /tunnel_plan.
++  case heq : (lfd_body fd) => /= [ | i lc2].
++  + by move=> l; rewrite LUF.find_empty /path_to0_ra; auto.
++  have /= /(_ lc2 i [::]):= tunnel_plan_wf_ra_aux hend hget.
++  rewrite heq /=; apply => // l; rewrite LUF.find_empty /path_to0_ra; auto.
++Qed.
++
++Lemma lra_next_tunnel s sg sg1 i :
++  find_instr p s = Some i -> find_instr p' s = Some i ->
++  lra_next p s sg sg1 -> lra_next p' s sg sg1.
++Proof using pp'.
++  move=> hi hi'; rewrite /lra_next hi hi'.
++  case: (li_i i) => //.
++  + move=> o d [w]; rewrite /call_word (get_label_after_pcE pp') (label_in_lprogE pp').
++    by move=> hw ->; exists w.
++  by move=> [w]; rewrite /ret_word (lp_rspE pp') => hw ->; exists w.
++Qed.
++
++Lemma is_cr_tunnel_bore fn uf i : is_cr (li_i (tunnel_bore fn uf i)) = is_cr (li_i i).
++Proof. by case: i => ii [] //= [fn' l']; case: eqP. Qed.
++
++Lemma tunnel_lra_run endpc s sg :
++  wfend p endpc ->
++  lra_run p (untilpc endpc) s sg -> lterm p' (untilpc endpc) s ->
++  lra_run p' (untilpc endpc) s sg.
++Proof using pp'.
++  move=> hend hr [n [s' hn]].
++  elim: n s sg hr hn => [ | n ih] s sg hr //=.
++  rewrite /lsem_body; case: ifP => hc; last by move=> _; apply: lra_end; rewrite hc.
++  case hs': (step p' s) => [s1' | //] /= hn.
++  have [s1 [sg1 [hs hnext hr1]]] := lra_run_inv hr hc.
++  have := find_instrE pp' s.
++  case hi: (find_instr p s) => [i | ]; last by move=> hnone; move: hs'; rewrite /step hnone.
++  move=> [fd hget]; cbv zeta => hi'.
++  set uf := tunnel_plan _ _ _ in hi'.
++  have hwf : wf_uf_ra (lfn s) endpc uf := tunnel_plan_wf_ra hend hget.
++  (* the step of [p'] is the step of [p] *)
++  have hsame : tunnel_bore (lfn s) uf i = i -> lra_run p' (untilpc endpc) s sg.
++  + move=> heq; rewrite heq in hi'.
++    have ? : s1' = s1.
++    + by move: hs hs'; rewrite /step hi hi' (eval_instr_eq pp') => -> [<-].
++    subst s1'.
++    apply: (lra_step hc hs' (lra_next_tunnel hi hi' hnext)).
++    exact: ih hr1 hn.
++  (* a redirected jump, plain, with the stack unchanged *)
++  have hjump : ~~ is_cr (li_i i) -> lra_run p (untilpc endpc) s1' sg ->
++               lra_run p' (untilpc endpc) s sg.
++  + move=> hpl hr'.
++    apply: (lra_step hc hs' _ (ih _ _ hr' hn)).
++    by apply: lra_next_plain'; rewrite hi' => _ [<-]; rewrite is_cr_tunnel_bore.
++  have hpath : forall l', path_to0_ra (lfn s) endpc l' (LUF.find uf l') ->
++      LUF.find uf l' <> l' ->
++      eval_jump p (lfn s, l') s = ok s1 ->
++      eval_jump p (lfn s, LUF.find uf l') s = ok s1' ->
++      lra_run p (untilpc endpc) s1' sg1.
++  + move=> l' [heq | hp] hne hj1 hj2; first by case: hne.
++    have [s3 hn3 hj3] := hp _ _ hj1.
++    move: hj2; rewrite hj3 => -[<-].
++    exact: lra_run_nrun hn3 hr1.
++  case: i hi hi' hs hnext hsame hjump hpath => ii [] /=;
++    try by move=> *; match goal with h : _ = _ -> lra_run _ _ _ _ |- _ => apply: h end.
++  + move=> [fn' l'] hi hi' hs hnext hsame hjump hpath.
++    case: eqP hi' => [heqf | hnef] hi'; last by apply: hsame; rewrite /=; case: eqP.
++    subst fn'.
++    case: (LUF.find uf l' =P l') => [heql | hnel].
++    + by apply: hsame; rewrite /= eqxx heql.
++    have ? : sg1 = sg by move: hnext; rewrite /lra_next hi.
++    subst sg1.
++    apply: hjump => //.
++    move: hs hs'; rewrite /step hi hi' (eval_instr_eq pp') /eval_instr /= => hj1 hj2.
++    exact: hpath (hwf l') hnel hj1 hj2.
++  move=> e l' hi hi' hs hnext hsame hjump hpath.
++  case: (LUF.find uf l' =P l') => [heql | hnel].
++  + by apply: hsame; rewrite /= heql.
++  have ? : sg1 = sg by move: hnext; rewrite /lra_next hi.
++  subst sg1.
++  apply: hjump => //.
++  move: hs hs'; rewrite /step hi hi' (eval_instr_eq pp') /eval_instr /=.
++  t_xrbindP => b v hv hb + b' v' hv' hb'.
++  rewrite hv in hv'; case: hv' => ?; subst v'.
++  rewrite hb in hb'; case: hb' => ?; subst b'.
++  case: b {hb}.
++  + by move=> hj1 hj2; exact: hpath (hwf l') hnel hj1 hj2.
++  by move=> [?] [?]; subst.
++Qed.
++
++End TUNNEL.
++
++End WITH_PARAMS.
+diff --git a/proofs/lang/linear_ra.v b/proofs/lang/linear_ra.v
+index 2f962649..2e9d1742 100644
+--- a/proofs/lang/linear_ra.v
++++ b/proofs/lang/linear_ra.v
+@@ -234,6 +234,103 @@ Qed.
+ 
+ End GPATH.
+ 
++(* ---------------------------------------------------------------------- *)
++(* Runs: extensionality, termination by fuel, plain stretches             *)
++
++Lemma lra_run_ext (cond1 cond2 : lstate -> bool) s sg :
++  cond1 =1 cond2 -> lra_run cond1 s sg -> lra_run cond2 s sg.
++Proof.
++  move=> he; elim => {s sg} [s sg hc | s sg s1 sg1 hc hs hn _ ih].
++  + by apply: lra_end; rewrite -he.
++  by apply: (lra_step _ hs hn ih); rewrite -he.
++Qed.
++
++Definition is_cr (i : linstr_r) : bool :=
++  if i is Lcall _ _ then true else is_ret i.
++
++Lemma lra_next_plain s sg sg1 :
++  (forall i, find_instr P s = Some i -> ~~ is_cr (li_i i)) ->
++  lra_next s sg sg1 -> sg1 = sg.
++Proof.
++  rewrite /lra_next; case: find_instr => [i | //] /(_ i erefl).
++  by case: (li_i i).
++Qed.
++
++Lemma lra_next_plain' s sg :
++  (forall i, find_instr P s = Some i -> ~~ is_cr (li_i i)) -> lra_next s sg sg.
++Proof.
++  rewrite /lra_next; case: find_instr => [i | //] /(_ i erefl).
++  by case: (li_i i).
++Qed.
++
++Lemma step_find s s1 : step P s = ok s1 -> exists i, find_instr P s = Some i.
++Proof. by rewrite /step; case: find_instr => [i | //] _; exists i. Qed.
++
++Definition lterm_inv (cond : lstate -> bool) (s i : lstate) : Prop :=
++  forall n r, lsem_body_n P cond n i = ok (inr r) -> exists m, lsem_body_n P cond m s = ok (inr r).
++
++Definition lterm (cond : lstate -> bool) (s : lstate) : Prop :=
++  exists n s', lsem_body_n P cond n s = ok (inr s').
++
++Lemma lterm_step cond s s1 : lterm cond s -> cond s -> step P s = ok s1 -> lterm cond s1.
++Proof.
++  move=> [[ | n] [s' /=]] // + hc hs; rewrite /lsem_body hc hs /= => h.
++  by exists n, s'.
++Qed.
++
++Lemma lterm_ok cond s : lterm cond s -> cond s -> exists s1, step P s = ok s1.
++Proof.
++  move=> [[ | n] [s' /=]] // + hc; rewrite /lsem_body hc.
++  by case: step => // s1 _; exists s1.
++Qed.
++
++Inductive nrun (cond : lstate -> bool) : lstate -> lstate -> Prop :=
++| nrun0 s : nrun s s
++| nrunS s s1 s2 :
++    cond s -> step P s = ok s1 ->
++    (forall i, find_instr P s = Some i -> ~~ is_cr (li_i i)) ->
++    nrun s1 s2 -> nrun s s2.
++
++Lemma lra_run_inv cond s sg :
++  lra_run cond s sg -> cond s ->
++  exists s1 sg1, [/\ step P s = ok s1, lra_next s sg sg1 & lra_run cond s1 sg1].
++Proof.
++  case => [s0 sg0 hc hc' | s0 sg0 s1 sg1 _ hs hn hr _]; first by rewrite hc' in hc.
++  by exists s1, sg1.
++Qed.
++
++Lemma lra_run_nrun cond s s' sg : nrun cond s s' -> lra_run cond s sg -> lra_run cond s' sg.
++Proof.
++  elim => {s s'} // s s1 s2 hc hs hpl _ ih /lra_run_inv /(_ hc) [s1' [sg1 [hs' hn hr]]].
++  move: hs'; rewrite hs => -[?]; subst s1'.
++  by have ? := lra_next_plain hpl hn; subst sg1; apply: ih.
++Qed.
++
++(* A stretch of code, from [lo] to the end of the body of [fn], whose steps
++   are plain and stay in it. *)
++Lemma lra_run_tail cond fn lfd lo :
++  get_fundef (lp_funcs P) fn = Some lfd ->
++  (forall s, lfn s = fn -> cond s = (lpc s != size (lfd_body lfd))) ->
++  (forall s s1, lfn s = fn -> lo <= lpc s < size (lfd_body lfd) -> step P s = ok s1 ->
++     lfn s1 = fn /\ lo <= lpc s1 <= size (lfd_body lfd)) ->
++  (forall k i, lo <= k -> oseq.onth (lfd_body lfd) k = Some i -> ~~ is_cr (li_i i)) ->
++  forall s sg, lfn s = fn -> lo <= lpc s <= size (lfd_body lfd) -> lterm cond s ->
++    lra_run cond s sg.
++Proof.
++  move=> hget hcond hreg hpl s sg hfn hb [n [s' hn]].
++  elim: n s hfn hb hn => [ | n ih] s hfn /andP [hlo hhi] //=.
++  rewrite /lsem_body hcond //.
++  case: eqP => [heq _ | hne].
++  + by apply: lra_end; rewrite hcond // heq eqxx.
++  have hlt : lpc s < size (lfd_body lfd) by rewrite ltn_neqAle hhi andbT; apply/eqP.
++  case hs: step => [s1 | //] /= hn.
++  have [hfn1 hb1] := hreg _ _ hfn (introT andP (conj hlo hlt)) hs.
++  have hpl' : forall i, find_instr P s = Some i -> ~~ is_cr (li_i i).
++  + by move=> i; rewrite /find_instr hfn hget /=; apply: hpl.
++  apply: (lra_step (sg1 := sg) _ hs (lra_next_plain' sg hpl') (ih _ hfn1 hb1 hn)).
++  by rewrite hcond //; apply/eqP.
++Qed.
++
+ Section MIX.
+ 
+ Context {E E0 : Type -> Type} {wE : with_Error E E0}.
+@@ -300,6 +397,40 @@ Proof.
+   by move=> /LeafVis [[]].
+ Qed.
+ 
++Lemma Leaf_iresult {T} (r : exec T) a : Leaf a (iresult (E := E) r) -> r = ok a.
++Proof.
++  case: r => [v | e] /=; first by move=> /LeafRet ->.
++  by move=> /LeafVis [[]].
++Qed.
++
++Lemma lterm_of_ilsem (cond : lstate -> bool) s r :
++  Leaf r (ilsem (E := E) P cond s) -> lterm cond s.
++Proof.
++  rewrite /ilsem /while => hL.
++  have key : forall (i : lstate) (ir : lstate + lstate), lterm_inv cond s i ->
++      Leaf ir (while_body cond (istep (E := E) P) i) ->
++      sum_pred (lterm_inv cond s) (fun r0 => exists n, lsem_body_n P cond n s = ok (inr r0)) ir.
++  + move=> i ir hi; rewrite (i_lsem_body P cond i) => hL'.
++    have hb := Leaf_iresult hL'; clear hL'.
++    case: ir hb => [i' | r'] hb /=.
++    + move=> n r' h; apply: (hi n.+1); by rewrite /= hb.
++    by apply: (hi 1); rewrite /= hb.
++  have hinv : lterm_inv cond s s by move=> n r' h; exists n.
++  have [n hn] := @Leaf_iter_inv _ _ _ _ _ _ _ key hinv r hL.
++  by exists n, r.
++Qed.
++
++Lemma lterm_of_exportcall fn es r :
++  ilsem_exportcall (E := E) P fn es ≈ Ret r ->
++  lterm (endpc P fn) (ls_export_initial (escs es) (emem es) (evm es) fn).
++Proof.
++  rewrite /ilsem_exportcall => h.
++  have [fd [_ {}h]] := eutt_inv_bind_ret _ _ _ h.
++  have [u [_ {}h]] := eutt_inv_bind_ret _ _ _ h.
++  have [s' [hs _]] := eutt_inv_bind_ret _ _ _ h.
++  apply: (lterm_of_ilsem (r := s')); rewrite hs; exact: Leaf_Ret.
++Qed.
++
+ (* Ghost mix-step semantics, with calls as events. *)
+ Definition gmix_ilstep (g : gstate) : itree (gCallE +' E) gstate :=
+   g' <- iresult (gstep g);;
+@@ -478,3 +609,61 @@ End BRIDGE.
+ End MIX.
+ 
+ End RA.
++
++(* ---------------------------------------------------------------------- *)
++(* A pass that appends code to the body of an export                       *)
++
++Section EXTEND.
++
++Context
++  {asm_op syscall_state : Type}
++  {ep : EstateParams syscall_state}
++  {spp : SemPexprParams}
++  {sip : SemInstrParams asm_op syscall_state}
++  {ovm_i : one_varmap_info}
++  {vinfo : veneer_info}
++  (lp lp' : lprog).
++
++Hypothesis hstep : forall s s1, step lp s = ok s1 -> step lp' s = ok s1.
++Hypothesis hfind : forall s i, find_instr lp s = Some i -> find_instr lp' s = Some i.
++Hypothesis hlab : label_in_lprog lp' = label_in_lprog lp.
++Hypothesis hrsp : lp_rsp lp' = lp_rsp lp.
++Hypothesis hlbl : forall s l, get_label_after_pc lp s = ok l -> get_label_after_pc lp' s = ok l.
++
++Lemma lra_next_extend s sg sg1 i :
++  find_instr lp s = Some i -> lra_next lp s sg sg1 -> lra_next lp' s sg sg1.
++Proof using hfind hlab hlbl hrsp.
++  move=> hi; rewrite /lra_next (hfind hi) hi.
++  case: (li_i i) => //.
++  + move=> o d [w]; rewrite /call_word.
++    case hl: get_label_after_pc => [l | //] hw ->.
++    by exists w => //; rewrite (hlbl hl) hlab.
++  by move=> [w]; rewrite /ret_word hrsp => hw ->; exists w.
++Qed.
++
++Variables (fn : funname) (lfd lfd' : lfundef) (cmd : lcmd).
++Hypothesis hget : get_fundef (lp_funcs lp) fn = Some lfd.
++Hypothesis hget' : get_fundef (lp_funcs lp') fn = Some lfd'.
++Hypothesis hbody : lfd_body lfd' = lfd_body lfd ++ cmd.
++
++Lemma lra_run_extend :
++  (forall s sg, lfn s = fn -> lpc s = size (lfd_body lfd) ->
++     lterm lp' (endpc lp' fn) s -> lra_run lp' (endpc lp' fn) s sg) ->
++  forall s sg, lra_run lp (endpc lp fn) s sg -> lterm lp' (endpc lp' fn) s ->
++    lra_run lp' (endpc lp' fn) s sg.
++Proof using hstep hfind hlab hlbl hrsp hget hget' hbody.
++  move=> htail s sg; elim => {s sg} [s sg hc | s sg s1 sg1 hc hs hn _ ih] hterm.
++  + move: hc; rewrite /endpc hget; case: eqP => [hfn | //] /negPn /eqP hpc.
++    by apply: htail.
++  have [i hi] := step_find hs.
++  have hc' : endpc lp' fn s.
++  + move: hc hi; rewrite /endpc /find_instr hget hget'; case: eqP => // <-.
++    rewrite hget /= hbody size_cat => _ hi.
++    have h := onth_size hi.
++    by apply/eqP => heq; move: h; rewrite heq ltnNge leq_addr.
++  apply: (lra_step hc' (hstep hs) (lra_next_extend hi hn)).
++  exact: (ih (lterm_step hterm hc' (hstep hs))).
++Qed.
++
++End EXTEND.
++

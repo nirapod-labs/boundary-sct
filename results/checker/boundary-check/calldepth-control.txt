@@ -1,0 +1,8 @@
+# control-x86_64.crf16.s
+  k                                                            depth 1
+  f                                                            depth 2
+  max internal call depth: 2; functions: 4
+# control-aarch64.crf16.s
+  _k                                                           depth 1
+  _f                                                           depth 2
+  max internal call depth: 2; functions: 4

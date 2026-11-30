@@ -1,0 +1,11 @@
+// Negative control: the branch condition is a secret. jasmin-ct must
+// reject this program, with and without --sct.
+#[ct = "secret → secret", sct = "secret → secret"]
+export fn leak_branch(reg u64 s) -> reg u64 {
+  reg u64 r;
+  r = 0;
+  if s != 0 {
+    r = 1;
+  }
+  return r;
+}

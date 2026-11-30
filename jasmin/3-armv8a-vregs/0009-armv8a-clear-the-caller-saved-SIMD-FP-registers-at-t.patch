@@ -1,0 +1,199 @@
+From dab44a40786171bc6f6c470577f8afb4712e0bed Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 17:18:57 +0600
+Subject: [PATCH 9/9] armv8a: clear the caller-saved SIMD&FP registers at the
+ end of exports
+
+With SIMD&FP registers in the model, register clearing on ARMv8-A also
+covers V0-V7 and V16-V31, the vector registers that AAPCS64 leaves to
+the callee. Each is set to zero with MOVI v.2D, #0, which writes 0 in
+both 64-bit elements, so in all 128 bits. Like MOV x, #0, it reads only
+an immediate, so it runs whatever the register holds, including a value
+that the program never wrote. EOR v, v, v would read v. A result
+register, V0-V3, is kept, as for general registers.
+
+V8-V15 are not listed. AAPCS64 makes their low 64 bits callee-saved, and
+the calling convention declares them callee-saved in full, so an export
+saves and restores all 128 bits and iasmsem_exportcall checks it.
+Clearing them would destroy the caller's low halves.
+
+General registers stay first in the list, so that CMP sets the flags on
+a general register, the first one to clear. The command checks this.
+
+armv8a_clear_regP covers both instructions, with armv8a_VMOVI0 showing
+that MOVI of 0 gives 0. The xreg conjunct of ideal_regs covers V0-V7 and V16-V31 on
+ARMv8-A, and it_compile_prog_to_asm_ideal_regsP keeps its statement.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ changes/01-feature/clear-registers.md         |  6 ++-
+ .../compiler/armv8a_clear_registers_proof.v   | 33 +++++++++++-----
+ proofs/compiler/armv8a_params.v               | 38 +++++++++++++++----
+ proofs/compiler/it_compiler_proof.v           |  3 +-
+ 4 files changed, 61 insertions(+), 19 deletions(-)
+
+diff --git a/changes/01-feature/clear-registers.md b/changes/01-feature/clear-registers.md
+index 86edce8d3..b7426d98c 100644
+--- a/changes/01-feature/clear-registers.md
++++ b/changes/01-feature/clear-registers.md
+@@ -6,7 +6,9 @@
+   general-purpose registers and `XMM0`-`XMM15`, with `vpxor` on the whole
+   `YMM` register, which needs AVX2. Under the Windows calling convention, it
+   keeps the callee-saved `RDI`, `RSI` and `XMM6`-`XMM15`. On ARMv8-A, it
+-  clears `X0`-`X17`. The pass is proved correct, and the lemma
+-  `it_compile_prog_to_asm_ideal_regsP` states that at the return of the
++  clears `X0`-`X17` with `MOV xN, #0`, and the SIMD&FP registers `V0`-`V7`
++  and `V16`-`V31` with `MOVI vN.2D, #0`, on all 128 bits. `V8`-`V15` are
++  callee-saved and restored in full. The pass is proved correct, and the
++  lemma `it_compile_prog_to_asm_ideal_regsP` states that at the return of the
+   compiled assembly export, cleared registers are zero and flags have their
+   fixed values. ARM Cortex-M and RISC-V reject both options.
+diff --git a/proofs/compiler/armv8a_clear_registers_proof.v b/proofs/compiler/armv8a_clear_registers_proof.v
+index 6fa07956a..743c541b1 100644
+--- a/proofs/compiler/armv8a_clear_registers_proof.v
++++ b/proofs/compiler/armv8a_clear_registers_proof.v
+@@ -32,17 +32,34 @@ Context {call_conv : calling_convention} {vinfo : one_varmap.veneer_info}.
+ 
+ Let fl := sv_of_list fst armv8a_clear_flags.
+ 
++(* [MOVI v.2D, #0] writes 0 in both 64-bit elements, that is, in all 128 bits. *)
++Lemma armv8a_VMOVI0 :
++  armv8a_VMOVI_semi 0%R = 0%R.
++Proof. by apply/eqP; vm_compute. Qed.
++
+ Lemma armv8a_clear_regP : cr_zero_spec fl armv8a_clear_reg.
+ Proof.
+   move=> x i; rewrite /armv8a_clear_reg.
+-  case: eqP => hty // [<-]; split.
+-  + move=> /sv_of_listP; rewrite /= !inE.
++  have hnfl : forall ws, vtype x = aword ws -> ~ Sv.In x fl.
++  - move=> ws hty /sv_of_listP; rewrite /= !inE.
+     by case/orP => [|/orP[|/orP[]]] /eqP ?; subst x.
++  case: eqP => hty.
++  - move=> [<-]; split; first exact: hnfl hty.
++    move=> lp ls; eexists.
++    + rewrite /eval_instr /= /exec_sopn /= /armv8a_reg_size truncate_word_u /=.
++      by rewrite set_var_truncate //= hty.
++    split; last first.
++    + by exists U64; split => //; rewrite Vm.setP_eq hty /= wrepr0.
++    move=> y hy; rewrite Vm.setP_neq //.
++    by apply/eqP => ?; subst y; apply: hy; SvD.fsetdec.
++  case: ifP => // /eqP {}hty.
++  move=> [<-]; split; first exact: hnfl hty.
+   move=> lp ls; eexists.
+-  + rewrite /eval_instr /= /exec_sopn /= /armv8a_reg_size truncate_word_u /=.
++  - rewrite /eval_instr /= /exec_sopn /= truncate_word_u /=.
+     by rewrite set_var_truncate //= hty.
+   split; last first.
+-  + by exists U64; split => //; rewrite Vm.setP_eq hty /= wrepr0.
++  - exists armv8a_xreg_size; split => //.
++    by rewrite Vm.setP_eq hty /= wrepr0 armv8a_VMOVI0.
+   move=> y hy; rewrite Vm.setP_neq //.
+   by apply/eqP => ?; subst y; apply: hy; SvD.fsetdec.
+ Qed.
+@@ -69,9 +86,7 @@ Lemma armv8a_clear_registers_cmdP crs xs cmd vars :
+ Proof.
+   rewrite /armv8a_clear_registers_cmd.
+   case: xs => [//|r rs].
+-  t_xrbindP=> cs hcs <- <-.
+-  have hrty : vtype r = aword reg_size.
+-  + by move: hcs => /=; rewrite /armv8a_clear_reg; case: eqP.
++  t_xrbindP=> /eqP hrty cs hcs <- <-.
+   apply: (cr_cmd_specI armv8a_clear_regP hcs); last by rewrite /fl; SvD.fsetdec.
+   move=> lp fn lc ls hlin hfn hpc /(_ r (mem_head _ _)) [ws [hws hr0]].
+   move: hws; rewrite hrty => -[?]; subst ws.
+@@ -96,11 +111,11 @@ Lemma armv8a_clear_registers_cmd_no_lbl crs xs cmd vars :
+ Proof.
+   rewrite /armv8a_clear_registers_cmd.
+   case: xs => [//|r rs].
+-  t_xrbindP=> cs hcs <- _.
++  t_xrbindP=> _ cs hcs <- _.
+   rewrite all_map all_cat; apply/andP; split; last by case: crs.
+   elim: (mapM_Forall2 hcs) => // x i xs' cs' + _ ih.
+   rewrite /= ih andbT /armv8a_clear_reg.
+-  by case: eqP => // _ [<-].
++  by case: eqP => [_ [<-] // | _]; case: eqP => // _ [<-].
+ Qed.
+ 
+ Lemma armv8a_hcrparams : h_clear_registers_params armv8a_crparams.
+diff --git a/proofs/compiler/armv8a_params.v b/proofs/compiler/armv8a_params.v
+index eb6bc0e4e..b09b7891c 100644
+--- a/proofs/compiler/armv8a_params.v
++++ b/proofs/compiler/armv8a_params.v
+@@ -426,31 +426,55 @@ Definition armv8a_szparams : stack_zeroization_params :=
+ (* ------------------------------------------------------------------------ *)
+ (* Register clearing parameters. *)
+ 
+-(* Caller-saved general-purpose registers R0-R17 under AAPCS64. R18 is not
+-   in the model, R19-R29 and SP are callee-saved, and R30 holds the return
+-   address. This model has no vector register, so Jasmin code writes none. *)
++(* Caller-saved registers under AAPCS64:
++   - general-purpose registers R0-R17. R18 is not in the model, R19-R29 and
++     SP are callee-saved, and R30 holds the return address.
++   - SIMD&FP registers V0-V7 and V16-V31. V8-V15 are not listed. AAPCS64
++     makes their low 64 bits callee-saved, and this model declares them
++     callee-saved in full, in [armv8a_call_conv], so an export restores all
++     128 bits of each and [iasmsem_exportcall] checks it.
++   General-purpose registers come first, so that the first register to clear
++   is one of them, as in [armv8a_clear_registers_cmd]. *)
+ Definition armv8a_clear_regs : seq var :=
+   map to_var [:: R0; R1; R2; R3; R4; R5; R6; R7; R8; R9;
+-                 R10; R11; R12; R13; R14; R15; R16; R17 ].
++                 R10; R11; R12; R13; R14; R15; R16; R17 ]
++  ++ map to_var [:: V0; V1; V2; V3; V4; V5; V6; V7;
++                    V16; V17; V18; V19; V20; V21; V22; V23;
++                    V24; V25; V26; V27; V28; V29; V30; V31 ].
+ 
+ Definition armv8a_clear_flags : seq (var * bool) :=
+   [:: (to_var NF, false); (to_var ZF, true); (to_var CF, true);
+       (to_var VF, false) ].
+ 
+-(* [MOV x, #0] reads nothing. *)
++(* Both instructions read nothing but an immediate, so they run whatever a
++   register holds, even a value that the program never wrote:
++   - [MOV x, #0] for a general-purpose register.
++   - [MOVI v.2D, #0] for a SIMD&FP register, 0 in both 64-bit elements, so
++     in all 128 bits. It is AArch64's zeroing idiom, whereas EOR v, v, v
++     would read v. *)
+ Definition armv8a_clear_reg (x : var) : cexec linstr_r :=
+   if vtype x == aword reg_size then
+     ok (Lopn [:: LLvar (mk_var_i x) ] (Oarmv8a (ARMv8A_op MOV default_opts))
+          [:: Rexpr (fconst reg_size 0) ])
++  else if vtype x == aword armv8a_xreg_size then
++    ok (Lopn [:: LLvar (mk_var_i x) ] (Oarmv8a (ARMv8A_op VMOVI default_opts))
++         [:: Rexpr (fconst U64 0) ])
+   else Error (clear_registers.E.error (compiler_util.pp_s "unexpected register type")).
+ 
+ (* Implementation:
+-     MOV x, #0 for every register x to clear
+-     CMP r, r where r is a cleared register (N=0, Z=1, C=1, V=0)
++     MOV x, #0 for every general-purpose register x to clear
++     MOVI v.2D, #0 for every SIMD&FP register v to clear
++     CMP r, r where r is the first register to clear, a general-purpose
++       register (N=0, Z=1, C=1, V=0)
+      DSB SY; ISB (strategy CRSregs_fence) *)
+ Definition armv8a_clear_registers_cmd
+   (crs : clear_registers_strategy) (xs : seq var) : cexec (lcmd * Sv.t) :=
+   if xs is r :: _ then
++    Let _ :=
++      assert (vtype r == aword reg_size)
++        (clear_registers.E.error
++           (compiler_util.pp_s "the first register to clear is not a general-purpose register"))
++    in
+     Let cmd := mapM armv8a_clear_reg xs in
+     let ri := Rexpr (Fvar (mk_var_i r)) in
+     let lflags := [seq LLvar (mk_var_i (to_var f)) | f <- rflags ] in
+diff --git a/proofs/compiler/it_compiler_proof.v b/proofs/compiler/it_compiler_proof.v
+index b8cdd4aa3..c1fa61c11 100644
+--- a/proofs/compiler/it_compiler_proof.v
++++ b/proofs/compiler/it_compiler_proof.v
+@@ -1626,7 +1626,8 @@ Qed.
+    [crp_regs] that is neither callee-saved nor a result register of [xfd]
+    holds 0 on its full width, and every flag of [crp_flags] holds its fixed
+    value.
+-   - General and vector registers, XMM/YMM on x86-64, are covered.
++   - General and vector registers (XMM/YMM on x86-64; V0-V7 and V16-V31 on
++     ARMv8-A, all 128 bits) are covered.
+    - MMX registers, [regx], are not. The pass does not clear them, since
+      writing them switches the x87 unit to MMX mode.
+    - Callee-saved registers are absent. [iasmsem_exportcall] itself checks

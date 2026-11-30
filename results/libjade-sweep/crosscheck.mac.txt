@@ -1,0 +1,117 @@
+# cross-check on the eight measured exports
+jasminc: cf20b6248d44c4dd3211ebf26b27c0cadefab31bfe148068a4af536aa89a8b52
+libjade: 408898d71aa5d9915cea28be67f08549aa2ea71d
+
+## sha256: this run, then the record
+18dbc9c7328915242ca5a381cd55b01737116be9decdc9ad84dfe24e5905a46f  mlkem768.base.s
+28241e88a41ff0604750f6f53ef39ae794b7f13abe60b2be42147dd920127d98  mldsa65.base.s
+3db7c24b2d4943d7944c6662bd9474e59dea6898947051e03325a3fcc5942562  mlkem768.crf.s
+5315937cb3eb5fc64f0edf7a66941cfb9d25869b7f04014bf61beed66d070349  mldsa65.crf.s
+record: 18dbc9c7328915242ca5a381cd55b01737116be9decdc9ad84dfe24e5905a46f  mlkem768.base.s
+record: 28241e88a41ff0604750f6f53ef39ae794b7f13abe60b2be42147dd920127d98  mldsa65.base.s
+record: 3db7c24b2d4943d7944c6662bd9474e59dea6898947051e03325a3fcc5942562  mlkem768.crf.s
+record: 5315937cb3eb5fc64f0edf7a66941cfb9d25869b7f04014bf61beed66d070349  mldsa65.crf.s
+
+## mmx_mode.py
+file	export	mode	mmx_insns	written	read_only	emms	x87	functions
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_sk	MMX	26	mm0,mm1,mm2,mm3,mm4	-	0	0	3
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_pk	x87	0	-	-	0	0	4
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_dec	MMX	60	mm0,mm1,mm2,mm3,mm4	-	0	0	31
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	both	38	mm0,mm1,mm2,mm3,mm4	-	0	0	28
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand	MMX	36	mm0,mm1,mm2,mm3,mm4	-	0	0	24
+mldsa65.base.s	ml_dsa_65_verify	both	89	mm0,mm1,mm2,mm3,mm4,mm5,mm6	-	0	0	26
+mldsa65.base.s	ml_dsa_65_sign	both	81	mm0,mm1,mm2,mm3,mm4,mm5,mm6	-	0	0	30
+mldsa65.base.s	ml_dsa_65_keygen	MMX	71	mm0,mm1,mm2,mm3,mm4	-	0	0	25
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_sk	x87	31	mm0,mm1,mm2,mm3,mm4	-	1	0	3
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_pk	x87	0	-	-	0	0	4
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_dec	x87	65	mm0,mm1,mm2,mm3,mm4	-	1	0	31
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	x87	43	mm0,mm1,mm2,mm3,mm4	-	1	0	28
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand	x87	41	mm0,mm1,mm2,mm3,mm4	-	1	0	24
+mldsa65.crf.s	ml_dsa_65_verify	x87	96	mm0,mm1,mm2,mm3,mm4,mm5,mm6	-	1	0	26
+mldsa65.crf.s	ml_dsa_65_sign	x87	88	mm0,mm1,mm2,mm3,mm4,mm5,mm6	-	1	0	30
+mldsa65.crf.s	ml_dsa_65_keygen	x87	76	mm0,mm1,mm2,mm3,mm4	-	1	0	25
+
+## mmx_mode.py --witness, base: path to a ret in x87 mode
+# mlkem768.base.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: path to ret in x87
+  line 2695: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2699: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2703: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2708: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2712: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2716: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2881: je .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$1: not taken
+  line 4510: jne .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$46: not taken
+  line 4513: ret in x87
+# mldsa65.base.s ml_dsa_65_verify: path to ret in x87
+  line 26: jbe .Lml_dsa_65_verify$1: not taken
+  line 51: jne .Lml_dsa_65_verify$4: not taken
+  line 54: ret in x87
+# mldsa65.base.s ml_dsa_65_sign: path to ret in x87
+  line 75: jbe .Lml_dsa_65_sign$1: not taken
+  line 99: jne .Lml_dsa_65_sign$4: not taken
+  line 102: ret in x87
+
+## exits.py
+file	export	zeroization	size	bytes	last
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_sk	loopSCT	u256	576	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_pk	loopSCT	u256	2752	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_dec	loopSCT	u256	19072	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	loopSCT	u256	18016	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand	loopSCT	u256	13824	lfence
+mldsa65.base.s	ml_dsa_65_verify	loopSCT	u256	65280	lfence
+mldsa65.base.s	ml_dsa_65_sign	loopSCT	u256	118048	lfence
+mldsa65.base.s	ml_dsa_65_keygen	loopSCT	u256	62528	lfence
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_sk	loopSCT	u256	576	lfence
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_pk	loopSCT	u256	2752	lfence
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_dec	loopSCT	u256	19072	lfence
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	loopSCT	u256	18016	lfence
+mlkem768.crf.s	jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand	loopSCT	u256	13824	lfence
+mldsa65.crf.s	ml_dsa_65_verify	loopSCT	u256	65280	lfence
+mldsa65.crf.s	ml_dsa_65_sign	loopSCT	u256	118048	lfence
+mldsa65.crf.s	ml_dsa_65_keygen	loopSCT	u256	62528	lfence
+
+## written MMX registers: mmx_mode.py on base against the record of mmx_writes.py
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_sk          mmx_mode mm0,mm1,mm2,mm3,mm4          record mm0,mm1,mm2,mm3,mm4  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_pk          mmx_mode -                            record -  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_dec               mmx_mode mm0,mm1,mm2,mm3,mm4          record mm0,mm1,mm2,mm3,mm4  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand        mmx_mode mm0,mm1,mm2,mm3,mm4          record mm0,mm1,mm2,mm3,mm4  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand    mmx_mode mm0,mm1,mm2,mm3,mm4          record mm0,mm1,mm2,mm3,mm4  same
+  ml_dsa_65_verify                                     mmx_mode mm0,mm1,mm2,mm3,mm4,mm5,mm6  record mm0,mm1,mm2,mm3,mm4,mm5,mm6  same
+  ml_dsa_65_sign                                       mmx_mode mm0,mm1,mm2,mm3,mm4,mm5,mm6  record mm0,mm1,mm2,mm3,mm4,mm5,mm6  same
+  ml_dsa_65_keygen                                     mmx_mode mm0,mm1,mm2,mm3,mm4          record mm0,mm1,mm2,mm3,mm4  same
+  exports 8, differences 0
+
+## checker: the sweep against RESULTS/checker/boundary-check.txt (verdict and depth)
+  mlkem768 none16 jade_kem_mlkem_mlkem768_amd64_avx2_check_sk        sweep PASS 2  record PASS 2  same
+  mlkem768 none16 jade_kem_mlkem_mlkem768_amd64_avx2_check_pk        sweep PASS 2  record PASS 2  same
+  mlkem768 none16 jade_kem_mlkem_mlkem768_amd64_avx2_dec             sweep PASS 5  record PASS 5  same
+  mlkem768 none16 jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand      sweep PASS 5  record PASS 5  same
+  mlkem768 none16 jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand  sweep PASS 5  record PASS 5  same
+  mlkem768 crf16  jade_kem_mlkem_mlkem768_amd64_avx2_check_sk        sweep PASS 2  record PASS 2  same
+  mlkem768 crf16  jade_kem_mlkem_mlkem768_amd64_avx2_check_pk        sweep PASS 2  record PASS 2  same
+  mlkem768 crf16  jade_kem_mlkem_mlkem768_amd64_avx2_dec             sweep PASS 5  record PASS 5  same
+  mlkem768 crf16  jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand      sweep PASS 5  record PASS 5  same
+  mlkem768 crf16  jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand  sweep PASS 5  record PASS 5  same
+  mlkem768 crf8   jade_kem_mlkem_mlkem768_amd64_avx2_check_sk        sweep PASS 2  record PASS 2  same
+  mlkem768 crf8   jade_kem_mlkem_mlkem768_amd64_avx2_check_pk        sweep PASS 2  record PASS 2  same
+  mlkem768 crf8   jade_kem_mlkem_mlkem768_amd64_avx2_dec             sweep PASS 5  record PASS 5  same
+  mlkem768 crf8   jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand      sweep PASS 5  record PASS 5  same
+  mlkem768 crf8   jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand  sweep PASS 5  record PASS 5  same
+  mlkem768 cr16   jade_kem_mlkem_mlkem768_amd64_avx2_check_sk        sweep FAIL 2  record FAIL 2  same
+  mlkem768 cr16   jade_kem_mlkem_mlkem768_amd64_avx2_check_pk        sweep FAIL 2  record FAIL 2  same
+  mlkem768 cr16   jade_kem_mlkem_mlkem768_amd64_avx2_dec             sweep FAIL 5  record FAIL 5  same
+  mlkem768 cr16   jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand      sweep FAIL 5  record FAIL 5  same
+  mlkem768 cr16   jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand  sweep FAIL 5  record FAIL 5  same
+  mldsa65  none16 ml_dsa_65_verify                                   sweep PASS 4  record PASS 4  same
+  mldsa65  none16 ml_dsa_65_sign                                     sweep PASS 4  record PASS 4  same
+  mldsa65  none16 ml_dsa_65_keygen                                   sweep PASS 3  record PASS 3  same
+  mldsa65  crf16  ml_dsa_65_verify                                   sweep PASS 4  record PASS 4  same
+  mldsa65  crf16  ml_dsa_65_sign                                     sweep PASS 4  record PASS 4  same
+  mldsa65  crf16  ml_dsa_65_keygen                                   sweep PASS 3  record PASS 3  same
+  mldsa65  crf8   ml_dsa_65_verify                                   sweep PASS 4  record PASS 4  same
+  mldsa65  crf8   ml_dsa_65_sign                                     sweep PASS 4  record PASS 4  same
+  mldsa65  crf8   ml_dsa_65_keygen                                   sweep PASS 3  record PASS 3  same
+  mldsa65  cr16   ml_dsa_65_verify                                   sweep FAIL 4  record FAIL 4  same
+  mldsa65  cr16   ml_dsa_65_sign                                     sweep FAIL 4  record FAIL 4  same
+  mldsa65  cr16   ml_dsa_65_keygen                                   sweep FAIL 3  record FAIL 3  same
+  verdicts 32, differences in verdict, depth or cap 0

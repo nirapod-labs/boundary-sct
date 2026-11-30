@@ -1,0 +1,159 @@
+# control.base.s
+  k                                                            depth 1
+  f                                                            depth 2
+  max internal call depth: 2; functions: 4
+# mldsa44.base.s
+  ml_dsa_44_verify                                             depth 4
+  ml_dsa_44_sign                                               depth 4
+  ml_dsa_44_keygen                                             depth 3
+  max internal call depth: 4; functions: 49
+# mldsa65.base.s
+  ml_dsa_65_verify                                             depth 4
+  ml_dsa_65_sign                                               depth 4
+  ml_dsa_65_keygen                                             depth 3
+  max internal call depth: 4; functions: 49
+# mldsa87.base.s
+  ml_dsa_87_verify                                             depth 4
+  ml_dsa_87_sign                                               depth 4
+  ml_dsa_87_keygen                                             depth 3
+  max internal call depth: 4; functions: 48
+# mlkem1024.base.s
+  jade_kem_mlkem_mlkem1024_amd64_avx2_check_sk                 depth 2
+  jade_kem_mlkem_mlkem1024_amd64_avx2_check_pk                 depth 2
+  jade_kem_mlkem_mlkem1024_amd64_avx2_dec                      depth 5
+  jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand               depth 5
+  jade_kem_mlkem_mlkem1024_amd64_avx2_keypair_derand           depth 5
+  max internal call depth: 5; functions: 37
+# mlkem512.base.s
+  jade_kem_mlkem_mlkem512_amd64_avx2_check_sk                  depth 2
+  jade_kem_mlkem_mlkem512_amd64_avx2_check_pk                  depth 2
+  jade_kem_mlkem_mlkem512_amd64_avx2_dec                       depth 5
+  jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand                depth 5
+  jade_kem_mlkem_mlkem512_amd64_avx2_keypair_derand            depth 5
+  max internal call depth: 5; functions: 39
+# mlkem768.base.s
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_sk                  depth 2
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_pk                  depth 2
+  jade_kem_mlkem_mlkem768_amd64_avx2_dec                       depth 5
+  jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand                depth 5
+  jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand            depth 5
+  max internal call depth: 5; functions: 38
+# proofs-fips202-extracted-toEC_keccak1600.base.s
+  squeeze_m_updstate_avx2x4                                    depth 2
+  absorb_m_updstate_avx2x4                                     depth 2
+  absorb_m_bcast_updstate_avx2x4                               depth 2
+  finish_updstate_avx2x4                                       depth 2
+  init_updstate_avx2x4                                         depth 1
+  ststatus_updstate_avx2x4                                     depth 1
+  squeeze_m_updstate                                           depth 2
+  absorb_m_updstate                                            depth 2
+  finish_updstate                                              depth 2
+  init_updstate                                                depth 1
+  ststatus_updstate                                            depth 1
+  max internal call depth: 2; functions: 29
+# proofs-fips202-extracted-toEC_keccak1600_avx2.base.s
+  max internal call depth: 0; functions: 1
+# proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE.base.s
+  max internal call depth: 0; functions: 1
+# proofs-fips202-extracted-toEC_keccak1600_ref.base.s
+  squeeze_m_updstate                                           depth 2
+  absorb_m_updstate                                            depth 2
+  finish_updstate                                              depth 2
+  init_updstate                                                depth 1
+  ststatus_updstate                                            depth 1
+  max internal call depth: 2; functions: 13
+# proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s
+  squeeze_updstate                                             depth 2
+  absorb_updstate                                              depth 2
+  squeeze_m_updstate                                           depth 2
+  absorb_m_updstate                                            depth 2
+  finish_updstate                                              depth 2
+  init_updstate                                                depth 1
+  ststatus_updstate                                            depth 1
+  max internal call depth: 2; functions: 19
+# proofs-safety-fips202-extracted-toEC_keccak1600.base.s
+  squeeze_m_updstate_avx2x4                                    depth 2
+  absorb_m_updstate_avx2x4                                     depth 2
+  absorb_m_bcast_updstate_avx2x4                               depth 2
+  finish_updstate_avx2x4                                       depth 2
+  init_updstate_avx2x4                                         depth 1
+  ststatus_updstate_avx2x4                                     depth 1
+  squeeze_m_updstate                                           depth 2
+  absorb_m_updstate                                            depth 2
+  finish_updstate                                              depth 2
+  init_updstate                                                depth 1
+  ststatus_updstate                                            depth 1
+  max internal call depth: 2; functions: 29
+# proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s
+  squeeze_updstate_avx2x4                                      depth 2
+  absorb_updstate_avx2x4                                       depth 2
+  absorb_bcast_updstate_avx2x4                                 depth 2
+  squeeze_updstate                                             depth 2
+  absorb_updstate                                              depth 2
+  squeeze_m_updstate_avx2x4                                    depth 2
+  absorb_m_updstate_avx2x4                                     depth 2
+  absorb_m_bcast_updstate_avx2x4                               depth 2
+  finish_updstate_avx2x4                                       depth 2
+  init_updstate_avx2x4                                         depth 1
+  ststatus_updstate_avx2x4                                     depth 1
+  squeeze_m_updstate                                           depth 2
+  absorb_m_updstate                                            depth 2
+  finish_updstate                                              depth 2
+  init_updstate                                                depth 1
+  ststatus_updstate                                            depth 1
+  max internal call depth: 2; functions: 44
+# src-fips202-avx2-common-keccak1600_avx2_test.base.s
+  _sha3_256A_A1184                                             depth 2
+  max internal call depth: 2; functions: 3
+# src-fips202-avx2-test-keccakf1600_avx2.base.s
+  keccakf1600x1_avx2                                           depth 2
+  keccakf1600_avx2                                             depth 2
+  max internal call depth: 2; functions: 5
+# src-fips202-avx2-test-keccakf1600_avx2x4.base.s
+  keccakf1600x4                                                depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-avx2-test-keccakf1600_avx2x4_alt.base.s
+  keccakf1600x4_alt                                            depth 2
+  max internal call depth: 2; functions: 4
+# src-fips202-avx2-test-keccakf1600_avx2x4_nat.base.s
+  keccakf1600x4_nat                                            depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-avx2-test-keccakf1600_avx2x4_ref.base.s
+  keccakf1600x4_ref                                            depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-ref-common-keccak1600_ref_test.base.s
+  _sha3_256A_A1184                                             depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-ref-common-keccakf1600_opt.base.s
+  keccakf1600_opt                                              depth 0
+  max internal call depth: 0; functions: 1
+# src-fips202-ref-common-keccakf1600_pround_basic.base.s
+  pround_basic_inlined                                         depth 0
+  max internal call depth: 0; functions: 1
+# src-fips202-ref-test-keccakf1600.base.s
+  keccakf1600                                                  depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-ref-test-keccakf1600_basic.base.s
+  keccakf1600_basic                                            depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-ref-test-keccakf1600_opt.base.s
+  keccakf1600_opt                                              depth 1
+  max internal call depth: 1; functions: 2
+# src-fips202-ref-test-keccakf1600_ref.base.s
+  keccakf1600_ref                                              depth 2
+  max internal call depth: 2; functions: 3
+# src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s
+  shake256x4_A128__A32_A1_avx2x4                               depth 1
+  shake128x4_absorb_squeeze3blocks_avx2x4                      depth 1
+  shake128x4_absorb_avx2x4                                     depth 0
+  shake256_A32__A1600_avx2                                     depth 2
+  shake256_A32__A1120_avx2                                     depth 2
+  sha3_256A_A1568_avx2                                         depth 2
+  sha3_256A_A1184_avx2                                         depth 2
+  shake128_next_state_avx2                                     depth 2
+  shake128_absorb_squeeze3blocks_avx2                          depth 2
+  shake256x4_A128__A32_A1_avx2                                 depth 1
+  shake256_A128__A32_A1_avx2                                   depth 2
+  sha3_512A_A64_avx2                                           depth 2
+  sha3_512A_A33_avx2                                           depth 2
+  max internal call depth: 2; functions: 17

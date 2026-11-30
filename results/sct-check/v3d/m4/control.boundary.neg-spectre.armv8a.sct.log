@@ -1,0 +1,2 @@
+"neg-spectre.jazz", line 17 (4-20):
+speculative constant type checker: q +64u (64u) 8 *64u r has type #transient but should be at most #public

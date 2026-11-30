@@ -1,0 +1,11 @@
+# Build of Jasmin with patch series 3, made by measure/compilers.sh, collected from its output
+date: 2026-11-27T04:32:24Z
+host: Darwin 27.0.0 arm64; Apple M4; 10 cores
+jasmin: nirapod-labs/jasmin 87a265eccd7ebd7b73f954bffa482715c6c771de with series 3 applied by git am, commit 230f2c261e8843dfb2940054ff3d2c9817ad4511, tree bdd54ba817c339d617783b9893375ccf10255470
+The OCaml toplevel, version 4.14.4
+The Rocq Prover, version 9.0.1
+command: make -j8 build (proofs, extraction, jasminc)
+result: exit 0, 439 s, 225 .vo, 0 warnings
+admitted: 0 occurrences of Admitted or admit under proofs/
+jasminc sha256: 888123164becb4825889fda8356d33f9e0f7731d697cd401e700634a591f8b3f
+regression: ../equivalence/regress-simd.txt compiles and assembles every example and success test of this tree in four modes

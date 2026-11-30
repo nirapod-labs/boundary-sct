@@ -1,0 +1,8 @@
+/* Security types:
+modmsf jz_pubkey_tweak_add : #transient * #transient *
+                                                #transient ->
+                   #secret
+                   output corruption: #transient
+ constraints:
+
+*/

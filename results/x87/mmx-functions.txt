@@ -1,0 +1,20 @@
+# Functions of the shipped libjade x86-64 assembly that write an MMX register (AT&T destination %mm0-%mm7).
+# A function starts at an export or a call target; other labels belong to the function above. Command:
+#   cd $LIBJADE && awk -f mmx_functions.awk asm/mlkem/avx2/mlkem768_avx2_sct.s asm/mldsa/avx2/mldsa65_avx2_sct.s
+asm/mlkem/avx2/mlkem768_avx2_sct.s: .L_shake256_A32__AZCT$1: %mm1 %mm2 %mm3 %mm4
+asm/mlkem/avx2/mlkem768_avx2_sct.s: .L_sha3_256A_APK$1: %mm1 %mm2 %mm3 %mm4
+asm/mlkem/avx2/mlkem768_avx2_sct.s: .L_sha3_512A_A64$1: %mm1 %mm2 %mm3 %mm4
+asm/mlkem/avx2/mlkem768_avx2_sct.s: .L_sha3_512A_A33$1: %mm2 %mm3 %mm4
+asm/mlkem/avx2/mlkem768_avx2_sct.s: .L_keccakf1600_opt$1: %mm0
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L__verify_internal$1: %mm0
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L__sign_internal$1: %mm0
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L__keygen_internal$1: %mm0 %mm1
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L__derive_commitment_hash$1: %mm0 %mm1 %mm2 %mm4
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .Lhash_verification_key$1: %mm0 %mm1 %mm2 %mm4
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L__derive_message_representative$1: %mm0 %mm3 %mm4 %mm1 %mm2
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L_shake256_A64__A128$1: %mm1 %mm2 %mm4
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L_shake256_A128__A32_A2$1: %mm1 %mm2 %mm4
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .Lshake256_squeezeblock$1: %mm0 %mm1
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .LA64___squeeze_state$1: %mm1 %mm0 %mm2 %mm4
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L_absorb_m_state$1: %mm4 %mm5 %mm6
+asm/mldsa/avx2/mldsa65_avx2_sct.s: .L_keccakf1600_opt$1: %mm3

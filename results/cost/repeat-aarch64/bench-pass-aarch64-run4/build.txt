@@ -1,0 +1,87 @@
+# generation
+simd/secp.none.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 $SECP/src/jasmin/secp256k1.jazz
+simd/secp.clear-regs.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs $SECP/src/jasmin/secp256k1.jazz
+simd/secp.clear-regs-fence.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence $SECP/src/jasmin/secp256k1.jazz
+simd/sha2.none.s: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src/aarch64/sha2 -I Sha512Kernel=$SHA2/src/aarch64/sha2 -I Sha256KernelX=$SHA2/src/aarch64/sha2 -I Sha512KernelX=$SHA2/src/aarch64/sha2 build/cost/bench-pass-aarch64-run4/simd/sha2-aarch64-sha2.jazz
+simd/sha2.clear-regs.s: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src/aarch64/sha2 -I Sha512Kernel=$SHA2/src/aarch64/sha2 -I Sha256KernelX=$SHA2/src/aarch64/sha2 -I Sha512KernelX=$SHA2/src/aarch64/sha2 -clear-regs build/cost/bench-pass-aarch64-run4/simd/sha2-aarch64-sha2.jazz
+simd/sha2.clear-regs-fence.s: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src/aarch64/sha2 -I Sha512Kernel=$SHA2/src/aarch64/sha2 -I Sha256KernelX=$SHA2/src/aarch64/sha2 -I Sha512KernelX=$SHA2/src/aarch64/sha2 -clear-regs-fence build/cost/bench-pass-aarch64-run4/simd/sha2-aarch64-sha2.jazz
+simd/ctl.none.s: jasminc -arch armv8a -system macosx checker/boundary-control.jazz
+simd/ctl.clear-regs.s: jasminc -arch armv8a -system macosx -clear-regs checker/boundary-control.jazz
+simd/ctl.clear-regs-fence.s: jasminc -arch armv8a -system macosx -clear-regs-fence checker/boundary-control.jazz
+boundary/secp.none.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 $SECP/src/jasmin/secp256k1.jazz
+boundary/secp.clear-regs.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs $SECP/src/jasmin/secp256k1.jazz
+boundary/secp.clear-regs-fence.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+boundary/ctl.none.s: jasminc -arch armv8a -system macosx checker/boundary-control.jazz
+boundary/ctl.clear-regs.s: jasminc -arch armv8a -system macosx -clear-regs checker/boundary-control.jazz
+boundary/ctl.clear-regs-fence.s: jasminc -arch armv8a -system macosx -clear-regs-fence checker/boundary-control.jazz
+# link
+simd/secp.none.ren.s: 19 exports renamed with __aa
+simd/secp.clear-regs.ren.s: 19 exports renamed with __cr
+simd/secp.clear-regs-fence.ren.s: 19 exports renamed with __crf
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-simd-secp-L0 cost/bench-pass.c residue/probe_aarch64.S simd/secp.none.s simd/secp.none.ren.s simd/secp.clear-regs.ren.s simd/secp.clear-regs-fence.ren.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-simd-secp-L1 cost/bench-pass.c residue/probe_aarch64.S simd/secp.none.ren.s simd/secp.clear-regs.ren.s simd/secp.clear-regs-fence.ren.s simd/secp.none.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-simd-secp-L2 cost/bench-pass.c residue/probe_aarch64.S simd/secp.clear-regs.ren.s simd/secp.clear-regs-fence.ren.s simd/secp.none.s simd/secp.none.ren.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-simd-secp-L3 cost/bench-pass.c residue/probe_aarch64.S simd/secp.clear-regs-fence.ren.s simd/secp.none.s simd/secp.none.ren.s simd/secp.clear-regs.ren.s
+simd/sha2.none.ren.s: 42 exports renamed with __aa
+simd/sha2.clear-regs.ren.s: 42 exports renamed with __cr
+simd/sha2.clear-regs-fence.ren.s: 42 exports renamed with __crf
+cc -O2 -DBP_SHA2 -DSHA2_UNIT=aarch64_sha2 -DTARGETS_H="bench-pass-targets.h" -o bench-simd-sha2-L0 cost/bench-pass.c residue/probe_aarch64.S simd/sha2.none.s simd/sha2.none.ren.s simd/sha2.clear-regs.ren.s simd/sha2.clear-regs-fence.ren.s
+cc -O2 -DBP_SHA2 -DSHA2_UNIT=aarch64_sha2 -DTARGETS_H="bench-pass-targets.h" -o bench-simd-sha2-L1 cost/bench-pass.c residue/probe_aarch64.S simd/sha2.none.ren.s simd/sha2.clear-regs.ren.s simd/sha2.clear-regs-fence.ren.s simd/sha2.none.s
+cc -O2 -DBP_SHA2 -DSHA2_UNIT=aarch64_sha2 -DTARGETS_H="bench-pass-targets.h" -o bench-simd-sha2-L2 cost/bench-pass.c residue/probe_aarch64.S simd/sha2.clear-regs.ren.s simd/sha2.clear-regs-fence.ren.s simd/sha2.none.s simd/sha2.none.ren.s
+cc -O2 -DBP_SHA2 -DSHA2_UNIT=aarch64_sha2 -DTARGETS_H="bench-pass-targets.h" -o bench-simd-sha2-L3 cost/bench-pass.c residue/probe_aarch64.S simd/sha2.clear-regs-fence.ren.s simd/sha2.none.s simd/sha2.none.ren.s simd/sha2.clear-regs.ren.s
+simd/ctl.none.ren.s: 2 exports renamed with __aa
+simd/ctl.clear-regs.ren.s: 2 exports renamed with __cr
+simd/ctl.clear-regs-fence.ren.s: 2 exports renamed with __crf
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-simd-ctl-L0 cost/bench-pass.c residue/probe_aarch64.S simd/ctl.none.s simd/ctl.none.ren.s simd/ctl.clear-regs.ren.s simd/ctl.clear-regs-fence.ren.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-simd-ctl-L1 cost/bench-pass.c residue/probe_aarch64.S simd/ctl.none.ren.s simd/ctl.clear-regs.ren.s simd/ctl.clear-regs-fence.ren.s simd/ctl.none.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-simd-ctl-L2 cost/bench-pass.c residue/probe_aarch64.S simd/ctl.clear-regs.ren.s simd/ctl.clear-regs-fence.ren.s simd/ctl.none.s simd/ctl.none.ren.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-simd-ctl-L3 cost/bench-pass.c residue/probe_aarch64.S simd/ctl.clear-regs-fence.ren.s simd/ctl.none.s simd/ctl.none.ren.s simd/ctl.clear-regs.ren.s
+boundary/secp.none.ren.s: 19 exports renamed with __aa
+boundary/secp.clear-regs.ren.s: 19 exports renamed with __cr
+boundary/secp.clear-regs-fence.ren.s: 19 exports renamed with __crf
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-boundary-secp-L0 cost/bench-pass.c residue/probe_aarch64.S boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-boundary-secp-L1 cost/bench-pass.c residue/probe_aarch64.S boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.none.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-boundary-secp-L2 cost/bench-pass.c residue/probe_aarch64.S boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.none.s boundary/secp.none.ren.s
+cc -O2 -Iresidue -DTARGETS_H="targets_secp256k1.h" -o bench-boundary-secp-L3 cost/bench-pass.c residue/probe_aarch64.S boundary/secp.clear-regs-fence.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s
+boundary/ctl.none.ren.s: 2 exports renamed with __aa
+boundary/ctl.clear-regs.ren.s: 2 exports renamed with __cr
+boundary/ctl.clear-regs-fence.ren.s: 2 exports renamed with __crf
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-boundary-ctl-L0 cost/bench-pass.c residue/probe_aarch64.S boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-boundary-ctl-L1 cost/bench-pass.c residue/probe_aarch64.S boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.none.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-boundary-ctl-L2 cost/bench-pass.c residue/probe_aarch64.S boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s
+cc -O2 -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-boundary-ctl-L3 cost/bench-pass.c residue/probe_aarch64.S boundary/ctl.clear-regs-fence.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s
+3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc  boundary/ctl.clear-regs-fence.s
+1dd327054b1d324f4f4d376ada41594cb8491307acfaf37e356cc99bac7da897  boundary/ctl.clear-regs.s
+b76cbf10fa33a0aa2302638cb258431b03e87383d6772cf13dede443604d3678  boundary/ctl.none.s
+4edc55d1c8516775555c78da28f74b60230e3f277509f86049996f5062cd99ea  boundary/secp.clear-regs-fence.s
+75ff41f5007e33cd6a95e06b8c7cb9c6c6fd80e23a48692c96fccceaf7dc16f0  boundary/secp.clear-regs.s
+d1a2025b878288a59082c6e21d5cdf2c4c4f83ccb9a79e4c797ae62eceda7ae8  boundary/secp.none.s
+35357433fdf21cbce23d13d4c5a2294455e3922ec5daba14ac2fdf6896c54e53  simd/ctl.clear-regs-fence.s
+a7c19cf23269e19d7a42e3c273523ec8107cda95eeb9e59ff04b9ee8ce42792f  simd/ctl.clear-regs.s
+d0328b458bca6e89544313c589d6a3067b02bbc9baf4c31b3913e18cde16f018  simd/ctl.none.s
+f01aeed5dcae56b8feb56805be6a7cbf19601cb48c22159902c5a7f0be926c03  simd/secp.clear-regs-fence.s
+399ffe124aba06c3f94b185696037629e61940728888e079fea94cf18a8e08ce  simd/secp.clear-regs.s
+7e1be78219f030553dc120f9b0e9dc788d1cf9bc6522cdb9e6e396aae51448d2  simd/secp.none.s
+510236dcd2ca0955d7e89f142e67661b83fe0a451a40d966733062bf3c8f0f2f  simd/sha2.clear-regs-fence.s
+295621e3b3d073cbc21dca586c3eb0a391fbfd79d94fcd59ff478444aedb4c71  simd/sha2.clear-regs.s
+318d986563e0c7857a44c344825563036c8d3e5d53ac03d5950dd51a05f497eb  simd/sha2.none.s
+# boundary check of the measured builds
+boundary/secp.clear-regs-fence.log:check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_keypair_sec PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_keypair_create PASS (depth 3, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_negate PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_seckey_negate PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_ecdsa_verify PASS (depth 4, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_ecdsa_sign PASS (depth 4, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_sig_normalize PASS (depth 1, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_scalar_check PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_check PASS (depth 0, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_decompress PASS (depth 2, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_pubkey_create PASS (depth 3, cap 16)
+boundary/secp.clear-regs-fence.log:check-boundary: jz_seckey_verify PASS (depth 0, cap 16)

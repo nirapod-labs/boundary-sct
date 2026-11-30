@@ -1,0 +1,2 @@
+results/** linguist-detectable=false
+*.recorded.sh linguist-detectable=false

@@ -1,0 +1,7 @@
+/* Security types:
+modmsf safe_spectre : #transient * #transient * #transient ->
+                   #public
+                   output corruption: #public
+ constraints:
+
+*/

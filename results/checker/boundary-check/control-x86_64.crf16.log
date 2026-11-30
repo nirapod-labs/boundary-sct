@@ -1,0 +1,2 @@
+check-boundary: k FAIL (depth 0, cap 16): k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 16)

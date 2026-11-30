@@ -1,0 +1,118 @@
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.clear-regs.s, export _f
+@@ -67,8 +65,6 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+-	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.clear-regs.s, export _jz_seckey_verify
+@@ -8686,8 +8650,6 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+-	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.sb.s, export _f
+@@ -67,8 +66,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+-	isb
++	sb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.sb.s, export _jz_seckey_verify
+@@ -8686,8 +8668,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+-	isb
++	sb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.nsh.s, export _f
+@@ -67,7 +67,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
++	dsb nsh
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.nsh.s, export _jz_seckey_verify
+@@ -8686,7 +8686,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
++	dsb nsh
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.ish.s, export _f
+@@ -67,7 +67,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
++	dsb ish
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.ish.s, export _jz_seckey_verify
+@@ -8686,7 +8686,7 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
++	dsb ish
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.isb.s, export _f
+@@ -67,7 +66,6 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.isb.s, export _jz_seckey_verify
+@@ -8686,7 +8668,6 @@
+ 	mov 	x16, #0
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+-	dsb sy
+ 	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+== diff -U3 boundary/ctl.clear-regs-fence.s boundary/ctl.dsb.s, export _f
+@@ -68,7 +67,6 @@
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+ 	dsb sy
+-	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2
+== diff -U3 boundary/secp.clear-regs-fence.s boundary/secp.dsb.s, export _jz_seckey_verify
+@@ -8687,7 +8669,6 @@
+ 	mov 	x17, #0
+ 	cmp 	x1, x1
+ 	dsb sy
+-	isb
+ 	ldr 	x30, [sp], #16
+ 	ret
+ 	.p2align	2

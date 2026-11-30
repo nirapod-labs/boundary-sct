@@ -1,0 +1,8 @@
+/* Security types:
+modmsf jz_ecdsa_verify : #transient * #transient *
+                                            #transient ->
+                   #secret
+                   output corruption: #transient
+ constraints:
+
+*/

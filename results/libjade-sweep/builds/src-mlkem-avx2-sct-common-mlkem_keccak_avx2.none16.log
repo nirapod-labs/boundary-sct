@@ -1,0 +1,13 @@
+check-boundary: shake256x4_A128__A32_A1_avx2x4 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: shake128x4_absorb_squeeze3blocks_avx2x4 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: shake128x4_absorb_avx2x4 FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: shake256_A32__A1600_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R11
+check-boundary: shake256_A32__A1120_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: sha3_256A_A1568_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: sha3_256A_A1184_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: shake128_next_state_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: shake128_absorb_squeeze3blocks_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: shake256x4_A128__A32_A1_avx2 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: shake256_A128__A32_A1_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: sha3_512A_A64_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: sha3_512A_A33_avx2 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10

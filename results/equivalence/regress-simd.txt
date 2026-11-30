@@ -1,0 +1,8 @@
+x86-64 [no option]: 364 files, 364 ok, 0 fail
+x86-64 [-clear-regs]: 364 files, 364 ok, 0 fail
+x86-64 [-clear-regs-fence]: 364 files, 364 ok, 0 fail
+x86-64 [-stack-zero=loop -clear-regs-fence]: 364 files, 364 ok, 0 fail
+armv8a [no option]: 49 files, 49 ok, 0 fail
+armv8a [-clear-regs]: 49 files, 49 ok, 0 fail
+armv8a [-clear-regs-fence]: 49 files, 49 ok, 0 fail
+armv8a [-stack-zero=loop -clear-regs-fence]: 49 files, 49 ok, 0 fail

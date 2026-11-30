@@ -1,0 +1,215 @@
+From cfaf051cde6b91e8f6b451ffffc68bb75d039bf2 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Sat, 28 Nov 2026 10:39:42 +0000
+Subject: [PATCH 10/10] Require DSB SY before every ISB of a checked ARMv8-A function
+
+On ARMv8-A the speculation barrier is DSB SY then ISB. check_export
+asked for DSB SY only before the final ISB of an export. An ISB
+elsewhere, in the export or in a function that it reaches, passed the
+fence test whatever came before it.
+
+In boundary_check.v, check_instr asks before_fence to accept the
+instructions before every fence, not only before the final one.
+check_export_before_fence proves that if check_export accepts an export,
+then before_fence accepts the instructions before each fence of the
+export and of every function that it reaches.
+
+In armv8a_boundary_check.v, armv8a_before_fence_take proves that the
+test accepts the instructions before position i only if DSB SY is at
+position i - 1. armv8a_check_export_isb_paired and
+armv8a_check_export_isb_after_dsb prove that in an accepted export and
+in every function that it reaches, every ISB comes right after DSB SY.
+
+x86_before_fence accepts any instructions, so the checker is unchanged
+on x86-64.
+
+checkBoundary.ml passes the parameter to check_fun and check_instr. On
+FAIL, its diagnostic names the instruction before a fence that the
+architecture does not accept there.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ compiler/src/checkBoundary.ml           | 11 +++--
+ proofs/compiler/armv8a_boundary_check.v | 54 ++++++++++++++++++++++++-
+ proofs/compiler/boundary_check.v        | 34 ++++++++++++++--
+ 3 files changed, 90 insertions(+), 9 deletions(-)
+
+diff --git a/compiler/src/checkBoundary.ml b/compiler/src/checkBoundary.ml
+index ee8b67c64..d27f4447e 100644
+--- a/compiler/src/checkBoundary.ml
++++ b/compiler/src/checkBoundary.ml
+@@ -85,7 +85,12 @@ let instr_reason asm_d p bcp r h fn f c i ai =
+   | SysCall _ -> "SysCall (rejected: the printers emit a call to external code)"
+   | _ ->
+       if is_fence_at asm_d bcp.bcp_is_fence ai then
+-        "fence that is the last instruction of a function other than the export"
++        if not (bcp.bcp_before_fence (Seq.take (nat i) c)) then
++          if i = 0 then "this fence needs instructions before it"
++          else
++            Printf.sprintf "this fence may not follow %s"
++              (pp_instr asm_d (List.nth c (i - 1)).asmi_i)
++        else "fence that is the last instruction of a function other than the export"
+       else "the body ends with an instruction that falls through"
+ 
+ (* First Jcc of the program whose label is missing. *)
+@@ -132,7 +137,7 @@ let first_failure asm_d p bcp fn cap =
+       Printf.sprintf "call depth %d is above the cap %d"
+         (int (Seq.nth Datatypes.O h Datatypes.O)) cap
+     else
+-      match List.find_opt (fun g -> not (check_fun asm_d p jr isf ap r h (Obj.magic fn) g)) r with
++      match List.find_opt (fun g -> not (check_fun asm_d p jr isf bf ap r h (Obj.magic fn) g)) r with
+       | Some g ->
+           begin match Var0.get_fundef p.asm_funcs g with
+           | None -> Printf.sprintf "%s: reached, but not a function of the program" (pp_fn g)
+@@ -143,7 +148,7 @@ let first_failure asm_d p bcp fn cap =
+               let rec find i = function
+                 | [] -> Printf.sprintf "%s: no failing instruction found" (pp_fn g)
+                 | ai :: rest ->
+-                    if check_instr asm_d p jr isf ap r h fn g c (nat i) ai.asmi_i
++                    if check_instr asm_d p jr isf bf ap r h fn g c (nat i) ai.asmi_i
+                     then find (i + 1) rest
+                     else
+                       Printf.sprintf "%s, instruction %d: %s: %s" (pp_fn g) i
+diff --git a/proofs/compiler/armv8a_boundary_check.v b/proofs/compiler/armv8a_boundary_check.v
+index 39f595163..7ce235c5d 100644
+--- a/proofs/compiler/armv8a_boundary_check.v
++++ b/proofs/compiler/armv8a_boundary_check.v
+@@ -8,7 +8,8 @@ Require Import armv8a_decl armv8a_instr_decl armv8a.
+    register clearing ends every export with these two instructions, by
+    [armv8a_clear_registers_cmd] in armv8a_params.v. The checker's fence
+    is ISB, the second of them, and [armv8a_before_fence] asks for DSB SY
+-   right before the final ISB of an export. *)
++   right before every ISB of a checked function, among them the final ISB
++   of an export. *)
+ Definition armv8a_is_fence
+     (ai : @asm_i_r _ _ _ _ _ _ _ armv8a_op_decl) : bool :=
+   if ai is AsmOp (ARMv8A_op ISB _) _ then true else false.
+@@ -18,7 +19,7 @@ Definition armv8a_is_fence
+ Definition armv8a_is_dsb (ai : @asm_i_r _ _ _ _ _ _ _ armv8a_op_decl) : bool :=
+   if ai is AsmOp (ARMv8A_op DSB _) [::] then true else false.
+ 
+-(* The instructions before the final ISB of an export end with DSB SY. *)
++(* The instructions before an ISB end with DSB SY. *)
+ Definition armv8a_before_fence (c : @asm_code _ _ _ _ _ _ _ armv8a_op_decl) : bool :=
+   if onth c (size c).-1 is Some ai then armv8a_is_dsb (asmi_i ai) else false.
+ 
+@@ -113,3 +114,52 @@ Corollary armv8a_check_export_dsb_isb p fn fd cap :
+ Proof.
+   rewrite /check_export => -> /and5P [_ H _ _ _]. exact: (armv8a_last_fence_inv H).
+ Qed.
++
++(* ---- Test on every fence of a checked function --------------------------- *)
++
++(* [armv8a_before_fence] accepts the instructions before position [i] of a
++   body only if DSB SY is at position [i - 1]. *)
++Lemma armv8a_before_fence_take c i :
++  i <= size c -> armv8a_before_fence (take i c) ->
++  exists j ii opts,
++    i = j.+1 /\ onth c j = Some (MkAI ii (AsmOp (ARMv8A_op DSB opts) [::])).
++Proof.
++  case: i => [|j] Hs; first by rewrite take0.
++  rewrite /armv8a_before_fence size_takel //=.
++  have -> : onth (take j.+1 c) j = onth c j by rewrite !onth_nth map_take nth_take.
++  case E: (onth c j) => [[ii ai]|] //= Hd. have [opts Eai] := armv8a_is_dsb_DSB Hd.
++  exists j, ii, opts. by rewrite E Eai.
++Qed.
++
++(* [check_instr] asks for [armv8a_before_fence] at every fence, so
++   [check_export] accepts only if every ISB that passes the fence test, in
++   the export and in every function that it reaches, comes right after
++   DSB SY. An ISB elsewhere than at the end of an export is thus held to
++   the same test as the final one. *)
++Corollary armv8a_check_export_isb_paired p fn cap f fd i ai :
++  check_export (asm_d := armv8a) p armv8a_jmpi_ret armv8a_is_fence armv8a_before_fence
++    false fn cap ->
++  f \in reach p fn -> get_fundef (asm_funcs p) f = Some fd ->
++  onth (asm_fd_body fd) i = Some ai ->
++  is_fence_at (asm_d := armv8a) armv8a_is_fence (asmi_i ai) ->
++  exists j ii opts,
++    i = j.+1 /\
++    onth (asm_fd_body fd) j = Some (MkAI ii (AsmOp (ARMv8A_op DSB opts) [::])).
++Proof.
++  move=> Hck Hf Hfd Hi Hfe. apply: armv8a_before_fence_take.
++  - case: leqP => // Hs. by rewrite (onth_default (ltnW Hs)) in Hi.
++  - exact: check_export_before_fence Hck Hf Hfd Hi Hfe.
++Qed.
++
++Corollary armv8a_check_export_isb_after_dsb p fn cap f fd i ii opts :
++  check_export (asm_d := armv8a) p armv8a_jmpi_ret armv8a_is_fence armv8a_before_fence
++    false fn cap ->
++  f \in reach p fn -> get_fundef (asm_funcs p) f = Some fd ->
++  onth (asm_fd_body fd) i = Some (MkAI ii (AsmOp (ARMv8A_op ISB opts) [::])) ->
++  exists j ii' opts',
++    i = j.+1 /\
++    onth (asm_fd_body fd) j = Some (MkAI ii' (AsmOp (ARMv8A_op DSB opts') [::])).
++Proof.
++  move=> Hck Hf Hfd Hi.
++  exact: armv8a_check_export_isb_paired Hck Hf Hfd Hi (armv8a_isb_is_fence_at opts).
++Qed.
+diff --git a/proofs/compiler/boundary_check.v b/proofs/compiler/boundary_check.v
+index d75394cd3..01c0f38a9 100644
+--- a/proofs/compiler/boundary_check.v
++++ b/proofs/compiler/boundary_check.v
+@@ -13,6 +13,9 @@
+      [jmpi_ret] accepts. No other indirect jump and no SysCall occur.
+    - The body of [fn] ends with a speculation barrier, by [is_fence_at], and
+      [before_fence] accepts the instructions before it, by [last_fence].
++   - In [fn] and in every function that it reaches, [before_fence] accepts
++     the instructions before each speculation barrier, by
++     [check_export_before_fence].
+    - Every Jcc of [p] has its label, and [p] has a small label domain,
+      [small_dom].
+    Its soundness theorem, proved outside this tree about these definitions,
+@@ -24,9 +27,9 @@
+      return. It is [Reg R30] on ARMv8-A, and x86-64 has none.
+    - [is_fence] is the speculation barrier, or its last instruction, LFENCE
+      on x86-64 and ISB on ARMv8-A.
+-   - [before_fence] gives the instructions that must precede the final fence
+-     of an export. x86-64 needs none. ARMv8-A needs DSB SY, so that an export
+-     ends with DSB SY then ISB.
++   - [before_fence] gives the instructions that must precede a fence. x86-64
++     needs none. ARMv8-A needs DSB SY, so that every ISB of a checked function
++     comes right after DSB SY, and an export ends with DSB SY then ISB.
+    - [allow_poppc] allows POPPC, true on x86-64 and false on ARMv8-A.
+    x86_boundary_check.v and armv8a_boundary_check.v give their values.
+ 
+@@ -151,7 +154,10 @@ Definition check_instr (i : nat) (ai : asm_i_r) : bool :=
+   | CALL (g, lbl) | JAL _ (g, lbl) =>
+       [&& next, ret_site_ok i, g \in R, g != fn, callee_ok g lbl & hof g < hof f]
+   | SysCall _ => false
+-  | _ => if is_fence_at ai then next || ((f == fn) && (i.+1 == size c)) else next
++  | _ =>
++      if is_fence_at ai then
++        before_fence (take i c) && (next || ((f == fn) && (i.+1 == size c)))
++      else next
+   end.
+ 
+ End INSTR.
+@@ -185,4 +191,24 @@ Definition check_export (fn : funname) (cap : nat) : bool :=
+         all (check_fun R H fn) R, labels_okb & small_dom labels]
+   else false.
+ 
++(* If [check_export] accepts [fn], then [before_fence] accepts the
++   instructions before every fence of [fn] and of every function that [fn]
++   reaches. *)
++Lemma check_export_before_fence fn cap f fd i ai :
++  check_export fn cap ->
++  f \in reach fn -> get_fundef funs f = Some fd ->
++  onth (asm_fd_body fd) i = Some ai -> is_fence_at (asmi_i ai) ->
++  before_fence (take i (asm_fd_body fd)).
++Proof.
++  rewrite /check_export. case: (get_fundef funs fn) => // fd0.
++  case/and5P => _ _ _ /allP Hall _ Hf Hfd Hi Hfe.
++  have := Hall f Hf. rewrite /check_fun Hfd => /andP [_ /allP Hb].
++  have Hs : i < size (asm_fd_body fd).
++  { case: ltnP => // Hs. by rewrite onth_default in Hi. }
++  have := Hb i. rewrite mem_iota add0n Hs Hi /check_instr => /(_ isT).
++  move: Hfe. rewrite /is_fence_at.
++  case: (asmi_i ai) => >; rewrite ?andbF //.
++  by move=> -> /andP [].
++Qed.
++
+ End CHECK.
+-- 
+2.43.0
+

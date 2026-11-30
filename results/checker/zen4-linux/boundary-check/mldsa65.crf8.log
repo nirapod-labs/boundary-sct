@@ -1,0 +1,3 @@
+check-boundary: ml_dsa_65_verify PASS (depth 4, cap 8)
+check-boundary: ml_dsa_65_sign PASS (depth 4, cap 8)
+check-boundary: ml_dsa_65_keygen PASS (depth 3, cap 8)

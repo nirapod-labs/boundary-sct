@@ -1,0 +1,80 @@
+From 755894a57e8c0a766eb34b72b62891ffa121b102 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 17:07:05 +0600
+Subject: [PATCH 4/9] Add test categories and a changelog entry for register
+ clearing
+
+New categories compile the x86-64 and ARMv8-A success tests with
+-clear-regs-fence, with and without -stack-zero=loop.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ changes/01-feature/clear-registers.md | 11 +++++++++++
+ compiler/Makefile                     |  4 ++++
+ compiler/config/tests.config          | 20 ++++++++++++++++++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 changes/01-feature/clear-registers.md
+
+diff --git a/changes/01-feature/clear-registers.md b/changes/01-feature/clear-registers.md
+new file mode 100644
+index 000000000..252cf9877
+--- /dev/null
++++ b/changes/01-feature/clear-registers.md
+@@ -0,0 +1,11 @@
++- New options `-clear-regs` and `-clear-regs-fence`. Every export function
++  ends, after stack zeroization and right before its return, with code that
++  sets the caller-saved registers that hold no result to zero and the flags
++  to fixed values. `-clear-regs-fence` adds a speculation barrier, `LFENCE`
++  on x86-64 and `DSB SY; ISB` on ARMv8-A. On x86-64, the pass clears
++  general-purpose registers and `XMM0`-`XMM15`, with `vpxor` on the whole
++  `YMM` register, which needs AVX2. Under the Windows calling convention, it
++  keeps the callee-saved `RDI`, `RSI` and `XMM6`-`XMM15`. On ARMv8-A, it
++  clears `X0`-`X17`. The pass is proved correct, and a lemma states that
++  cleared registers are zero at the return of the compiled export. ARM
++  Cortex-M and RISC-V reject both options.
+diff --git a/compiler/Makefile b/compiler/Makefile
+index 6007d0cae..dc54047e6 100644
+--- a/compiler/Makefile
++++ b/compiler/Makefile
+@@ -23,6 +23,10 @@ CHECKCATS ?= \
+ 	armv8a-stack-zero-unrolled \
+ 	risc-v-stack-zero-loop \
+ 	risc-v-stack-zero-unrolled \
++	x86-64-clear-regs \
++	x86-64-stack-zero-clear-regs \
++	armv8a-clear-regs \
++	armv8a-stack-zero-clear-regs \
+ 	CCT CCT-riscv CCT-cortex-m3 CCT-DOIT CCT-DOIT-riscv CCT-DOIT-cortex-m3 CCT-DOIT-arm-m4 SCT
+ 
+ # --------------------------------------------------------------------
+diff --git a/compiler/config/tests.config b/compiler/config/tests.config
+index 5daeb67d4..9278cf1f1 100644
+--- a/compiler/config/tests.config
++++ b/compiler/config/tests.config
+@@ -149,6 +149,26 @@ bin     = ./scripts/check
+ args    = -arch armv8a -stack-zero=unrolled
+ okdirs  = tests/success/stack_zeroization/**/armv8a
+ 
++[test-x86-64-clear-regs]
++bin     = ./scripts/check
++args    = -arch x86-64 -clear-regs-fence
++okdirs  = examples/**/x86-64 tests/success/**/x86-64 tests/success/**/common
++
++[test-x86-64-stack-zero-clear-regs]
++bin     = ./scripts/check
++args    = -arch x86-64 -stack-zero=loop -clear-regs-fence
++okdirs  = tests/success/stack_zeroization/**/x86-64
++
++[test-armv8a-clear-regs]
++bin     = ./scripts/check
++args    = -arch armv8a -clear-regs-fence
++okdirs  = tests/success/**/armv8a
++
++[test-armv8a-stack-zero-clear-regs]
++bin     = ./scripts/check
++args    = -arch armv8a -stack-zero=loop -clear-regs-fence
++okdirs  = tests/success/stack_zeroization/**/armv8a
++
+ [test-risc-v-stack-zero-loop]
+ bin     = ./scripts/check
+ args    = -arch riscv -stack-zero=loop

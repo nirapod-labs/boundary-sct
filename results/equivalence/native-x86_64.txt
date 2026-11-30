@@ -1,0 +1,58 @@
+# secp256k1 x86_64, jasminc -clear-regs; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_verify              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    32 B  output-matches 0  nondet 0
+pubkey_create              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1200 B  output-matches 0  nondet 0
+ecdsa_sign (sk)            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1712 B  output-matches 0  nondet 0
+ecdsa_sign (nd)            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1712 B  output-matches 0  nondet 0
+seckey_negate              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    40 B  output-matches 0  nondet 0
+seckey_tweak_add           gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    80 B  output-matches 0  nondet 0
+seckey_tweak_mul           gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   128 B  output-matches 0  nondet 0
+keypair_create             gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1200 B  output-matches 0  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  3312 B  output-matches 0  nondet 0
+# nirapod-sha2 x86_64-shani, jasminc -clear-regs; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   264 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   648 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 0  nondet 0
+# nirapod-sha2 x86_64-avx2, jasminc -clear-regs; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   872 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1288 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 0  nondet 0
+# secp256k1 x86_64, jasminc -clear-regs-fence; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_verify              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    32 B  output-matches 0  nondet 0
+pubkey_create              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1200 B  output-matches 0  nondet 0
+ecdsa_sign (sk)            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1712 B  output-matches 0  nondet 0
+ecdsa_sign (nd)            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1712 B  output-matches 0  nondet 0
+seckey_negate              gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    40 B  output-matches 0  nondet 0
+seckey_tweak_add           gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    80 B  output-matches 0  nondet 0
+seckey_tweak_mul           gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   128 B  output-matches 0  nondet 0
+keypair_create             gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1200 B  output-matches 0  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  3312 B  output-matches 0  nondet 0
+# nirapod-sha2 x86_64-shani, jasminc -clear-regs-fence; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   264 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   648 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 0  nondet 0
+# nirapod-sha2 x86_64-avx2, jasminc -clear-regs-fence; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   872 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1288 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  2472 B  output-matches 0  nondet 0
+## output equivalence (unmodified vs each mode)
+secp: equiv: 40 comparisons, 0 differ
+sha2 x86_64-shani: equiv: 16 comparisons, 0 differ
+sha2 x86_64-avx2: equiv: 16 comparisons, 0 differ

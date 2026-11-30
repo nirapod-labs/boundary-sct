@@ -1,0 +1,2 @@
+"neg-branch.jazz", line 7 (2) to line 9 (3):
+speculative constant type checker: s !=64u (64u) 0 has type #secret but should be at most #public

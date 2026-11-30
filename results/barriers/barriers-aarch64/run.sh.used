@@ -1,0 +1,255 @@
+#!/bin/bash
+# Exit barriers on ARMv8-A: time per call that each of six exit barriers
+# adds in place of the protocol's `dsb sy; isb`, on an Apple M4, on the
+# exports and with the method of artifact/measure/cost.
+#
+#   ./run.sh                              # build, check, time, summarize
+#   NAME=barriers-aarch64-run2 ./run.sh   # a second run
+#   BUILD_ONLY=1 ./run.sh                 # stop after the checks
+#
+# jasminc-boundary (series 1 and 2) compiles the control program
+# (boundary-control.jazz) and secp256k1 without clearing (none), with
+# -clear-regs (cr) and with -clear-regs-fence (crf), with the flags of
+# checker/targets.sh, and with -check-boundary 16 on secp's crf build, as
+# cost/run.sh does. All six files must have the sha256 of the cost records.
+# variants.py writes five more copies of each crf build, in which the exit
+# pair `dsb sy` / `isb` of every export, and nothing else, becomes `sb`,
+# `dsb nsh; isb`, `dsb ish; isb`, `isb` or `dsb sy`; exits.py checks every
+# export's exit sequence in the assembled objects. One binary per library
+# links nine copies under distinct symbol names (none, none again as A/A
+# control, cr, crf and the five variants), in nine rotated link orders;
+# round r runs order (r - 1) mod 9. bench-barriers.c is cost/bench-pass.c
+# with MAXV 16 instead of 8, so that one process times nine copies; nothing
+# else changes. check-outputs compares the outputs of all copies before
+# any timing.
+#
+#   SECP       secp256k1 checkout at 820882e (default LAB/work/repos/secp256k1)
+#   NATIVE     folder with bin/jasminc-boundary and src/boundary
+#              (default LAB/work/artifact/measure/native)
+#   ROUNDS     rounds, each one process per library (default 18: each of
+#              the 9 link orders twice, as the cost runs' 8 rounds run each
+#              of their 4 orders twice)
+#   REPS       repetitions of ~100 us batches per export (default 1001, as
+#              in the cost runs)
+#   LOAD_MAX   wait until the 1-minute load average is below this
+#              (default 3) ...
+#   LOAD_WAIT  ... for at most this many seconds (default 900), then run
+#              anyway
+#   NAME       record name (default barriers-aarch64)
+#
+# Writes build/NAME/ (assembly, objects, binaries) and out/NAME/ (raw
+# rounds as .tsv.gz, build.txt, checks.txt, calls.txt, load.txt) and
+# out/NAME.tables.md and out/NAME.env, all in this folder. Reads LAB/artifact
+# and the checkouts, and writes nothing there.
+set -eu -o pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+LAB=$(cd "$HERE/../.." && pwd)
+export NATIVE=${NATIVE:-$LAB/work/artifact/measure/native}
+. "$LAB/artifact/measure/tools/record.sh"     # MEASURE, TOOLS, sha256, record_header, record_lib
+. "$MEASURE/checker/targets.sh"               # target
+SECP=$(cd "${SECP:-$LAB/work/repos/secp256k1}" && pwd)
+ROUNDS=${ROUNDS:-18} REPS=${REPS:-1001} US=100
+LOAD_MAX=${LOAD_MAX:-3} LOAD_WAIT=${LOAD_WAIT:-900}
+NAME=${NAME:-barriers-aarch64}
+case $NAME in */* | .*) echo "NAME must be a plain file name" >&2; exit 1 ;; esac
+if [ "$(uname -sm)" != "Darwin arm64" ]; then echo "run.sh needs macOS on arm64" >&2; exit 1; fi
+
+TAG=boundary
+JASMINC=$NATIVE/bin/jasminc-$TAG
+B=$HERE/build/$NAME
+OUT=$HERE/out
+RAW=$OUT/$NAME
+RECORD=$LAB/artifact/results/cost/repeat-aarch64/bench-pass-aarch64.env
+BENCH_PASS_SHA=f6d3bba3eb6223449d4461de52afaa2ffa883b8eff78f26887e4af018852a1c4
+MODES="none clear-regs clear-regs-fence"
+# copies, as source:suffix, in link order 0; the first keeps its C names
+COPIES="none:base none:__aa clear-regs:__cr clear-regs-fence:__crf sb:__sb nsh:__nsh ish:__ish isb:__isb dsb:__dsb"
+SUFFIXES="__aa __cr __crf __sb __nsh __ish __isb __dsb"
+NCOPIES=9
+LIBS="ctl secp"
+
+target_of() { case $1 in secp) echo secp256k1-aarch64 ;; ctl) echo control-aarch64 ;; esac; }
+mode_flag() { if [ "$1" != none ]; then echo "-$1"; fi; }
+check_flag() { if [ "$1" = secp ] && [ "$2" = clear-regs-fence ]; then echo "-check-boundary 16"; fi; }
+exits_name() { case $1 in none) echo none ;; clear-regs) echo cr ;; clear-regs-fence) echo crf ;; *) echo "$1" ;; esac; }
+defines() {
+  case $1 in
+    secp) echo "-I$MEASURE/residue -DTARGETS_H=\"targets_secp256k1.h\"" ;;
+    ctl) echo "-I$MEASURE/cost -DBP_CTL -DTARGETS_H=\"bench-pass-targets.h\"" ;;
+  esac
+}
+selection() { case $1 in secp) echo "seckey_verify,seckey_tweak_add" ;; ctl) echo "ctl f" ;; esac; }
+# p WORD...: the words with checkout and folder paths shortened (bash 3.2
+# splits ${s//"$x/"/} at the quoted slash, so each prefix goes through a
+# variable, as in checker/targets.sh)
+p() {
+  s="$*"
+  s=${s//"$SECP"/\$SECP}
+  s=${s//"$MEASURE"/\$MEASURE}
+  s=${s//"$NATIVE"/\$NATIVE}
+  pre=$B/; s=${s//"$pre"/}
+  pre=$HERE/; s=${s//"$pre"/}
+  pre=$LAB/; s=${s//"$pre"/LAB/}
+  echo "$s"
+}
+load1() { sysctl -n vm.loadavg | awk '{print $2}'; }
+
+rm -rf "${B:?}" "${RAW:?}"
+mkdir -p "$B/$TAG" "$RAW"
+cd "$B"
+
+{
+  echo "# compilers and checkouts"
+  echo "jasminc-$TAG: $(sha256 "$JASMINC" | cut -d' ' -f1), $(git -C "$NATIVE/src/$TAG" rev-parse HEAD), tree $(git -C "$NATIVE/src/$TAG" rev-parse 'HEAD^{tree}')"
+  record_lib secp256k1 "$SECP"
+
+  echo "# generation"
+  for lib in $LIBS; do
+    target "$(target_of "$lib")" "$B/$TAG"
+    for m in $MODES; do
+      flags="$FL $(mode_flag "$m") $(check_flag "$lib" "$m")"
+      echo "$TAG/$lib.$m.s: $(p jasminc $flags "$SRC")"
+      # shellcheck disable=SC2086
+      "$JASMINC" $flags -o "$TAG/$lib.$m.s" "$SRC" > "$TAG/$lib.$m.log" 2>&1
+    done
+  done
+  echo "# boundary check of secp's -clear-regs-fence build"
+  grep '^check-boundary:' "$TAG/secp.clear-regs-fence.log"
+
+  echo "# sha256 against $(p "$RECORD")"
+  for lib in $LIBS; do
+    for m in $MODES; do
+      f=$TAG/$lib.$m.s h=$(sha256 "$f" | cut -d' ' -f1)
+      want=$(awk -v f="$f" '$1 == "asm:" && $3 == f {print $2}' "$RECORD")
+      if [ "$h" != "$want" ]; then echo "MISMATCH $f: $h, record ${want:-none}"; exit 1; fi
+      echo "$h  $f  equal to the record"
+    done
+  done
+
+  echo "# variants of the -clear-regs-fence builds"
+  for lib in $LIBS; do
+    python3 -I "$HERE/variants.py" "$TAG/$lib.clear-regs.s" "$TAG/$lib.clear-regs-fence.s" "$TAG"
+    diff "$TAG/$lib.clear-regs.s" "$TAG/$lib.clear-regs-fence.s" > "$TAG/$lib.clear-regs.s.diff" || true
+  done
+  sha256 "$TAG"/*.s | grep -v '\.ren\.s$'
+  # diff -U3 of one export's exit sequence per variant: _f of the control
+  # program (its second hunk) and _jz_seckey_verify of secp256k1 (last hunk)
+  for m in clear-regs sb nsh ish isb dsb; do
+    echo "== diff -U3 $TAG/ctl.clear-regs-fence.s $TAG/ctl.$m.s, export _f"
+    { diff -U3 "$TAG/ctl.clear-regs-fence.s" "$TAG/ctl.$m.s" || true; } | awk '/^@@/ {n++} n == 2'
+    echo "== diff -U3 $TAG/secp.clear-regs-fence.s $TAG/secp.$m.s, export _jz_seckey_verify"
+    { diff -U3 "$TAG/secp.clear-regs-fence.s" "$TAG/secp.$m.s" || true; } | awk '/^@@/ {n++} n == 19'
+  done > "$RAW/exit-diffs.txt"
+
+  echo "# exit sequences in the assembled objects (objdump -d)"
+  for lib in $LIBS; do
+    n=$(grep -c '^[[:space:]]*\.glob' "$TAG/$lib.none.s")
+    for m in none clear-regs clear-regs-fence sb nsh ish isb dsb; do
+      cc -c -o "$TAG/$lib.$m.o" "$TAG/$lib.$m.s"
+      objdump -d "$TAG/$lib.$m.o" | python3 -I "$HERE/exits.py" "$(exits_name "$m")" "$n" | sed "s/^/$lib /"
+    done
+  done
+
+  echo "# bench-barriers.c: cost/bench-pass.c with MAXV 16"
+  if [ "$(sha256 "$MEASURE/cost/bench-pass.c" | cut -d' ' -f1)" != "$BENCH_PASS_SHA" ]; then
+    echo "cost/bench-pass.c differs from the measured version"; exit 1
+  fi
+  sed 's/^#define MAXV 8$/#define MAXV 16/' "$MEASURE/cost/bench-pass.c" > bench-barriers.c
+  diff "$MEASURE/cost/bench-pass.c" bench-barriers.c | tee bench-barriers.c.diff || true
+  if [ "$(grep -c '^[<>]' bench-barriers.c.diff)" != 2 ]; then echo "unexpected diff"; exit 1; fi
+
+  echo "# renaming and link"
+  for lib in $LIBS; do
+    files=()
+    for c in $COPIES; do
+      src=${c%%:*} suf=${c#*:}
+      if [ "$suf" = base ]; then
+        files+=("$TAG/$lib.$src.s")
+      else
+        python3 -I "$TOOLS/rename.py" "$TAG/$lib.$src.s" "$TAG/$lib.$src.ren.s" "$suf"
+        files+=("$TAG/$lib.$src.ren.s")
+      fi
+    done
+    for k in $(seq 0 $((NCOPIES - 1))); do
+      rot=("${files[@]:k}" "${files[@]:0:k}")
+      # shellcheck disable=SC2046
+      cmd=(cc -O2 $(defines "$lib") -o "bench-$lib-L$k" bench-barriers.c "$MEASURE/residue/probe_aarch64.S" "${rot[@]}")
+      p "${cmd[@]}"
+      "${cmd[@]}"
+    done
+    # shellcheck disable=SC2046
+    cmd=(cc -O2 $(defines "$lib") -o "check-$lib" "$HERE/check-outputs.c" "$MEASURE/residue/probe_aarch64.S" "${files[@]}")
+    p "${cmd[@]}"
+    "${cmd[@]}"
+  done
+} 2>&1 | tee "$RAW/build.txt"
+
+{
+  echo "# outputs of every copy against the build without clearing"
+  for lib in $LIBS; do
+    echo "== check-$lib $SUFFIXES"
+    # shellcheck disable=SC2086
+    "./check-$lib" $SUFFIXES
+  done
+} 2>&1 | tee "$RAW/checks.txt"
+
+if [ -n "${BUILD_ONLY:-}" ]; then exit 0; fi
+
+# Timing: one process per library and round, nothing else of ours running.
+{
+  echo "uptime before timing: $(uptime)"
+  waited=0
+  while [ "$(echo "$(load1) >= $LOAD_MAX" | bc)" = 1 ] && [ "$waited" -lt "$LOAD_WAIT" ]; do
+    echo "wait $(date -u +%T) loadavg $(sysctl -n vm.loadavg)"
+    sleep 30
+    waited=$((waited + 30))
+  done
+  echo "start $(date -u +%T) loadavg $(sysctl -n vm.loadavg) after waiting $waited s"
+} >> "$RAW/load.txt"
+LOAD0=$(sysctl -n vm.loadavg)
+r=1
+while [ "$r" -le "$ROUNDS" ]; do
+  k=$(((r - 1) % NCOPIES))
+  echo "round $r start $(date -u +%T) order $k loadavg $(sysctl -n vm.loadavg)" >> "$RAW/load.txt"
+  for lib in secp ctl; do
+    # shellcheck disable=SC2086
+    "./bench-$lib-L$k" -r "$REPS" -b "$US" -t "$(selection "$lib")" $SUFFIXES \
+      > "$RAW/$TAG-$lib-short-r$r.tsv" 2>> "$RAW/calls.txt"
+  done
+  r=$((r + 1))
+done
+echo "end $(date -u +%T) loadavg $(sysctl -n vm.loadavg)" >> "$RAW/load.txt"
+LOAD1=$(sysctl -n vm.loadavg)
+
+python3 -I "$HERE/summarize.py" "$RAW" "$NCOPIES" > "$OUT/$NAME.tables.md"
+gzip -9f "$RAW"/*.tsv
+
+{
+  record_header
+  echo "cores: $(sysctl -n hw.ncpu) ($(sysctl -n hw.perflevel0.physicalcpu) P + $(sysctl -n hw.perflevel1.physicalcpu) E)"
+  echo "memory: $(sysctl -n hw.memsize) bytes"
+  echo "os: $(sw_vers -productName) $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
+  echo "power: $(pmset -g batt | head -1 | sed "s/^Now drawing from //"), $(pmset -g | grep -w lowpowermode | tr -s ' ' | sed 's/^ //')"
+  echo "FEAT_SB: $(sysctl -n hw.optional.arm.FEAT_SB)"
+  echo "timing: QoS user-interactive (set by bench-barriers), no pinning"
+  echo "python3: $(python3 --version 2>&1)"
+  echo "jasminc-$TAG commit: $(git -C "$NATIVE/src/$TAG" rev-parse HEAD), tree $(git -C "$NATIVE/src/$TAG" rev-parse 'HEAD^{tree}')"
+  record_lib secp256k1 "$SECP"
+  echo "rounds: $ROUNDS ($NCOPIES link orders); reps: $REPS x ~$US us batches; warm-up 20 batches per copy"
+  echo "copies: $COPIES"
+  echo "load before: $LOAD0"
+  echo "load after: $LOAD1"
+  echo "memory pressure after: $(memory_pressure -Q | tail -1)"
+  for lib in $LIBS; do
+    target "$(target_of "$lib")" "$B/$TAG"
+    echo "target $TAG $lib: $(p jasminc $FL "$SRC")"
+  done
+  for m in $MODES; do echo "mode $m: $(mode_flag "$m")"; done
+  echo "check: -check-boundary 16 on secp's clear-regs-fence build"
+  (cd "$B" && sha256 "$TAG"/*.s) | grep -v '\.ren\.s$' | sed 's/^/asm: /'
+  (cd "$MEASURE" && sha256 cost/bench-pass.c cost/bench-pass-targets.h residue/targets_secp256k1.h \
+    residue/probe_aarch64.S checker/boundary-control.jazz tools/rename.py) | sed 's/^/source: $MEASURE\//'
+  (cd "$HERE" && sha256 run.sh variants.py exits.py check-outputs.c summarize.py) | sed 's/^/source: /'
+  (cd "$B" && sha256 bench-barriers.c) | sed 's/^/source: /'
+} > "$OUT/$NAME.env"
+echo "records in $(p "$OUT")/$NAME*"

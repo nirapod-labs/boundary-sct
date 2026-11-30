@@ -1,0 +1,117 @@
+Reference: it_compile_prog_to_asm_ideal_regsP, 27 axioms:
+    Eqdep.Eq_rect_eq.eq_rect_eq
+    Int63.Uint63Axioms.eqb_correct
+    Int63.Uint63Axioms.eqb_refl
+    PrimInt63.add
+    PrimInt63.compares
+    PrimInt63.eqb
+    PrimInt63.int
+    PrimInt63.land
+    PrimInt63.leb
+    PrimInt63.lor
+    PrimInt63.lsl
+    PrimInt63.lsr
+    PrimInt63.ltb
+    PrimInt63.sub
+    ProofIrrelevance.proof_irrelevance
+    Sint63Axioms.compare_spec
+    Uint63Axioms.add_spec
+    Uint63Axioms.leb_spec
+    Uint63Axioms.lor_spec
+    Uint63Axioms.lsl_spec
+    Uint63Axioms.lsr_spec
+    Uint63Axioms.ltb_spec
+    Uint63Axioms.of_to_Z
+    Uint63Axioms.sub_spec
+    label.decode_encode_label
+    label.decode_label
+    label.encode_label
+
+theorem                                                        axioms  against the reference
+Jasmin.it_compiler_proof.it_compile_prog_to_asm_ideal_regsP        27  equal
+Jasmin.it_compiler_proof.it_compile_prog_to_asm_zero_windowP       27  equal
+Jasmin.it_compiler_proof.it_compile_prog_to_asm_ra                 27  equal
+Jasmin.armv8a_boundary_check.armv8a_last_fence_dsb_isb              1  subset
+Jasmin.armv8a_boundary_check.armv8a_last_fence_bare_isb             1  subset
+Jasmin.armv8a_boundary_check.armv8a_check_export_dsb_isb            4  subset
+Jasmin.armv8a_boundary_check.armv8a_check_export_isb_paired         4  subset
+Jasmin.armv8a_boundary_check.armv8a_check_export_isb_after_dsb       4  subset
+Jasmin.x86_boundary_check.x86_last_fence                            3  subset, adds waes.InvMixColumns, waes.MixColumns
+Boundary.exec_real_ideal                                            0  none
+Boundary.sct_transfer                                               0  none
+BoundaryRSB.exec_real_ideal                                         0  none
+BoundaryRSB.sct_transfer                                            0  none
+Unwinding.real_sct_of_unwinding                                     0  none
+Machine.exec_real_ideal                                             0  none
+Machine.sct_transfer                                                0  none
+Machine.real_sct_of_unwinding                                       0  none
+FenceNeeded.fence_needed                                            0  none
+FenceNeeded.not_implements                                          0  none
+FenceNeeded.empty_rsb_not_sct                                       0  none
+DepthNeeded.depth_needed                                            0  none
+DepthNeeded.underflow_not_sct                                       0  none
+DepthNeededLr.depth_needed_lr                                       0  none
+DepthNeededLr.not_implements                                        0  none
+ClearingNeeded.clearing_needed                                      0  none
+ClearingNeeded.A_box_breaks_RG                                      0  none
+ClearingNeeded.entry_U1_fails                                       0  none
+TailCall.tail_call                                                  0  none
+JasminEmbed.tseq_jexport                                            6  subset
+Checker.check_sound                                                 6  subset
+Checker.fcode_fence_before                                          6  subset
+Checker.jasmin_real_ideal                                           6  subset
+PostLink.jasmin_post_link                                          27  equal
+Discharge.call_agree_push_inv                                       6  subset
+Discharge.call_agree_bl                                             6  subset
+ZeroWindow.zero_window_holds                                       27  equal
+RaRun.compiled_Hra                                                 27  equal
+EndToEnd.jasmin_robust_sct                                         27  equal
+EndToEnd.jasmin_robust_sct_inv                                     27  equal
+ArmFrame.arm_robust_sct                                            27  equal
+ArmFrame.arm_robust_sct_bl                                         27  equal
+ArmFrame.arm_robust_sct_inv                                        27  equal
+InstancesX86.x86_robust_sct                                        29  adds waes.InvMixColumns, waes.MixColumns
+InstancesX86.x86_robust_sct_push                                   29  adds waes.InvMixColumns, waes.MixColumns
+InstancesArm.armv8a_robust_sct                                     27  equal
+InstancesArm.armv8a_robust_sct_bl                                  27  equal
+InstancesArm.armv8a_fence_dsb_isb                                  24  subset
+InstancesX86.x86_robust_sct_inv                                    29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86.thm6_instance                                          29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86.thm6_instance_rel                                      29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86.thm6_instance_related                                  24  subset, adds waes.InvMixColumns, waes.MixColumns
+InstanceX86.thm6_instance_run                                      29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear                                        29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear_rel                                    29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear_related                                24  subset, adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear_run                                    29  adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear_noclear_run                            26  subset, adds waes.InvMixColumns, waes.MixColumns
+InstanceX86Clear.thm6_clear_needed                                 26  subset, adds waes.InvMixColumns, waes.MixColumns
+MultiExport.run_until_region_entry                                  0  none
+MultiExport.sct_isolated_region                                     0  none
+MultiExport.tseq_region                                             0  none
+MultiExport.L_closed_cover                                          0  none
+MultiExport.check_sound_multi                                       6  subset
+MultiExport.multi_parts                                             6  subset
+MultiExport.jasmin_real_ideal_multi_S                               6  subset
+MultiExport.jasmin_real_ideal_multi                                 6  subset
+MultiExport.jasmin_boxed_reach_multi                                6  subset
+MultiExport.xpost_exit_multi                                       27  equal
+MultiExport.unwind_box_RG_multi                                    27  equal
+MultiExport.jasmin_robust_sct_multi                                27  equal
+MultiExport.jasmin_robust_sct_multi_inv                            27  equal
+MultiExport.call_agree_multi_push                                   6  subset
+MultiExport.call_agree_multi_push_inv                               6  subset
+MultiExport.call_agree_multi_push_RG                                6  subset
+MultiExport.call_agree_multi_bl                                     6  subset
+InstancesMultiArm.arm_robust_sct_multi                             27  equal
+InstancesMultiArm.arm_robust_sct_multi_inv                         27  equal
+InstancesMultiArm.arm_robust_sct_multi_bl                          27  equal
+InstancesMultiArm.arm_robust_sct_multi_inv_bl                      27  equal
+InstancesMultiArm.armv8a_robust_sct_multi                          27  equal
+InstancesMultiArm.armv8a_robust_sct_multi_inv                      27  equal
+InstancesMultiArm.armv8a_robust_sct_multi_bl                       27  equal
+InstancesMultiArm.armv8a_robust_sct_multi_inv_bl                   27  equal
+InstancesMultiX86.x86_robust_sct_multi                             29  adds waes.InvMixColumns, waes.MixColumns
+InstancesMultiX86.x86_robust_sct_multi_inv                         29  adds waes.InvMixColumns, waes.MixColumns
+InstancesMultiX86.x86_robust_sct_multi_push                        29  adds waes.InvMixColumns, waes.MixColumns
+InstancesMultiX86.x86_robust_sct_multi_push_inv                    29  adds waes.InvMixColumns, waes.MixColumns

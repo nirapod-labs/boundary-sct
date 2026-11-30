@@ -1,0 +1,3 @@
+check-boundary: ml_dsa_44_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: ml_dsa_44_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: ml_dsa_44_keygen FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX

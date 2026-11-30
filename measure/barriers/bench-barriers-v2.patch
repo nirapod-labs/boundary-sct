@@ -1,0 +1,72 @@
+--- a/bench-pass.c
++++ b/bench-pass.c
+@@ -16,7 +16,10 @@
+  *      the rotated order (r + k) mod nv, so drift and frequency changes hit
+  *      all variants alike.
+  * Output, one line per repetition and variant:
+- *   <target>\t<variant>\t<rep>\t<ns per call>\t<ticks per call>
++ *   <target>\t<variant>\t<rep>\t<ns per call>\t<ticks per call>\t<cpu>
++ * cpu: number of the CPU that the thread runs on right after the batch
++ * (pthread_cpu_number_np on macOS, outside the timed interval; -1
++ * elsewhere), to tell performance from efficiency cores.
+  * ticks: x86-64 TSC (rdtsc, LFENCE before and after the start read,
+  * RDTSCP then LFENCE at the end), a fixed-rate reference clock, not core
+  * cycles; AArch64: 0 (no user cycle counter on Apple M4).
+@@ -36,6 +39,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ #ifdef __APPLE__
++#include <pthread.h>
+ #include <pthread/qos.h>
+ #endif
+ 
+@@ -51,7 +55,7 @@
+ 
+ #include TARGETS_H
+ 
+-#define MAXV 8
++#define MAXV 16
+ 
+ typedef uint64_t fn6(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+ 
+@@ -174,10 +178,21 @@
+ 		f[0] = (fn6 *)tg->fn;
+ 		for (int v = 1; v < nv; v++)
+ 			f[v] = (fn6 *)variant(tg->fn, vname[v]);
+-		long n = 1;
+-		while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
+-			n *= 2;
+-		n = (long)(n * batch_ns / (batch(f[0], args, n).ns * n) + 0.5);
++		/* The final measurement must take at least batch_ns / 8: a
++		 * preemption in an early doubling step can stop the loop at a
++		 * small n, and one call of ~25 ns can then read 0 ns on the
++		 * M4's 24 MHz clock, giving n = LONG_MAX and a hang. */
++		long n;
++		for (;;) {
++			n = 1;
++			while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
++				n *= 2;
++			double t = batch(f[0], args, n).ns * n;
++			if (t >= batch_ns / 8) {
++				n = (long)(n * batch_ns / t + 0.5);
++				break;
++			}
++		}
+ 		if (n < 1)
+ 			n = 1;
+ 		for (long w = 0; w < warm; w++)
+@@ -187,7 +202,13 @@
+ 			for (int k = 0; k < nv; k++) {
+ 				int v = (int)((r + k) % nv);
+ 				struct meas m = batch(f[v], args, n);
+-				printf("%s\t%s\t%ld\t%.4f\t%.4f\n", tg->name, vname[v], r, m.ns, m.ticks);
++				long cpu = -1;
++#ifdef __APPLE__
++				size_t c;
++				if (pthread_cpu_number_np(&c) == 0)
++					cpu = (long)c;
++#endif
++				printf("%s\t%s\t%ld\t%.4f\t%.4f\t%ld\n", tg->name, vname[v], r, m.ns, m.ticks, cpu);
+ 			}
+ 		fprintf(stderr, "%s: %ld calls per batch\n", tg->name, n);
+ 	}

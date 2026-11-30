@@ -1,0 +1,7 @@
+/* Security types:
+modmsf jz_seckey_verify : #transient ->
+                   #secret
+                   output corruption: #public
+ constraints:
+
+*/

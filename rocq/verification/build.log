@@ -1,0 +1,32 @@
+$ make clean
+rm -f *.vo *.vok *.vos *.glob .*.aux .lia.cache
+$ make -j6 JASMIN=<jasmin>/proofs model jasmin
+coqc -R . BoundarySCT Boundary.v
+coqc -R . BoundarySCT Example.v
+coqc -R . BoundarySCT BoundaryRSB.v
+coqc -R . BoundarySCT Machine.v
+coqc -R . BoundarySCT ExampleRSB.v
+coqc -R . BoundarySCT Unwinding.v
+coqc -R . BoundarySCT Concrete.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT JasminEmbed.v
+coqc -R . BoundarySCT FenceNeeded.v
+coqc -R . BoundarySCT DepthNeeded.v
+coqc -R . BoundarySCT DepthNeededLr.v
+coqc -R . BoundarySCT ClearingNeeded.v
+coqc -R . BoundarySCT TailCall.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT PostLink.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT Checker.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT EndToEnd.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT RaRun.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT Discharge.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT ZeroWindow.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstancesX86.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT MultiExport.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstanceX86.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT ArmFrame.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstancesMultiX86.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstancesArm.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstancesMultiArm.v
+coqc -w -notation-overridden,-ambiguous-paths -R <jasmin>/proofs/3rdparty Jasmin -R <jasmin>/proofs/arch Jasmin -R <jasmin>/proofs/compiler Jasmin -R <jasmin>/proofs/lang Jasmin -R <jasmin>/proofs/ssrmisc Jasmin -R <jasmin>/proofs/itrees Jasmin -R . BoundarySCT InstanceX86Clear.v
+elapsed 43.70 s
+exit 0; .vo files: 27

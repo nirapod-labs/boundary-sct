@@ -1,0 +1,25 @@
+From 424f8d117eac387737a35374235e4adc1b583dcc Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 17:07:05 +0600
+Subject: [PATCH 6/9] x86_clear_registers_proof: remove an unused lemma
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/compiler/x86_clear_registers_proof.v | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/proofs/compiler/x86_clear_registers_proof.v b/proofs/compiler/x86_clear_registers_proof.v
+index d54ab7acc..662d62090 100644
+--- a/proofs/compiler/x86_clear_registers_proof.v
++++ b/proofs/compiler/x86_clear_registers_proof.v
+@@ -31,10 +31,6 @@ Context {call_conv : calling_convention} {vinfo : one_varmap.veneer_info}.
+ 
+ Let fl := sv_of_list fst x86_clear_flags.
+ 
+-Lemma eq_ex_fl_set (vm : Vm.t) x v :
+-  Sv.In x fl -> vm =[\ fl ] vm.[x <- v].
+-Proof. by move=> hx y hy; rewrite Vm.setP_neq //; apply/eqP => ?; subst y. Qed.
+-
+ Lemma x86_clear_regP : cr_zero_spec fl x86_clear_reg.
+ Proof.
+   move=> x i; rewrite /x86_clear_reg.

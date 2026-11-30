@@ -1,0 +1,8 @@
+// Negative control: the address of a load is a secret. jasmin-ct must
+// reject this program, with and without --sct.
+#[ct = "public × secret → secret", sct = "transient × secret → secret"]
+export fn leak_address(reg u64 p, reg u64 s) -> reg u64 {
+  reg u64 r;
+  r = [p + 8 * s];
+  return r;
+}

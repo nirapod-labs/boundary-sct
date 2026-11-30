@@ -1,0 +1,34 @@
+--- a/bench-pass.c
++++ b/bench-pass.c
+@@ -174,10 +174,27 @@
+ 		f[0] = (fn6 *)tg->fn;
+ 		for (int v = 1; v < nv; v++)
+ 			f[v] = (fn6 *)variant(tg->fn, vname[v]);
+-		long n = 1;
+-		while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
+-			n *= 2;
+-		n = (long)(n * batch_ns / (batch(f[0], args, n).ns * n) + 0.5);
++		/* The final measurement must take at least batch_ns / 8: a
++		 * preemption in an early doubling step can stop the loop at a
++		 * small n, and one call of ~25 ns can then read 0 ns on the
++		 * M4's 24 MHz clock, giving n = LONG_MAX and a hang. This guard
++		 * is that of ../barriers/bench-barriers-v2.patch. It makes the
++		 * same calls and gives the same n as the unguarded code
++		 * whenever the first calibration's final measurement takes
++		 * batch_ns / 8 or more. Only a disturbed calibration falls
++		 * short, and a final reading of 0 ns is the case that hangs.
++		 * The published cost runs had no guard. */
++		long n;
++		for (;;) {
++			n = 1;
++			while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
++				n *= 2;
++			double t = batch(f[0], args, n).ns * n;
++			if (t >= batch_ns / 8) {
++				n = (long)(n * batch_ns / t + 0.5);
++				break;
++			}
++		}
+ 		if (n < 1)
+ 			n = 1;
+ 		for (long w = 0; w < warm; w++)

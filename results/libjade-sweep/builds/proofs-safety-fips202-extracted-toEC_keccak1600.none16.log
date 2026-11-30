@@ -1,0 +1,11 @@
+check-boundary: squeeze_m_updstate_avx2x4 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: absorb_m_updstate_avx2x4 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: absorb_m_bcast_updstate_avx2x4 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: finish_updstate_avx2x4 FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: init_updstate_avx2x4 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: ststatus_updstate_avx2x4 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, R8
+check-boundary: squeeze_m_updstate FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: absorb_m_updstate FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: finish_updstate FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, R11
+check-boundary: init_updstate FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, R10
+check-boundary: ststatus_updstate FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, R11

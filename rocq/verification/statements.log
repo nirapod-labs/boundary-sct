@@ -1,0 +1,2601 @@
+Machine.exec_real_ideal :
+forall {Dt : Type} (deq : Dt -> Dt -> Prop) (C Lcode : Boundary.addr -> option (Machine.instr Dt))
+  (inL : Boundary.addr -> bool) (cap : nat) (exports : list (Machine.export Dt)),
+Machine.code_wf deq C ->
+Machine.code_wf deq Lcode ->
+(forall x : Machine.export Dt,
+ List.In x exports -> Machine.x_proper deq x /\ Machine.implements deq C Lcode inL cap x) ->
+forall (D : list Boundary.directive) (s : Machine.state Dt),
+Machine.exec_real C Lcode inL cap s D = Machine.exec_ideal C Lcode inL cap exports (length D) s D
+
+Machine.exec_real_ideal is not universe polymorphic
+Arguments Machine.exec_real_ideal {Dt}%type_scope (deq C Lcode inL)%function_scope 
+  cap%nat_scope exports%list_scope _ _ _%function_scope D%list_scope s
+Machine.exec_real_ideal is opaque
+Expands to: Constant BoundarySCT.Machine.exec_real_ideal
+Declared in library BoundarySCT.Machine, line 1116, characters 8-23
+Machine.sct_transfer :
+forall {Dt : Type} (deq : Dt -> Dt -> Prop) (C Lcode : Boundary.addr -> option (Machine.instr Dt))
+  (inL : Boundary.addr -> bool) (cap : nat) (exports : list (Machine.export Dt))
+  (low : Machine.state Dt -> Machine.state Dt -> Prop),
+Machine.code_wf deq C ->
+Machine.code_wf deq Lcode ->
+(forall x : Machine.export Dt,
+ List.In x exports ->
+ Machine.x_proper deq x /\
+ Machine.body_ok Lcode inL cap x /\
+ Machine.sct_isolated Lcode inL cap x /\ Machine.tseq deq Lcode inL cap x) ->
+(forall (s1 s2 : Machine.state Dt) (D : list Boundary.directive),
+ low s1 s2 ->
+ Machine.exec_ideal C Lcode inL cap exports (length D) s1 D =
+ Machine.exec_ideal C Lcode inL cap exports (length D) s2 D) ->
+forall (s1 s2 : Machine.state Dt) (D : list Boundary.directive),
+low s1 s2 -> Machine.exec_real C Lcode inL cap s1 D = Machine.exec_real C Lcode inL cap s2 D
+
+Machine.sct_transfer is not universe polymorphic
+Arguments Machine.sct_transfer {Dt}%type_scope (deq C Lcode inL)%function_scope 
+  cap%nat_scope exports%list_scope low%function_scope _ _ (_ _)%function_scope 
+  s1 s2 D%list_scope _
+Machine.sct_transfer is opaque
+Expands to: Constant BoundarySCT.Machine.sct_transfer
+Declared in library BoundarySCT.Machine, line 1154, characters 10-22
+Machine.real_sct_of_unwinding :
+forall {Dt : Type} (deq : Dt -> Dt -> Prop) (C Lcode : Boundary.addr -> option (Machine.instr Dt))
+  (inL : Boundary.addr -> bool) (cap : nat) (exports : list (Machine.export Dt))
+  (R : Machine.state Dt -> Machine.state Dt -> Prop),
+Machine.code_wf deq C ->
+Machine.code_wf deq Lcode ->
+(forall x : Machine.export Dt,
+ List.In x exports ->
+ Machine.x_proper deq x /\
+ Machine.body_ok Lcode inL cap x /\
+ Machine.sct_isolated Lcode inL cap x /\ Machine.tseq deq Lcode inL cap x) ->
+Machine.unwind_step C Lcode inL cap exports R ->
+Machine.unwind_box C Lcode inL cap exports R ->
+forall (s1 s2 : Machine.state Dt) (D : list Boundary.directive),
+R s1 s2 -> Machine.exec_real C Lcode inL cap s1 D = Machine.exec_real C Lcode inL cap s2 D
+
+Machine.real_sct_of_unwinding is not universe polymorphic
+Arguments Machine.real_sct_of_unwinding {Dt}%type_scope (deq C Lcode inL)%function_scope
+  cap%nat_scope exports%list_scope R%function_scope _ _ _%function_scope 
+  _ _ s1 s2 D%list_scope _
+Machine.real_sct_of_unwinding is opaque
+Expands to: Constant BoundarySCT.Machine.real_sct_of_unwinding
+Declared in library BoundarySCT.Machine, line 1357, characters 10-31
+FenceNeeded.fence_needed :
+forall k : nat,
+(forall a : BinNums.Z,
+ a <>
+ BinNums.Zpos
+   (BinNums.xO (BinNums.xI (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))) ->
+ FenceNeeded.libf false a = FenceNeeded.libf true a) /\
+Machine.code_wf Concrete.deq (Concrete.prog FenceNeeded.ctx) /\
+(forall f : bool, Machine.code_wf Concrete.deq (Concrete.prog (FenceNeeded.libf f))) /\
+(forall (f : bool) (x : Machine.export Concrete.RM),
+ List.In x (FenceNeeded.xf f k :: nil) ->
+ Machine.x_proper Concrete.deq x /\
+ Machine.sct_isolated (Concrete.prog (FenceNeeded.libf f)) FenceNeeded.inL k x /\
+ Machine.tseq Concrete.deq (Concrete.prog (FenceNeeded.libf f)) FenceNeeded.inL k x) /\
+Machine.body_ok (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL k (FenceNeeded.xf true k) /\
+~
+Machine.body_ok (Concrete.prog (FenceNeeded.libf false)) FenceNeeded.inL k (FenceNeeded.xf false k) /\
+(forall (f : bool) (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ FenceNeeded.low s1 s2 ->
+ Machine.exec_ideal (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf f))
+   FenceNeeded.inL k (FenceNeeded.xf f k :: nil) (length D) s1 D =
+ Machine.exec_ideal (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf f))
+   FenceNeeded.inL k (FenceNeeded.xf f k :: nil) (length D) s2 D) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ FenceNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf true))
+   FenceNeeded.inL k s1 D =
+ Machine.exec_real (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf true))
+   FenceNeeded.inL k s2 D) /\
+~
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ FenceNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf false))
+   FenceNeeded.inL k s1 D =
+ Machine.exec_real (Concrete.prog FenceNeeded.ctx) (Concrete.prog (FenceNeeded.libf false))
+   FenceNeeded.inL k s2 D)
+
+FenceNeeded.fence_needed is not universe polymorphic
+Arguments FenceNeeded.fence_needed k%nat_scope
+FenceNeeded.fence_needed is opaque
+Expands to: Constant BoundarySCT.FenceNeeded.fence_needed
+Declared in library BoundarySCT.FenceNeeded, line 311, characters 8-20
+DepthNeeded.depth_needed :
+Machine.code_wf Concrete.deq (Concrete.prog DepthNeeded.Cd) /\
+Machine.code_wf Concrete.deq (Concrete.prog DepthNeeded.deep) /\
+(forall x : Machine.export Concrete.RM,
+ List.In x (DepthNeeded.xd :: nil) ->
+ Machine.x_proper Concrete.deq x /\
+ Machine.body_ok (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 2 x /\
+ Machine.sct_isolated (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 2 x /\
+ Machine.tseq Concrete.deq (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 2 x) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   2 s1 D =
+ Machine.exec_real (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   2 s2 D) /\
+~ Machine.body_ok (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 1 DepthNeeded.xd /\
+Machine.x_proper Concrete.deq DepthNeeded.xd /\
+Machine.tseq Concrete.deq (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 1 DepthNeeded.xd /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeeded.low s1 s2 ->
+ Machine.exec_ideal (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   1 (DepthNeeded.xd :: nil) (length D) s1 D =
+ Machine.exec_ideal (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   1 (DepthNeeded.xd :: nil) (length D) s2 D) /\
+~
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   1 s1 D =
+ Machine.exec_real (Concrete.prog DepthNeeded.Cd) (Concrete.prog DepthNeeded.deep) DepthNeeded.inD
+   1 s2 D) /\
+~ Machine.sct_isolated (Concrete.prog DepthNeeded.deep) DepthNeeded.inD 1 DepthNeeded.xd
+
+DepthNeeded.depth_needed is not universe polymorphic
+DepthNeeded.depth_needed is opaque
+Expands to: Constant BoundarySCT.DepthNeeded.depth_needed
+Declared in library BoundarySCT.DepthNeeded, line 298, characters 8-20
+DepthNeededLr.depth_needed_lr :
+Machine.code_wf Concrete.deq (Concrete.prog DepthNeededLr.ctx) /\
+Machine.code_wf Concrete.deq (Concrete.prog DepthNeededLr.lib) /\
+(forall x : Machine.export Concrete.RM,
+ List.In x (DepthNeededLr.xl 2 :: nil) ->
+ Machine.x_proper Concrete.deq x /\
+ Machine.body_ok (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 2 x /\
+ Machine.sct_isolated (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 2 x /\
+ Machine.tseq Concrete.deq (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 2 x) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeededLr.low s1 s2 ->
+ Machine.exec_real (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 2 s1 D =
+ Machine.exec_real (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 2 s2 D) /\
+~ Machine.body_ok (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 1 (DepthNeededLr.xl 1) /\
+Machine.x_proper Concrete.deq (DepthNeededLr.xl 1) /\
+Machine.sct_isolated (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 1 (DepthNeededLr.xl 1) /\
+Machine.tseq Concrete.deq (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 1
+  (DepthNeededLr.xl 1) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeededLr.low s1 s2 ->
+ Machine.exec_ideal (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 1 (DepthNeededLr.xl 1 :: nil) (length D) s1 D =
+ Machine.exec_ideal (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 1 (DepthNeededLr.xl 1 :: nil) (length D) s2 D) /\
+(exists
+   (C : Boundary.addr -> option (Machine.instr Concrete.RM)) (s : Machine.state Concrete.RM) 
+ (D : list Boundary.directive),
+   Machine.exec_real C (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 1 s D <>
+   Machine.exec_ideal C (Concrete.prog DepthNeededLr.lib) DepthNeededLr.inLr 1
+     (DepthNeededLr.xl 1 :: nil) (length D) s D) /\
+~
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ DepthNeededLr.low s1 s2 ->
+ Machine.exec_real (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 1 s1 D =
+ Machine.exec_real (Concrete.prog DepthNeededLr.ctx) (Concrete.prog DepthNeededLr.lib)
+   DepthNeededLr.inLr 1 s2 D)
+
+DepthNeededLr.depth_needed_lr is not universe polymorphic
+DepthNeededLr.depth_needed_lr is opaque
+Expands to: Constant BoundarySCT.DepthNeededLr.depth_needed_lr
+Declared in library BoundarySCT.DepthNeededLr, line 343, characters 8-23
+ClearingNeeded.clearing_needed :
+forall k : nat,
+Machine.code_wf Concrete.deq (Concrete.prog ClearingNeeded.ctx) /\
+(forall cl : bool, Machine.code_wf Concrete.deq (Concrete.prog (ClearingNeeded.libv cl))) /\
+(forall (cl : bool) (x : Machine.export Concrete.RM),
+ List.In x (ClearingNeeded.xv cl :: nil) ->
+ Machine.x_proper Concrete.deq x /\
+ Machine.body_ok (Concrete.prog (ClearingNeeded.libv cl)) ClearingNeeded.inX k x /\
+ Machine.sct_isolated (Concrete.prog (ClearingNeeded.libv cl)) ClearingNeeded.inX k x /\
+ Machine.tseq Concrete.deq (Concrete.prog (ClearingNeeded.libv cl)) ClearingNeeded.inX k x) /\
+(forall (cl : bool) (D : list Boundary.directive) (s : Machine.state Concrete.RM),
+ Machine.exec_real (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv cl))
+   ClearingNeeded.inX k s D =
+ Machine.exec_ideal (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv cl))
+   ClearingNeeded.inX k (ClearingNeeded.xv cl :: nil) (length D) s D) /\
+~
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ ClearingNeeded.low s1 s2 ->
+ Machine.exec_ideal (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv false))
+   ClearingNeeded.inX k (ClearingNeeded.xv false :: nil) (length D) s1 D =
+ Machine.exec_ideal (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv false))
+   ClearingNeeded.inX k (ClearingNeeded.xv false :: nil) (length D) s2 D) /\
+~
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ ClearingNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv false))
+   ClearingNeeded.inX k s1 D =
+ Machine.exec_real (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv false))
+   ClearingNeeded.inX k s2 D) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ ClearingNeeded.low s1 s2 ->
+ Machine.exec_ideal (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv true))
+   ClearingNeeded.inX k (ClearingNeeded.xv true :: nil) (length D) s1 D =
+ Machine.exec_ideal (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv true))
+   ClearingNeeded.inX k (ClearingNeeded.xv true :: nil) (length D) s2 D) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ ClearingNeeded.low s1 s2 ->
+ Machine.exec_real (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv true))
+   ClearingNeeded.inX k s1 D =
+ Machine.exec_real (Concrete.prog ClearingNeeded.ctx) (Concrete.prog (ClearingNeeded.libv true))
+   ClearingNeeded.inX k s2 D)
+
+ClearingNeeded.clearing_needed is not universe polymorphic
+Arguments ClearingNeeded.clearing_needed k%nat_scope
+ClearingNeeded.clearing_needed is opaque
+Expands to: Constant BoundarySCT.ClearingNeeded.clearing_needed
+Declared in library BoundarySCT.ClearingNeeded, line 456, characters 8-23
+TailCall.tail_call :
+forall k : nat,
+Machine.code_wf Concrete.deq TailCall.tctx /\
+(forall v : Boundary.val,
+ Machine.step (Machine.link TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL)
+   FenceNeeded.inL k (TailCall.wrapper v) Boundary.Dstep =
+ Some (FenceNeeded.entry v, nil) /\
+ Machine.boxed FenceNeeded.inL (FenceNeeded.xf true k :: nil) (TailCall.wrapper v)
+   (FenceNeeded.entry v) =
+ Some (FenceNeeded.xf true k)) /\
+(forall v : Boundary.val,
+ Machine.step (Machine.link TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL)
+   FenceNeeded.inL k (TailCall.pointer v) Boundary.Dstep =
+ Some
+   (TailCall.pointer_entry v,
+    (Boundary.Opc
+       (BinNums.Zpos
+          (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))
+     :: nil)%list) /\
+ Machine.boxed FenceNeeded.inL (FenceNeeded.xf true k :: nil) (TailCall.pointer v)
+   (TailCall.pointer_entry v) =
+ Some (FenceNeeded.xf true k)) /\
+(forall v : Boundary.val,
+ Machine.step (Machine.link TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL)
+   FenceNeeded.inL k (TailCall.stub v) Boundary.Dstep =
+ Some
+   (TailCall.stub_entry v,
+    (Boundary.Oaddr TailCall.slot
+     :: Boundary.Opc
+          (BinNums.Zpos
+             (BinNums.xO
+                (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))
+        :: nil)%list) /\
+ Machine.boxed FenceNeeded.inL (FenceNeeded.xf true k :: nil) (TailCall.stub v)
+   (TailCall.stub_entry v) =
+ Some (FenceNeeded.xf true k)) /\
+(forall (D : list Boundary.directive) (s : Machine.state Concrete.RM),
+ Machine.exec_real TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL k s D =
+ Machine.exec_ideal TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL k
+   (FenceNeeded.xf true k :: nil) (length D) s D) /\
+(forall (s1 s2 : Machine.state Concrete.RM) (D : list Boundary.directive),
+ FenceNeeded.low s1 s2 ->
+ Machine.exec_real TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL k s1 D =
+ Machine.exec_real TailCall.tctx (Concrete.prog (FenceNeeded.libf true)) FenceNeeded.inL k s2 D)
+
+TailCall.tail_call is not universe polymorphic
+Arguments TailCall.tail_call k%nat_scope
+TailCall.tail_call is opaque
+Expands to: Constant BoundarySCT.TailCall.tail_call
+Declared in library BoundarySCT.TailCall, line 200, characters 8-17
+Checker.check_sound :
+forall {syscall_state : Type} {sc_sem : syscall.syscall_sem syscall_state}
+  {reg regx xreg rflag cond asm_op : Type} {asm_d : arch_decl.asm reg regx xreg rflag cond asm_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [p : arch_decl.asm_prog] [jmpi_ret : arch_decl.asm_arg -> bool]
+  (pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+  (xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs)
+  (fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem)
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr)
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [fn : var.funname] [fd : arch_decl.asm_fundef] [cap : nat],
+var.get_fundef (arch_decl.asm_funcs p) fn = Some fd ->
+boundary_check.check_export p jmpi_ret is_fence before_fence allow_poppc fn cap = true ->
+forall (pre : Machine.state arch_sem.asmmem -> bool)
+  (pub : Machine.state arch_sem.asmmem -> list BinNums.Z)
+  (xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs)
+  (xlen : list BinNums.Z -> list Boundary.directive -> nat)
+  (xok : list BinNums.Z -> list Boundary.directive -> bool)
+  (post : Machine.state arch_sem.asmmem -> Machine.state arch_sem.asmmem),
+Machine.body_ok (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (boundary_check.reach p fn)) cap
+  (Checker.fx p pro tail fn fd (boundary_check.reach p fn) pre pub xleak xlen xok post) /\
+Machine.L_closed (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (boundary_check.reach p fn))
+
+Checker.check_sound is not universe polymorphic
+Arguments Checker.check_sound {syscall_state}%type_scope {sc_sem}
+  {reg regx xreg rflag cond asm_op}%type_scope {asm_d call_conv asm_scsem vregs avs} 
+  [p] [jmpi_ret]%function_scope (pro tail)%list_scope%seq_scope
+  (xret fb_dat fb_cond fb_tgt)%function_scope [is_fence before_fence]%function_scope
+  [allow_poppc]%bool_scope [fn fd] [cap]%nat_scope Hfd Hck
+  (pre pub xleak xlen xok post)%function_scope
+Checker.check_sound is opaque
+Expands to: Constant BoundarySCT.Checker.check_sound
+Declared in library BoundarySCT.Checker, line 805, characters 8-19
+Checker.jasmin_real_ideal :
+forall {syscall_state : Type} {sc_sem : syscall.syscall_sem syscall_state}
+  {reg regx xreg rflag cond asm_op : Type} {asm_d : arch_decl.asm reg regx xreg rflag cond asm_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [p : arch_decl.asm_prog] [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [fn : var.funname] [fd : arch_decl.asm_fundef] [cap : nat]
+  [Hfd : var.get_fundef (arch_decl.asm_funcs p) fn = Some fd]
+  [Hck : boundary_check.check_export p jmpi_ret is_fence before_fence allow_poppc fn cap = true]
+  [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [Ht : Checker.jterm p pro tail fn fd pre],
+Machine.sct_isolated (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (boundary_check.reach p fn)) cap
+  (Checker.fexport (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok
+     (Checker.fsettles (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) xret fb_dat fb_cond
+        fb_tgt (is_fence:=is_fence) (before_fence:=before_fence) (allow_poppc:=allow_poppc)
+        (fn:=fn) (cap:=cap) Hfd Hck (pre:=pre) pub xleak xlen xok Ht)) ->
+forall (C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)) (D : list Boundary.directive)
+  (s : Machine.state arch_sem.asmmem),
+Machine.exec_real C (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (boundary_check.reach p fn)) cap s D =
+Machine.exec_ideal C (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (boundary_check.reach p fn)) cap
+  (Checker.fexport (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok
+     (Checker.fsettles (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) xret fb_dat fb_cond
+        fb_tgt (is_fence:=is_fence) (before_fence:=before_fence) (allow_poppc:=allow_poppc)
+        (fn:=fn) (cap:=cap) Hfd Hck (pre:=pre) pub xleak xlen xok Ht)
+   :: nil)
+  (length D) s D
+
+Checker.jasmin_real_ideal is not universe polymorphic
+Arguments Checker.jasmin_real_ideal {syscall_state}%type_scope {sc_sem}
+  {reg regx xreg rflag cond asm_op}%type_scope {asm_d call_conv asm_scsem vregs avs} 
+  [p] [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope
+  [fn fd] [cap]%nat_scope [Hfd Hck] [pre pub xleak xlen xok]%function_scope 
+  [Ht] H_sct C%function_scope D%list_scope%seq_scope s
+Checker.jasmin_real_ideal is opaque
+Expands to: Constant BoundarySCT.Checker.jasmin_real_ideal
+Declared in library BoundarySCT.Checker, line 1281, characters 8-25
+EndToEnd.jasmin_robust_sct :
+forall {reg regx xreg rflag cond asm_op extra_op syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state}
+  {asm_e : arch_extra.asm_extra reg regx xreg rflag cond asm_op extra_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem}
+  [aparams : arch_params.architecture_params],
+arch_params_proof.h_architecture_params aparams ->
+forall [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm aparams cparams entries up = utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [cap : nat],
+boundary_check.check_export xp jmpi_ret is_fence before_fence allow_poppc fn cap = true ->
+forall [pro_w tail_w : ssrbool.pred arch_decl.asm_typed_reg],
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (pro_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics pro m)) ->
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (tail_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics tail m)) ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp pro tail fn pre t = true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+              (Checker.inR xp pro tail (boundary_check.reach xp fn)))
+           (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+           (JasminEmbed.x_exit_j xp pro tail fn fd) t n <>
+         None],
+PostLink.src_link up xp fn fd pro tail pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+EndToEnd.src_shape_x aparams cparams entries up (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=jmpi_ret)
+  (pro:=pro) (tail:=tail) (xret:=xret) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=is_fence) (cap:=cap) pro_w tail_w (pre:=pre) pub xleak xlen xok S oreg omem ->
+(forall t : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp pro tail fn pre t = true ->
+ Checker.ra_run xp jmpi_ret (JasminEmbed.endpc fn fd)
+   (JasminEmbed.jentry fn fd (JasminEmbed.m0_of pro t)) nil) ->
+Machine.sct_isolated (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind aparams cparams entries up fn fd pro_w tail_w r = Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp pro tail fn pre t1 = true ->
+ JasminEmbed.good xp pro tail fn pre t2 = true ->
+ PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)],
+Machine.unwind_step C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S
+   :: nil)
+  (EndToEnd.R_G G) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail)
+  (xret:=xret) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (cap:=cap)
+  (pre:=pre) pub xleak xlen xok S Gin C (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap s1 D =
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap s2 D
+
+EndToEnd.jasmin_robust_sct is not universe polymorphic
+Arguments EndToEnd.jasmin_robust_sct
+  {reg regx xreg rflag cond asm_op extra_op syscall_state}%type_scope
+  {sc_sem asm_e call_conv asm_scsem vregs avs} [aparams] haparams [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope
+  [cap]%nat_scope Hck [pro_w tail_w] (Hpro Htail)%function_scope
+  [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope 
+  Hshape Hra%function_scope H_sct [G Gin] Hkind%function_scope Hcompat 
+  Hpub%function_scope [C]%function_scope _ _ [s1 s2] D%list_scope%seq_scope 
+  _
+EndToEnd.jasmin_robust_sct is opaque
+Expands to: Constant BoundarySCT.EndToEnd.jasmin_robust_sct
+Declared in library BoundarySCT.EndToEnd, line 374, characters 8-25
+InstancesX86.x86_robust_sct :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm x86_params.x86_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [fbr : arch_sem.asmmem -> Boundary.addr]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp x86_boundary_check.x86_jmpi_ret x86_boundary_check.x86_is_fence
+  x86_boundary_check.x86_before_fence true fn cap =
+true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         fn pre t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+              (Checker.inR xp
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (boundary_check.reach xp fn)))
+           (Checker.inR xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+EndToEnd.src_shape_x x86_params.x86_params cparams entries up (xp:=xp) (fn:=fn) (fd:=fd)
+  (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+  (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=x86_boundary_check.x86_is_fence) (cap:=cap) (ssrbool.PredOfSimpl.coerce ssrbool.pred0)
+  (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (pre:=pre) pub xleak xlen xok S oreg omem ->
+Machine.sct_isolated
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind x86_params.x86_params cparams entries up fn fd
+   (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (ssrbool.PredOfSimpl.coerce ssrbool.pred0) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t1 =
+ true ->
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t2 =
+ true -> PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)],
+Machine.unwind_step C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S
+   :: nil)
+  (EndToEnd.R_G G) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret)
+  (pro:=nil) (tail:=nil) (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+  (fb_tgt:=fb_tgt) (is_fence:=x86_boundary_check.x86_is_fence) (cap:=cap) (pre:=pre) pub xleak xlen
+  xok S Gin C (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s2 D
+
+InstancesX86.x86_robust_sct is not universe polymorphic
+Arguments InstancesX86.x86_robust_sct {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [fbr fb_dat fb_cond fb_tgt]%function_scope 
+  [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope
+  Hshape H_sct [G Gin] Hkind%function_scope Hcompat Hpub%function_scope 
+  [C]%function_scope _ _ [s1 s2] D%list_scope%seq_scope _
+InstancesX86.x86_robust_sct is opaque
+Expands to: Constant BoundarySCT.InstancesX86.x86_robust_sct
+Declared in library BoundarySCT.InstancesX86, line 116, characters 8-22
+InstancesX86.x86_robust_sct_push :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm x86_params.x86_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [fbr : arch_sem.asmmem -> Boundary.addr]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp x86_boundary_check.x86_jmpi_ret x86_boundary_check.x86_is_fence
+  x86_boundary_check.x86_before_fence true fn cap =
+true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         fn pre t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+              (Checker.inR xp
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (boundary_check.reach xp fn)))
+           (Checker.inR xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+EndToEnd.src_shape_x x86_params.x86_params cparams entries up (xp:=xp) (fn:=fn) (fd:=fd)
+  (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+  (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=x86_boundary_check.x86_is_fence) (cap:=cap) (ssrbool.PredOfSimpl.coerce ssrbool.pred0)
+  (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (pre:=pre) pub xleak xlen xok S oreg omem ->
+Machine.sct_isolated
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind x86_params.x86_params cparams entries up fn fd
+   (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (ssrbool.PredOfSimpl.coerce ssrbool.pred0) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t1 =
+ true ->
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t2 =
+ true -> PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)]
+  [fbc : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem],
+Discharge.push_ctx xp fn
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) C
+  fbc ->
+Discharge.enter_ctx G Gin C
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  (JasminEmbed.base xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     fn) ->
+is_true (PostLink.jpubR G (arch_decl.ARReg arch_decl.ad_rsp)) ->
+(forall r : arch_decl.asm_typed_reg, is_true (PostLink.jpubR Gin r) -> is_true (PostLink.jpubR G r)) ->
+(forall a : word.word wsize.Uptr, is_true (PostLink.jpubM Gin a) -> is_true (PostLink.jpubM G a)) ->
+(forall (s1 s2 : Machine.state arch_sem.asmmem)
+   (save : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem * list Boundary.obs),
+ EndToEnd.R_G G s1 s2 ->
+ Checker.inR xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (boundary_check.reach xp fn) (Machine.pc s1) =
+ false ->
+ C (Machine.pc s1) =
+ Some
+   (Machine.Icall save
+      (JasminEmbed.base xp
+         (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> ...)))
+         (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> ...))) fn)) ->
+ Discharge.push_ok (Machine.dat s1) = Discharge.push_ok (Machine.dat s2)) ->
+(forall (a : Boundary.addr) (m1 m2 : arch_sem.asmmem),
+ PostLink.jagree G m1 m2 ->
+ is_true (negb (Discharge.push_ok m1)) -> PostLink.jagree Gin (fbc a m1) (fbc a m2)) ->
+Machine.unwind_step C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S
+   :: nil)
+  (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s2 D
+
+InstancesX86.x86_robust_sct_push is not universe polymorphic
+Arguments InstancesX86.x86_robust_sct_push {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [fbr fb_dat fb_cond fb_tgt]%function_scope 
+  [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope
+  Hshape H_sct [G Gin] Hkind%function_scope Hcompat Hpub%function_scope 
+  [C fbc]%function_scope _ _ _ (_ _ _ _)%function_scope _ [s1 s2] D%list_scope%seq_scope 
+  _
+InstancesX86.x86_robust_sct_push is opaque
+Expands to: Constant BoundarySCT.InstancesX86.x86_robust_sct_push
+Declared in library BoundarySCT.InstancesX86, line 141, characters 8-27
+InstancesArm.armv8a_robust_sct :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm armv8a_params.armv8a_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [fbm : arch_sem.asmmem -> low_memory.Memory.mem]
+  [fbr : arch_sem.asmmem -> word.word arch_decl.reg_size]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp armv8a_boundary_check.armv8a_jmpi_ret
+  armv8a_boundary_check.armv8a_is_fence armv8a_boundary_check.armv8a_before_fence false fn cap =
+true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret
+                 (ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+                 (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat fb_cond fb_tgt
+                 armv8a_boundary_check.armv8a_is_fence)
+              (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+                 (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn)))
+           (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+  (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+ArmFrame.arm_src_shape (lr:=armv8a_decl.R30) (fbm:=fbm) (fbr:=fbr) armv8a_params.armv8a_params
+  cparams entries up (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+  (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=armv8a_boundary_check.armv8a_is_fence) (cap:=cap) (pre:=pre) pub xleak xlen xok S oreg
+  omem ->
+oreg (arch_decl.ARReg arch_decl.ad_rsp) = Unwinding.Keep ->
+Machine.sct_isolated
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+     (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+     (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+     (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind armv8a_params.armv8a_params cparams entries up fn fd ArmFrame.arm_pro_w
+   (ArmFrame.arm_tail_w armv8a_decl.R30) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t1 =
+ true ->
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t2 =
+ true -> PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)],
+Machine.unwind_step C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+     (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+     (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+     (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S
+   :: nil)
+  (EndToEnd.R_G G) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+  (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+  (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=armv8a_boundary_check.armv8a_is_fence) (cap:=cap) (pre:=pre) pub xleak xlen xok S Gin
+  C (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap s2 D
+
+InstancesArm.armv8a_robust_sct is not universe polymorphic
+Arguments InstancesArm.armv8a_robust_sct {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [fbm fbr fb_dat fb_cond fb_tgt]%function_scope 
+  [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope
+  Hshape Hsp_kind H_sct [G Gin] Hkind%function_scope Hcompat Hpub%function_scope 
+  [C]%function_scope _ _ [s1 s2] D%list_scope%seq_scope _
+InstancesArm.armv8a_robust_sct is opaque
+Expands to: Constant BoundarySCT.InstancesArm.armv8a_robust_sct
+Declared in library BoundarySCT.InstancesArm, line 112, characters 8-25
+InstancesArm.armv8a_robust_sct_bl :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm armv8a_params.armv8a_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [fbm : arch_sem.asmmem -> low_memory.Memory.mem]
+  [fbr : arch_sem.asmmem -> word.word arch_decl.reg_size]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp armv8a_boundary_check.armv8a_jmpi_ret
+  armv8a_boundary_check.armv8a_is_fence armv8a_boundary_check.armv8a_before_fence false fn cap =
+true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret
+                 (ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+                 (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat fb_cond fb_tgt
+                 armv8a_boundary_check.armv8a_is_fence)
+              (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+                 (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn)))
+           (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+  (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+ArmFrame.arm_src_shape (lr:=armv8a_decl.R30) (fbm:=fbm) (fbr:=fbr) armv8a_params.armv8a_params
+  cparams entries up (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+  (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=armv8a_boundary_check.armv8a_is_fence) (cap:=cap) (pre:=pre) pub xleak xlen xok S oreg
+  omem ->
+oreg (arch_decl.ARReg arch_decl.ad_rsp) = Unwinding.Keep ->
+Machine.sct_isolated
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+     (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+     (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+     (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind armv8a_params.armv8a_params cparams entries up fn fd ArmFrame.arm_pro_w
+   (ArmFrame.arm_tail_w armv8a_decl.R30) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t1 =
+ true ->
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn pre t2 =
+ true -> PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)],
+Discharge.bl_ctx xp fn (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+  (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) C armv8a_decl.R30 ->
+(forall r : arch_decl.asm_typed_reg,
+ is_true (PostLink.jpubR Gin r) ->
+ r = arch_decl.ARReg armv8a_decl.R30 \/ is_true (PostLink.jpubR G r)) ->
+(forall a : word.word wsize.Uptr, is_true (PostLink.jpubM Gin a) -> is_true (PostLink.jpubM G a)) ->
+Discharge.enter_ctx G Gin C
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  (JasminEmbed.base xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn) ->
+Discharge.lr_keep_site Gin C
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  (JasminEmbed.base xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) fn)
+  armv8a_decl.R30 (EndToEnd.R_G G) ->
+Machine.unwind_step C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+     (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+     (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+     (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S
+   :: nil)
+  (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn))
+  cap s2 D
+
+InstancesArm.armv8a_robust_sct_bl is not universe polymorphic
+Arguments InstancesArm.armv8a_robust_sct_bl {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [fbm fbr fb_dat fb_cond fb_tgt]%function_scope 
+  [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope
+  Hshape Hsp_kind H_sct [G Gin] Hkind%function_scope Hcompat Hpub%function_scope 
+  [C]%function_scope _ (_ _)%function_scope _ _ _ [s1 s2] D%list_scope%seq_scope 
+  _
+InstancesArm.armv8a_robust_sct_bl is opaque
+Expands to: Constant BoundarySCT.InstancesArm.armv8a_robust_sct_bl
+Declared in library BoundarySCT.InstancesArm, line 123, characters 8-28
+MultiExport.jasmin_real_ideal_multi :
+forall {syscall_state : Type} {sc_sem : syscall.syscall_sem syscall_state}
+  {reg regx xreg rflag cond asm_op : Type} {asm_d : arch_decl.asm reg regx xreg rflag cond asm_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [p : arch_decl.asm_prog] [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [cap : nat] [K : Type] (ks : list K) [fn : K -> var.funname]
+  [fd : K -> arch_decl.asm_fundef]
+  [Hfd : forall k : K, var.get_fundef (arch_decl.asm_funcs p) (fn k) = Some (fd k)]
+  [Hck : forall k : K,
+         boundary_check.check_export p jmpi_ret is_fence before_fence allow_poppc (fn k) cap = true]
+  [pre : K -> Machine.state arch_sem.asmmem -> bool]
+  [pub : K -> Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : K -> list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : K -> list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : K -> list BinNums.Z -> list Boundary.directive -> bool]
+  [Ht : forall k : K, Checker.jterm p pro tail (fn k) (fd k) (pre k)],
+(forall k : K,
+ Machine.sct_isolated (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+   (Checker.inR p pro tail (boundary_check.reach p (fn k))) cap
+   (Checker.fexport (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+      (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=
+      fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+      (xok k)
+      (Checker.fsettles (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) xret fb_dat fb_cond
+         fb_tgt (is_fence:=is_fence) (before_fence:=before_fence) (allow_poppc:=allow_poppc)
+         (fn:=fn k) (cap:=cap) (Hfd k) (Hck k) (pre:=pre k) (pub k) (xleak k) 
+         (xlen k) (xok k) (Ht k)))) ->
+forall (C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)) (D : list Boundary.directive)
+  (s : Machine.state arch_sem.asmmem),
+Machine.exec_real C (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (MultiExport.regions p (seq.map fn ks))) cap s D =
+Machine.exec_ideal C (Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR p pro tail (MultiExport.regions p (seq.map fn ks))) cap
+  (seq.map
+     (fun k : K =>
+      Checker.fexport (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+        (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=
+        fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+        (xok k)
+        (Checker.fsettles (p:=p) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) xret fb_dat fb_cond
+           fb_tgt (is_fence:=is_fence) (before_fence:=before_fence) (allow_poppc:=allow_poppc)
+           (fn:=fn k) (cap:=cap) (Hfd k) (Hck k) (pre:=pre k) (pub k) (xleak k) 
+           (xlen k) (xok k) (Ht k)))
+     ks)
+  (length D) s D
+
+MultiExport.jasmin_real_ideal_multi is not universe polymorphic
+Arguments MultiExport.jasmin_real_ideal_multi {syscall_state}%type_scope 
+  {sc_sem} {reg regx xreg rflag cond asm_op}%type_scope {asm_d call_conv asm_scsem vregs avs} 
+  [p] [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope
+  [cap]%nat_scope [K]%type_scope ks%list_scope%seq_scope
+  [fn fd Hfd Hck pre pub xleak xlen xok Ht]%function_scope (H_sct C)%function_scope
+  D%list_scope%seq_scope s
+MultiExport.jasmin_real_ideal_multi is opaque
+Expands to: Constant BoundarySCT.MultiExport.jasmin_real_ideal_multi
+Declared in library BoundarySCT.MultiExport, line 368, characters 8-31
+MultiExport.jasmin_robust_sct_multi :
+forall {reg regx xreg rflag cond asm_op extra_op syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state}
+  {asm_e : arch_extra.asm_extra reg regx xreg rflag cond asm_op extra_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem}
+  [aparams : arch_params.architecture_params],
+arch_params_proof.h_architecture_params aparams ->
+forall [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog],
+compiler.compile_prog_to_asm aparams cparams entries up = utils.Ok compiler_util.pp_error_loc xp ->
+forall [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [cap : nat] [pro_w tail_w : ssrbool.pred arch_decl.asm_typed_reg],
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (pro_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics pro m)) ->
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (tail_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics tail m)) ->
+forall [K : Type] [ks : list K] [fn : K -> var.funname] [fd : K -> arch_decl.asm_fundef],
+(forall k : K, is_true (ssrbool.in_mem (fn k) (ssrbool.mem entries))) ->
+(forall k : K, compiler.clear_registers_info cparams (fn k) <> None) ->
+(forall k : K, var.get_fundef (arch_decl.asm_funcs xp) (fn k) = Some (fd k)) ->
+(forall k : K,
+ boundary_check.check_export xp jmpi_ret is_fence before_fence allow_poppc (fn k) cap = true) ->
+forall [pre : K -> Machine.state arch_sem.asmmem -> bool]
+  [pub : K -> Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : K -> list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : K -> list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : K -> list BinNums.Z -> list Boundary.directive -> bool],
+(forall k : K, PostLink.src_link up xp (fn k) (fd k) pro tail (pre k)) ->
+forall
+  [S : forall (k : K) (t : Machine.state arch_sem.asmmem),
+       JasminEmbed.good xp pro tail (fn k) (pre k) t = true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+              (Checker.inR xp pro tail (boundary_check.reach xp (fn k))))
+           (Checker.inR xp pro tail (boundary_check.reach xp (fn k))) cap
+           (JasminEmbed.x_exit_j xp pro tail (fn k) (fd k)) t n <>
+         None]
+  [oreg : K -> arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : K -> list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+(forall k : K,
+ EndToEnd.src_shape_x aparams cparams entries up (xp:=xp) (fn:=fn k) (fd:=
+   fd k) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret) (fb_dat:=fb_dat)
+   (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (cap:=cap) pro_w tail_w (pre:=
+   pre k) (pub k) (xleak k) (xlen k) (xok k) (S k) (oreg k) (omem k)) ->
+(forall (k : K) (t : Machine.state arch_sem.asmmem),
+ JasminEmbed.good xp pro tail (fn k) (pre k) t = true ->
+ Checker.ra_run xp jmpi_ret (JasminEmbed.endpc (fn k) (fd k))
+   (JasminEmbed.jentry (fn k) (fd k) (JasminEmbed.m0_of pro t)) nil) ->
+(forall k : K,
+ Machine.sct_isolated (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+   (Checker.inR xp pro tail (boundary_check.reach xp (fn k))) cap
+   (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+      (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=
+      fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+      (xok k) (S k))) ->
+forall [G : PostLink.jlabelling] [Gin : K -> PostLink.jlabelling],
+(forall (k : K) (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind aparams cparams entries up (fn k) (fd k) pro_w tail_w r = Some o -> oreg k r = o) ->
+(forall k : K, PostLink.jcompat (Gin k) G (oreg k) (omem k)) ->
+(forall (k : K) (t1 t2 : Machine.state arch_sem.asmmem),
+ JasminEmbed.good xp pro tail (fn k) (pre k) t1 = true ->
+ JasminEmbed.good xp pro tail (fn k) (pre k) t2 = true ->
+ PostLink.jagree (Gin k) (Machine.dat t1) (Machine.dat t2) -> pub k t1 = pub k t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)],
+Machine.unwind_step C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (MultiExport.regions xp (seq.map fn ks))) cap
+  (seq.map
+     (fun k : K =>
+      Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+        (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=
+        fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+        (xok k) (S k))
+     ks)
+  (EndToEnd.R_G G) ->
+MultiExport.call_agree_multi (xp:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+  (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (cap:=cap) ks (fn:=fn)
+  (fd:=fd) (pre:=pre) pub xleak xlen xok S Gin C (EndToEnd.R_G G) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.R_G G s1 s2 ->
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (MultiExport.regions xp (seq.map fn ks))) cap s1 D =
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (MultiExport.regions xp (seq.map fn ks))) cap s2 D
+
+MultiExport.jasmin_robust_sct_multi is not universe polymorphic
+Arguments MultiExport.jasmin_robust_sct_multi
+  {reg regx xreg rflag cond asm_op extra_op syscall_state}%type_scope
+  {sc_sem asm_e call_conv asm_scsem vregs avs} [aparams] haparams [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope 
+  [up xp] ok_xp [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope
+  [cap]%nat_scope [pro_w tail_w] (Hpro Htail)%function_scope [K]%type_scope
+  [ks]%list_scope%seq_scope [fn fd]%function_scope (ok_fn hcrs Hfd Hck)%function_scope
+  [pre pub xleak xlen xok]%function_scope Hsrc%function_scope [S oreg omem]%function_scope
+  (Hshape Hra H_sct)%function_scope [G] [Gin]%function_scope (Hkind Hcompat Hpub)%function_scope
+  [C]%function_scope _ _ [s1 s2] D%list_scope%seq_scope _
+MultiExport.jasmin_robust_sct_multi is opaque
+Expands to: Constant BoundarySCT.MultiExport.jasmin_robust_sct_multi
+Declared in library BoundarySCT.MultiExport, line 549, characters 8-31
+InstancesX86.x86_robust_sct_inv :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm x86_params.x86_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [fbr : arch_sem.asmmem -> Boundary.addr]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp x86_boundary_check.x86_jmpi_ret x86_boundary_check.x86_is_fence
+  x86_boundary_check.x86_before_fence true fn cap =
+true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         fn pre t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+              (Checker.inR xp
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (nil
+                  :
+                  list
+                    ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+                 (boundary_check.reach xp fn)))
+           (Checker.inR xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              (nil
+               :
+               list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+              fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+  (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+EndToEnd.src_shape_x x86_params.x86_params cparams entries up (xp:=xp) (fn:=fn) (fd:=fd)
+  (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+  (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=x86_boundary_check.x86_is_fence) (cap:=cap) (ssrbool.PredOfSimpl.coerce ssrbool.pred0)
+  (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (pre:=pre) pub xleak xlen xok S oreg omem ->
+Machine.sct_isolated
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind x86_params.x86_params cparams entries up fn fd
+   (ssrbool.PredOfSimpl.coerce ssrbool.pred0) (ssrbool.PredOfSimpl.coerce ssrbool.pred0) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t1 =
+ true ->
+ JasminEmbed.good xp
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+   (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))) fn
+   pre t2 =
+ true -> PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)]
+  [I : Machine.state arch_sem.asmmem -> Prop],
+Machine.unwind_step C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+     (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+     (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+     xlen xok S
+   :: nil)
+  (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret)
+  (pro:=nil) (tail:=nil) (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+  (fb_tgt:=fb_tgt) (is_fence:=x86_boundary_check.x86_is_fence) (cap:=cap) (pre:=pre) pub xleak xlen
+  xok S Gin C (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+(forall (s : Machine.state arch_sem.asmmem) (d : Boundary.directive)
+   (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+ I s ->
+ Machine.step
+   (Machine.link C
+      (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+      (Checker.inR xp
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (nil
+          :
+          list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+         (boundary_check.reach xp fn)))
+   (Checker.inR xp
+      (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+      (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+      (boundary_check.reach xp fn))
+   cap s d =
+ Some (s', o) ->
+ Machine.boxed
+   (Checker.inR xp
+      (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+      (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+      (boundary_check.reach xp fn))
+   (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+      (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+      (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+      xlen xok S
+    :: nil)
+   s s' =
+ Some
+   (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+      (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+      (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub xleak
+      xlen xok S) ->
+ I
+   (Machine.x_post
+      (Checker.fexport (p:=xp) (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+         (xret:=JasminEmbed.x86_xret fbr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+         (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn) (fd:=fd) (cap:=cap) (pre:=pre) pub
+         xleak xlen xok S)
+      s')) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G G) I s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret fbr) fb_dat fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+  (Checker.inR xp
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach xp fn))
+  cap s2 D
+
+InstancesX86.x86_robust_sct_inv is not universe polymorphic
+Arguments InstancesX86.x86_robust_sct_inv {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [fbr fb_dat fb_cond fb_tgt]%function_scope 
+  [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope
+  Hshape H_sct [G Gin] Hkind%function_scope Hcompat Hpub%function_scope 
+  [C I]%function_scope _ _ _%function_scope [s1 s2] D%list_scope%seq_scope 
+  _
+InstancesX86.x86_robust_sct_inv is opaque
+Expands to: Constant BoundarySCT.InstancesX86.x86_robust_sct_inv
+Declared in library BoundarySCT.InstancesX86, line 127, characters 8-26
+InstanceX86.thm6_instance :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86.up0 fn ids idp idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86.xp0 fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall (m : arch_sem.asmmem) (v1 v2 : word.word wsize.U64) (D : list Boundary.directive),
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil nil
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v1) D =
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil nil
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v2) D
+
+InstanceX86.thm6_instance is not universe polymorphic
+Arguments InstanceX86.thm6_instance {atoI} {syscall_state}%type_scope {sc_sem asm_scsem vregs avs}
+  [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope [ids idp idr fi]
+  [si vi]%function_scope (fb_cond fb_tgt)%function_scope cap%nat_scope 
+  [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile Hclear m (v1 v2)%ring_scope
+  D%list_scope%seq_scope
+InstanceX86.thm6_instance is opaque
+Expands to: Constant BoundarySCT.InstanceX86.thm6_instance
+Declared in library BoundarySCT.InstanceX86, line 1184, characters 8-21
+InstanceX86.thm6_instance_rel :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86.up0 fn ids idp idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86.xp0 fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall [mem0 : low_memory.Memory.mem] [rip0 : word.word wsize.Uptr]
+  [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G InstanceX86.G0) (InstanceX86.I0 mem0 rip0) s1 s2 ->
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil nil
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+  cap s1 D =
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil nil
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+  cap s2 D
+
+InstanceX86.thm6_instance_rel is not universe polymorphic
+Arguments InstanceX86.thm6_instance_rel {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [ids idp idr fi] [si vi]%function_scope (fb_cond fb_tgt)%function_scope 
+  cap%nat_scope [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile 
+  Hclear [mem0] [rip0]%ring_scope [s1 s2] D%list_scope%seq_scope _
+InstanceX86.thm6_instance_rel is opaque
+Expands to: Constant BoundarySCT.InstanceX86.thm6_instance_rel
+Declared in library BoundarySCT.InstanceX86, line 1191, characters 8-25
+InstanceX86.thm6_instance_related :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} (m : arch_sem.asmmem) (v1 v2 : word.word wsize.U64),
+EndToEnd.with_inv (EndToEnd.R_G InstanceX86.G0)
+  (InstanceX86.I0 (arch_sem.asm_mem m) (arch_sem.asm_rip m)) (InstanceX86.init m v1)
+  (InstanceX86.init m v2) /\
+(v1 <> v2 -> InstanceX86.init m v1 <> InstanceX86.init m v2)
+
+InstanceX86.thm6_instance_related is not universe polymorphic
+Arguments InstanceX86.thm6_instance_related {atoI} {syscall_state}%type_scope 
+  {sc_sem} m (v1 v2)%ring_scope
+InstanceX86.thm6_instance_related is opaque
+Expands to: Constant BoundarySCT.InstanceX86.thm6_instance_related
+Declared in library BoundarySCT.InstanceX86, line 1196, characters 8-29
+InstanceX86.thm6_instance_run :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86.up0 fn ids idp idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86.xp0 fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall [m : arch_sem.asmmem] (v : word.word wsize.U64),
+is_true (memory_model.is_align (arch_sem.asm_rip m) wsize.U256) ->
+memory_model.stack_limit (arch_sem.asm_mem m) = memory_model.stack_root (arch_sem.asm_mem m) ->
+BinInt.Z.le (word.wunsigned (memory_model.stack_limit (arch_sem.asm_mem m)))
+  (word.wunsigned (memory_model.top_stack (arch_sem.asm_mem m))) ->
+finfun.fun_of_fin (arch_sem.asm_reg m) x86_decl.RSP =
+ssralg.GRing.add (memory_model.top_stack (arch_sem.asm_mem m))
+  (word.wrepr wsize.Uptr (BinNums.Zpos (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH))))) ->
+is_true
+  (memory_model.CoreMem.validw (arch_sem.asm_mem m) memory_model.Aligned
+     (memory_model.top_stack (arch_sem.asm_mem m)) wsize.U64) ->
+let top := memory_model.top_stack (arch_sem.asm_mem m) in
+(exists
+   (S : forall t : Machine.state arch_sem.asmmem,
+        JasminEmbed.good (InstanceX86.xp0 fn ii al alargs gnames) nil nil fn InstanceX86.pre0 t =
+        true ->
+        exists n : nat,
+          Machine.crun
+            (Machine.isolated
+               (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames)
+                  x86_boundary_check.x86_jmpi_ret nil nil (JasminEmbed.x86_xret InstanceX86.fbr)
+                  InstanceX86.fbd fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+               (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+                  (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn)))
+            (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+               (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+            cap
+            (JasminEmbed.x_exit_j (InstanceX86.xp0 fn ii al alargs gnames) nil nil fn
+               (InstanceX86.fd0 ii al alargs))
+            t n <>
+          None) (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+   let FX :=
+     Checker.fexport (p:=InstanceX86.xp0 fn ii al alargs gnames)
+       (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+       (xret:=JasminEmbed.x86_xret InstanceX86.fbr) (fb_dat:=InstanceX86.fbd) (fb_cond:=fb_cond)
+       (fb_tgt:=fb_tgt) (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn)
+       (fd:=InstanceX86.fd0 ii al alargs) (cap:=cap) (pre:=InstanceX86.pre0) InstanceX86.pub0
+       InstanceX86.xleak0 InstanceX86.xlen0 InstanceX86.xok0 S
+     in
+   Machine.step
+     (Machine.link InstanceX86.C0
+        (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+           nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+           x86_boundary_check.x86_is_fence)
+        (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+           (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn)))
+     (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+        (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+     cap (InstanceX86.init m v) Boundary.Dstep =
+   Some (s', o) /\
+   Machine.boxed
+     (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+        (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+     (FX :: nil) (InstanceX86.init m v) s' =
+   Some FX) /\
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86.xp0 fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil nil
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86.xp0 fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86.xp0 fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v) (seq.nseq 31 Boundary.Dstep) =
+(JasminEmbed.oaddr top
+ :: JasminEmbed.oaddr top
+    :: Boundary.Opc
+         (BinNums.Zpos
+            (BinNums.xI (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))
+       :: JasminEmbed.oaddr (ssralg.GRing.zero : word.word wsize.Uptr) :: nil)%list
+
+InstanceX86.thm6_instance_run is not universe polymorphic
+Arguments InstanceX86.thm6_instance_run {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [ids idp idr fi] [si vi]%function_scope (fb_cond fb_tgt)%function_scope 
+  cap%nat_scope [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile 
+  Hclear [m] v%ring_scope _ _ _ _ _
+InstanceX86.thm6_instance_run is opaque
+Expands to: Constant BoundarySCT.InstanceX86.thm6_instance_run
+Declared in library BoundarySCT.InstanceX86, line 1204, characters 8-25
+InstanceX86Clear.thm6_clear :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idt idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86Clear.upc fn ids idp idt idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86Clear.xpc fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall [m : arch_sem.asmmem] (v1 v2 : word.word wsize.U64) (D : list Boundary.directive),
+InstanceX86Clear.entry_ok m ->
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+     nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v1) D =
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+     nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v2) D
+
+InstanceX86Clear.thm6_clear is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [ids idp idt idr fi] [si vi]%function_scope (fb_cond fb_tgt)%function_scope 
+  cap%nat_scope [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile 
+  Hclear [m] (v1 v2)%ring_scope D%list_scope%seq_scope _
+InstanceX86Clear.thm6_clear is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear
+Declared in library BoundarySCT.InstanceX86Clear, line 1200, characters 8-18
+InstanceX86Clear.thm6_clear_rel :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idt idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86Clear.upc fn ids idp idt idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86Clear.xpc fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall [mem0 : low_memory.Memory.mem] [rip0 : word.word wsize.Uptr]
+  [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G InstanceX86.G0) (InstanceX86Clear.Ic mem0 rip0) s1 s2 ->
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+     nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+  cap s1 D =
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+     nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+  cap s2 D
+
+InstanceX86Clear.thm6_clear_rel is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear_rel {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [ids idp idt idr fi] [si vi]%function_scope (fb_cond fb_tgt)%function_scope 
+  cap%nat_scope [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile 
+  Hclear [mem0] [rip0]%ring_scope [s1 s2] D%list_scope%seq_scope _
+InstanceX86Clear.thm6_clear_rel is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear_rel
+Declared in library BoundarySCT.InstanceX86Clear, line 1209, characters 8-22
+InstanceX86Clear.thm6_clear_related :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} [m : arch_sem.asmmem] (v1 v2 : word.word wsize.U64),
+InstanceX86Clear.entry_ok m ->
+EndToEnd.with_inv (EndToEnd.R_G InstanceX86.G0)
+  (InstanceX86Clear.Ic (arch_sem.asm_mem m) (arch_sem.asm_rip m)) (InstanceX86.init m v1)
+  (InstanceX86.init m v2) /\
+(v1 <> v2 -> InstanceX86.init m v1 <> InstanceX86.init m v2)
+
+InstanceX86Clear.thm6_clear_related is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear_related {atoI} {syscall_state}%type_scope 
+  {sc_sem} [m] (v1 v2)%ring_scope _
+InstanceX86Clear.thm6_clear_related is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear_related
+Declared in library BoundarySCT.InstanceX86Clear, line 1214, characters 8-26
+InstanceX86Clear.thm6_clear_run :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)] [ids idp idt idr : ident.Ident.ident]
+  [fi : expr.fun_info] [si : nat -> expr.instr_info] [vi : nat -> expr.var_info]
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat)
+  [cparams : compiler.compiler_params],
+ident.Ident.id_kind ids = wsize.Reg (wsize.Normal, wsize.Direct) ->
+ident.Ident.id_kind idp = wsize.Reg (wsize.Normal, wsize.Direct) ->
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+compiler.compile_prog_to_asm x86_params.x86_params cparams (fn :: nil)
+  (InstanceX86Clear.upc fn ids idp idt idr fi si vi) =
+utils.Ok compiler_util.pp_error_loc (InstanceX86Clear.xpc fn ii al alargs gnames) ->
+compiler.clear_registers_info cparams fn <> None ->
+forall [m : arch_sem.asmmem] (v : word.word wsize.U64),
+InstanceX86Clear.entry_ok m ->
+(exists
+   (S : forall t : Machine.state arch_sem.asmmem,
+        JasminEmbed.good (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil fn InstanceX86.pre0
+          t =
+        true ->
+        exists n : nat,
+          Machine.crun
+            (Machine.isolated
+               (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames)
+                  x86_boundary_check.x86_jmpi_ret nil nil (JasminEmbed.x86_xret InstanceX86.fbr)
+                  InstanceX86.fbd fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+               (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+                  (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn)))
+            (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+               (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+            cap
+            (JasminEmbed.x_exit_j (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil fn
+               (InstanceX86Clear.fdc ii al alargs))
+            t n <>
+          None) (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+   let FX :=
+     Checker.fexport (p:=InstanceX86Clear.xpc fn ii al alargs gnames)
+       (jmpi_ret:=x86_boundary_check.x86_jmpi_ret) (pro:=nil) (tail:=nil)
+       (xret:=JasminEmbed.x86_xret InstanceX86.fbr) (fb_dat:=InstanceX86.fbd) (fb_cond:=fb_cond)
+       (fb_tgt:=fb_tgt) (is_fence:=x86_boundary_check.x86_is_fence) (fn:=fn)
+       (fd:=InstanceX86Clear.fdc ii al alargs) (cap:=cap) (pre:=InstanceX86.pre0) InstanceX86.pub0
+       InstanceX86.xleak0 InstanceX86Clear.xlen1 InstanceX86Clear.xok1 S
+     in
+   Machine.step
+     (Machine.link InstanceX86.C0
+        (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames)
+           x86_boundary_check.x86_jmpi_ret nil nil (JasminEmbed.x86_xret InstanceX86.fbr)
+           InstanceX86.fbd fb_cond fb_tgt x86_boundary_check.x86_is_fence)
+        (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+           (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn)))
+     (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+        (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+     cap (InstanceX86.init m v) Boundary.Dstep =
+   Some (s', o) /\
+   Machine.boxed
+     (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+        (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+     (FX :: nil) (InstanceX86.init m v) s' =
+   Some FX) /\
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpc fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret nil
+     nil (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpc fn ii al alargs gnames) nil nil
+     (boundary_check.reach (InstanceX86Clear.xpc fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v) (seq.nseq 34 Boundary.Dstep) =
+(JasminEmbed.oaddr (memory_model.top_stack (arch_sem.asm_mem m))
+ :: JasminEmbed.oaddr (memory_model.top_stack (arch_sem.asm_mem m))
+    :: Boundary.Opc
+         (BinNums.Zpos
+            (BinNums.xI (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))
+       :: JasminEmbed.oaddr (ssralg.GRing.zero : word.word wsize.Uptr) :: nil)%list
+
+InstanceX86Clear.thm6_clear_run is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear_run {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [ids idp idt idr fi] [si vi]%function_scope (fb_cond fb_tgt)%function_scope 
+  cap%nat_scope [cparams] Hks Hkp (HpU HpS HpL)%function_scope Hcompile 
+  Hclear [m] v%ring_scope _
+InstanceX86Clear.thm6_clear_run is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear_run
+Declared in library BoundarySCT.InstanceX86Clear, line 1223, characters 8-22
+InstanceX86Clear.thm6_clear_noclear_run :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  (fn : var.funname) (ii : nat -> expr.instr_info) (al : wsize.wsize) (alargs : list wsize.wsize)
+  (gnames : list (var.Var.var * wsize.wsize * BinNums.Z))
+  (fb_cond : Boundary.addr -> arch_sem.asmmem -> bool)
+  (fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr) (cap : nat) 
+  [m : arch_sem.asmmem] (v : word.word wsize.U64),
+InstanceX86Clear.entry_ok m ->
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpn fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpn fn ii al alargs gnames)
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach (InstanceX86Clear.xpn fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v) (seq.nseq 8 Boundary.Dstep) =
+(JasminEmbed.oaddr (memory_model.top_stack (arch_sem.asm_mem m))
+ :: JasminEmbed.oaddr (memory_model.top_stack (arch_sem.asm_mem m))
+    :: Boundary.Opc
+         (BinNums.Zpos
+            (BinNums.xI (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))
+       :: JasminEmbed.oaddr (word.wxor v (finfun.fun_of_fin (arch_sem.asm_reg m) x86_decl.RSI))
+          :: nil)%list
+
+InstanceX86Clear.thm6_clear_noclear_run is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear_noclear_run {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} fn ii%function_scope al (alargs gnames)%list_scope%seq_scope
+  (fb_cond fb_tgt)%function_scope cap%nat_scope [m] v%ring_scope _
+InstanceX86Clear.thm6_clear_noclear_run is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear_noclear_run
+Declared in library BoundarySCT.InstanceX86Clear, line 1156, characters 8-30
+InstanceX86Clear.thm6_clear_needed :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [fn : var.funname] [ii : nat -> expr.instr_info] [al : wsize.wsize] [alargs : list wsize.wsize]
+  [gnames : list (var.Var.var * wsize.wsize * BinNums.Z)]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat] 
+  [m : arch_sem.asmmem] [v1 v2 : word.word wsize.U64],
+InstanceX86Clear.entry_ok m ->
+v1 <> v2 ->
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpn fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpn fn ii al alargs gnames)
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach (InstanceX86Clear.xpn fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v1) (seq.nseq 8 Boundary.Dstep) <>
+Machine.exec_real InstanceX86.C0
+  (Checker.fcode (InstanceX86Clear.xpn fn ii al alargs gnames) x86_boundary_check.x86_jmpi_ret
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (JasminEmbed.x86_xret InstanceX86.fbr) InstanceX86.fbd fb_cond fb_tgt
+     x86_boundary_check.x86_is_fence)
+  (Checker.inR (InstanceX86Clear.xpn fn ii al alargs gnames)
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (nil : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs)))
+     (boundary_check.reach (InstanceX86Clear.xpn fn ii al alargs gnames) fn))
+  cap (InstanceX86.init m v2) (seq.nseq 8 Boundary.Dstep)
+
+InstanceX86Clear.thm6_clear_needed is not universe polymorphic
+Arguments InstanceX86Clear.thm6_clear_needed {atoI} {syscall_state}%type_scope
+  {sc_sem asm_scsem vregs avs} [fn] [ii]%function_scope [al] [alargs gnames]%list_scope%seq_scope
+  [fb_cond fb_tgt]%function_scope [cap]%nat_scope [m] [v1 v2]%ring_scope 
+  _ _ _
+InstanceX86Clear.thm6_clear_needed is opaque
+Expands to: Constant BoundarySCT.InstanceX86Clear.thm6_clear_needed
+Declared in library BoundarySCT.InstanceX86Clear, line 1146, characters 8-25
+Checker.fcode_fence_before :
+forall {syscall_state : Type} {sc_sem : syscall.syscall_sem syscall_state}
+  {reg regx xreg rflag cond asm_op : Type} {asm_d : arch_decl.asm reg regx xreg rflag cond asm_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem} 
+  [p : arch_decl.asm_prog] [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [fn : var.funname] [cap : nat],
+boundary_check.check_export p jmpi_ret is_fence before_fence allow_poppc fn cap = true ->
+forall [a : Boundary.addr],
+is_true (Checker.inR p pro tail (boundary_check.reach p fn) a) ->
+Checker.fcode p jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence a = Some Machine.Ifence ->
+exists
+  (f : eqtype.Equality.sort var.funname_eqType) (fdf : arch_decl.asm_fundef) 
+(i : nat) (ai : arch_decl.asm_i),
+  ssrbool.and4 (is_true (ssrbool.in_mem f (ssrbool.mem (boundary_check.reach p fn))))
+    (var.get_fundef (arch_decl.asm_funcs p) f = Some fdf) (a = JasminEmbed.layout p pro tail f i)
+    (oseq.onth (arch_decl.asm_fd_body fdf) i = Some ai) /\
+  is_true (boundary_check.is_fence_at is_fence (arch_decl.asmi_i ai)) /\
+  is_true (before_fence (seq.take i (arch_decl.asm_fd_body fdf)))
+
+Checker.fcode_fence_before is not universe polymorphic
+Arguments Checker.fcode_fence_before {syscall_state}%type_scope {sc_sem}
+  {reg regx xreg rflag cond asm_op}%type_scope {asm_d call_conv asm_scsem vregs avs} 
+  [p] [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope 
+  [fn] [cap]%nat_scope Hck [a] _ _
+Checker.fcode_fence_before is opaque
+Expands to: Constant BoundarySCT.Checker.fcode_fence_before
+Declared in library BoundarySCT.Checker, line 1328, characters 10-28
+InstancesArm.armv8a_fence_dsb_isb :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [xp : arch_decl.asm_prog] [fn : var.funname]
+  [fbm : arch_sem.asmmem -> low_memory.Memory.mem]
+  [fbr : arch_sem.asmmem -> word.word arch_decl.reg_size]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat],
+boundary_check.check_export xp armv8a_boundary_check.armv8a_jmpi_ret
+  armv8a_boundary_check.armv8a_is_fence armv8a_boundary_check.armv8a_before_fence false fn cap =
+true ->
+forall [a : Boundary.addr],
+is_true
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp fn) a) ->
+Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+  (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat fb_cond
+  fb_tgt armv8a_boundary_check.armv8a_is_fence a =
+Some Machine.Ifence ->
+exists
+  (f : eqtype.Equality.sort var.funname_eqType) (fdf : arch_decl.asm_fundef) 
+(j : nat) (ii ii' : expr.instr_info) (opts opts' : armv8a_instr_decl.armv8a_options),
+  ssrbool.and5 (is_true (ssrbool.in_mem f (ssrbool.mem (boundary_check.reach xp fn))))
+    (var.get_fundef (arch_decl.asm_funcs xp) f = Some fdf)
+    (a =
+     JasminEmbed.layout xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+       (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) f (S j))
+    (oseq.onth (arch_decl.asm_fd_body fdf) j =
+     Some
+       {|
+         arch_decl.asmi_ii := ii;
+         arch_decl.asmi_i :=
+           arch_decl.AsmOp (armv8a_instr_decl.ARMv8A_op armv8a_instr_decl.DSB opts) nil
+       |})
+    (oseq.onth (arch_decl.asm_fd_body fdf) (S j) =
+     Some
+       {|
+         arch_decl.asmi_ii := ii';
+         arch_decl.asmi_i :=
+           arch_decl.AsmOp (armv8a_instr_decl.ARMv8A_op armv8a_instr_decl.ISB opts') nil
+       |})
+
+InstancesArm.armv8a_fence_dsb_isb is not universe polymorphic
+Arguments InstancesArm.armv8a_fence_dsb_isb {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [xp fn] [fbm fbr fb_dat fb_cond fb_tgt]%function_scope
+  [cap]%nat_scope Hck [a] _ _
+InstancesArm.armv8a_fence_dsb_isb is opaque
+Expands to: Constant BoundarySCT.InstancesArm.armv8a_fence_dsb_isb
+Declared in library BoundarySCT.InstancesArm, line 142, characters 6-26
+armv8a_boundary_check.armv8a_check_export_isb_paired :
+forall [p : arch_decl.asm_prog] [fn : var.funname] [cap : nat]
+  [f : eqtype.Equality.sort var.funname_eqType] [fd : arch_decl.asm_fundef] 
+  [i : nat] [ai : arch_decl.asm_i],
+is_true
+  (boundary_check.check_export p armv8a_boundary_check.armv8a_jmpi_ret
+     armv8a_boundary_check.armv8a_is_fence armv8a_boundary_check.armv8a_before_fence false fn cap) ->
+is_true (ssrbool.in_mem f (ssrbool.mem (boundary_check.reach p fn))) ->
+var.get_fundef (arch_decl.asm_funcs p) f = Some fd ->
+oseq.onth (arch_decl.asm_fd_body fd) i = Some ai ->
+is_true (boundary_check.is_fence_at armv8a_boundary_check.armv8a_is_fence (arch_decl.asmi_i ai)) ->
+exists (j : nat) (ii : expr.instr_info) (opts : armv8a_instr_decl.armv8a_options),
+  i = S j /\
+  oseq.onth (arch_decl.asm_fd_body fd) j =
+  Some
+    {|
+      arch_decl.asmi_ii := ii;
+      arch_decl.asmi_i :=
+        arch_decl.AsmOp (armv8a_instr_decl.ARMv8A_op armv8a_instr_decl.DSB opts) nil
+    |}
+
+armv8a_boundary_check.armv8a_check_export_isb_paired is not universe polymorphic
+Arguments armv8a_boundary_check.armv8a_check_export_isb_paired [p fn] [cap]%nat_scope 
+  [f fd] [i]%nat_scope [ai] _ _ _ _ _
+armv8a_boundary_check.armv8a_check_export_isb_paired is opaque
+Expands to: Constant Jasmin.armv8a_boundary_check.armv8a_check_export_isb_paired
+Declared in library Jasmin.armv8a_boundary_check, line 139, characters 10-40
+EndToEnd.jasmin_robust_sct_inv :
+forall {reg regx xreg rflag cond asm_op extra_op syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state}
+  {asm_e : arch_extra.asm_extra reg regx xreg rflag cond asm_op extra_op}
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem}
+  [aparams : arch_params.architecture_params],
+arch_params_proof.h_architecture_params aparams ->
+forall [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm aparams cparams entries up = utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+forall [jmpi_ret : arch_decl.asm_arg -> bool]
+  [pro tail : list ((arch_sem.asmmem -> arch_sem.asmmem) * (arch_sem.asmmem -> list Boundary.obs))]
+  [xret : arch_sem.asmmem -> Boundary.addr * arch_sem.asmmem * list Boundary.obs]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [cap : nat],
+boundary_check.check_export xp jmpi_ret is_fence before_fence allow_poppc fn cap = true ->
+forall [pro_w tail_w : ssrbool.pred arch_decl.asm_typed_reg],
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (pro_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics pro m)) ->
+(forall (m : arch_sem.asmmem) (r : arch_decl.asm_typed_reg),
+ is_true (negb (tail_w r)) -> arch_sem.preserved_register r m (JasminEmbed.apply_basics tail m)) ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp pro tail fn pre t = true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+              (Checker.inR xp pro tail (boundary_check.reach xp fn)))
+           (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+           (JasminEmbed.x_exit_j xp pro tail fn fd) t n <>
+         None],
+PostLink.src_link up xp fn fd pro tail pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+EndToEnd.src_shape_x aparams cparams entries up (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=jmpi_ret)
+  (pro:=pro) (tail:=tail) (xret:=xret) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=is_fence) (cap:=cap) pro_w tail_w (pre:=pre) pub xleak xlen xok S oreg omem ->
+(forall t : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp pro tail fn pre t = true ->
+ Checker.ra_run xp jmpi_ret (JasminEmbed.endpc fn fd)
+   (JasminEmbed.jentry fn fd (JasminEmbed.m0_of pro t)) nil) ->
+Machine.sct_isolated (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind aparams cparams entries up fn fd pro_w tail_w r = Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp pro tail fn pre t1 = true ->
+ JasminEmbed.good xp pro tail fn pre t2 = true ->
+ PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)]
+  [I : Machine.state arch_sem.asmmem -> Prop],
+Machine.unwind_step C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+     (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+     (cap:=cap) (pre:=pre) pub xleak xlen xok S
+   :: nil)
+  (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail)
+  (xret:=xret) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (cap:=cap)
+  (pre:=pre) pub xleak xlen xok S Gin C (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+(forall (s : Machine.state arch_sem.asmmem) (d : Boundary.directive)
+   (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+ I s ->
+ Machine.step
+   (Machine.link C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+      (Checker.inR xp pro tail (boundary_check.reach xp fn)))
+   (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap s d =
+ Some (s', o) ->
+ Machine.boxed (Checker.inR xp pro tail (boundary_check.reach xp fn))
+   (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+      (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+      (cap:=cap) (pre:=pre) pub xleak xlen xok S
+    :: nil)
+   s s' =
+ Some
+   (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+      (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd)
+      (cap:=cap) (pre:=pre) pub xleak xlen xok S) ->
+ I
+   (Machine.x_post
+      (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=pro) (tail:=tail) (xret:=xret)
+         (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn)
+         (fd:=fd) (cap:=cap) (pre:=pre) pub xleak xlen xok S)
+      s')) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G G) I s1 s2 ->
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap s1 D =
+Machine.exec_real C (Checker.fcode xp jmpi_ret pro tail xret fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp pro tail (boundary_check.reach xp fn)) cap s2 D
+
+EndToEnd.jasmin_robust_sct_inv is not universe polymorphic
+Arguments EndToEnd.jasmin_robust_sct_inv
+  {reg regx xreg rflag cond asm_op extra_op syscall_state}%type_scope
+  {sc_sem asm_e call_conv asm_scsem vregs avs} [aparams] haparams [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope
+  [up xp fn fd] ok_xp ok_fn hcrs Hfd [jmpi_ret]%function_scope [pro tail]%list_scope%seq_scope
+  [xret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope [allow_poppc]%bool_scope
+  [cap]%nat_scope Hck [pro_w tail_w] (Hpro Htail)%function_scope
+  [pre pub xleak xlen xok S]%function_scope Hsrc [oreg omem]%function_scope 
+  Hshape Hra%function_scope H_sct [G Gin] Hkind%function_scope Hcompat 
+  Hpub%function_scope [C I]%function_scope _ _ _%function_scope [s1 s2] 
+  D%list_scope%seq_scope _
+EndToEnd.jasmin_robust_sct_inv is opaque
+Expands to: Constant BoundarySCT.EndToEnd.jasmin_robust_sct_inv
+Declared in library BoundarySCT.EndToEnd, line 391, characters 8-29
+ArmFrame.arm_robust_sct_inv :
+forall {reg regx xreg rflag cond asm_op extra_op syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state}
+  {asm_e : arch_extra.asm_extra reg regx xreg rflag cond asm_op extra_op} 
+  [lr : arch_decl.reg_t] [fbm : arch_sem.asmmem -> low_memory.Memory.mem]
+  [fbr : arch_sem.asmmem -> word.word arch_decl.reg_size]
+  {call_conv : arch_decl.calling_convention} {asm_scsem : arch_sem.asm_syscall_sem}
+  {vregs : arch_decl.veneer_regs_info} {avs : arch_sem.asm_veneer_sem}
+  [aparams : arch_params.architecture_params],
+arch_params_proof.h_architecture_params aparams ->
+forall [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog] 
+  [fn : var.funname] [fd : arch_decl.asm_fundef],
+compiler.compile_prog_to_asm aparams cparams entries up = utils.Ok compiler_util.pp_error_loc xp ->
+is_true (ssrbool.in_mem fn (ssrbool.mem entries)) ->
+compiler.clear_registers_info cparams fn <> None ->
+var.get_fundef (arch_decl.asm_funcs xp) fn = Some fd ->
+ra_passes.sz_cmd_ok (arch_params.ap_szp aparams) ->
+ra_passes.cr_cmd_ok (arch_params.ap_crp aparams) ->
+forall [jmpi_ret : arch_decl.asm_arg -> bool]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr]
+  [is_fence : arch_decl.asm_i_r -> bool] [before_fence : arch_decl.asm_code -> bool]
+  [allow_poppc : bool] [cap : nat],
+boundary_check.check_export xp jmpi_ret is_fence before_fence allow_poppc fn cap = true ->
+forall [pre : Machine.state arch_sem.asmmem -> bool]
+  [pub : Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall t : Machine.state arch_sem.asmmem,
+       JasminEmbed.good xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr) fn pre t = true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+                 (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+              (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+                 (boundary_check.reach xp fn)))
+           (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+              (boundary_check.reach xp fn))
+           cap
+           (JasminEmbed.x_exit_j xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr) fn fd)
+           t n <>
+         None],
+PostLink.src_link up xp fn fd (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr) pre ->
+forall [oreg : arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+ArmFrame.arm_src_shape (lr:=lr) (fbm:=fbm) (fbr:=fbr) aparams cparams entries up (xp:=xp) (fn:=fn)
+  (fd:=fd) (jmpi_ret:=jmpi_ret) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=is_fence) (cap:=cap) (pre:=pre) pub xleak xlen xok S oreg omem ->
+oreg (arch_decl.ARReg arch_decl.ad_rsp) = Unwinding.Keep ->
+Machine.sct_isolated
+  (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=ArmFrame.arm_pro_l lr fbm)
+     (tail:=ArmFrame.arm_tail_l lr fbr) (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat)
+     (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd) (cap:=cap)
+     (pre:=pre) pub xleak xlen xok S) ->
+forall [G Gin : PostLink.jlabelling],
+(forall (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind aparams cparams entries up fn fd ArmFrame.arm_pro_w (ArmFrame.arm_tail_w lr) r =
+ Some o -> oreg r = o) ->
+PostLink.jcompat Gin G oreg omem ->
+(forall t1 t2 : Machine.state arch_sem.asmmem,
+ JasminEmbed.good xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr) fn pre t1 = true ->
+ JasminEmbed.good xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr) fn pre t2 = true ->
+ PostLink.jagree Gin (Machine.dat t1) (Machine.dat t2) -> pub t1 = pub t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)]
+  [I : Machine.state arch_sem.asmmem -> Prop],
+Machine.unwind_step C
+  (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (boundary_check.reach xp fn))
+  cap
+  (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=ArmFrame.arm_pro_l lr fbm)
+     (tail:=ArmFrame.arm_tail_l lr fbr) (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat)
+     (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd) (cap:=cap)
+     (pre:=pre) pub xleak xlen xok S
+   :: nil)
+  (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+EndToEnd.call_agree (xp:=xp) (fn:=fn) (fd:=fd) (jmpi_ret:=jmpi_ret)
+  (pro:=ArmFrame.arm_pro_l lr fbm) (tail:=ArmFrame.arm_tail_l lr fbr)
+  (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=is_fence) (cap:=cap) (pre:=pre) pub xleak xlen xok S Gin C
+  (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+(forall (s : Machine.state arch_sem.asmmem) (d : Boundary.directive)
+   (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+ I s ->
+ Machine.step
+   (Machine.link C
+      (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+         (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+      (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+         (boundary_check.reach xp fn)))
+   (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+      (boundary_check.reach xp fn))
+   cap s d =
+ Some (s', o) ->
+ Machine.boxed
+   (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+      (boundary_check.reach xp fn))
+   (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=ArmFrame.arm_pro_l lr fbm)
+      (tail:=ArmFrame.arm_tail_l lr fbr) (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat)
+      (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd) (cap:=cap)
+      (pre:=pre) pub xleak xlen xok S
+    :: nil)
+   s s' =
+ Some
+   (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=ArmFrame.arm_pro_l lr fbm)
+      (tail:=ArmFrame.arm_tail_l lr fbr) (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat)
+      (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd) (cap:=cap)
+      (pre:=pre) pub xleak xlen xok S) ->
+ I
+   (Machine.x_post
+      (Checker.fexport (p:=xp) (jmpi_ret:=jmpi_ret) (pro:=ArmFrame.arm_pro_l lr fbm)
+         (tail:=ArmFrame.arm_tail_l lr fbr) (xret:=JasminEmbed.arm_xret lr) (fb_dat:=fb_dat)
+         (fb_cond:=fb_cond) (fb_tgt:=fb_tgt) (is_fence:=is_fence) (fn:=fn) (fd:=fd) (cap:=cap)
+         (pre:=pre) pub xleak xlen xok S)
+      s')) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G G) I s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (boundary_check.reach xp fn))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp jmpi_ret (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (JasminEmbed.arm_xret lr) fb_dat fb_cond fb_tgt is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l lr fbm) (ArmFrame.arm_tail_l lr fbr)
+     (boundary_check.reach xp fn))
+  cap s2 D
+
+ArmFrame.arm_robust_sct_inv is not universe polymorphic
+Arguments ArmFrame.arm_robust_sct_inv
+  {reg regx xreg rflag cond asm_op extra_op syscall_state}%type_scope {sc_sem asm_e} 
+  [lr] [fbm fbr]%function_scope {call_conv asm_scsem vregs avs} [aparams] 
+  haparams [cparams] (print_uprogP print_sprogP print_linearP)%function_scope
+  [entries]%list_scope%seq_scope [up xp fn fd] ok_xp ok_fn hcrs Hfd hsz 
+  hcr [jmpi_ret fb_dat fb_cond fb_tgt is_fence before_fence]%function_scope
+  [allow_poppc]%bool_scope [cap]%nat_scope Hck [pre pub xleak xlen xok S]%function_scope 
+  Hsrc [oreg omem]%function_scope Hshape Hsp_kind H_sct [G Gin] Hkind%function_scope 
+  Hcompat Hpub%function_scope [C I]%function_scope _ _ _%function_scope 
+  [s1 s2] D%list_scope%seq_scope _
+ArmFrame.arm_robust_sct_inv is opaque
+Expands to: Constant BoundarySCT.ArmFrame.arm_robust_sct_inv
+Declared in library BoundarySCT.ArmFrame, line 432, characters 8-26
+InstancesMultiArm.armv8a_robust_sct_multi_inv :
+forall {atoI : arch_extra.arch_toIdent} {syscall_state : Type}
+  {sc_sem : syscall.syscall_sem syscall_state} {call_conv : arch_decl.calling_convention}
+  {asm_scsem : arch_sem.asm_syscall_sem} {vregs : arch_decl.veneer_regs_info}
+  {avs : arch_sem.asm_veneer_sem} [cparams : compiler.compiler_params],
+(forall (s : compiler.compiler_step) (p : expr._uprog), compiler.print_uprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : expr._sprog), compiler.print_sprog cparams s p = p) ->
+(forall (s : compiler.compiler_step) (p : linear.lprog), compiler.print_linear cparams s p = p) ->
+forall [entries : list var.funname] [up : expr.uprog] [xp : arch_decl.asm_prog],
+compiler.compile_prog_to_asm armv8a_params.armv8a_params cparams entries up =
+utils.Ok compiler_util.pp_error_loc xp ->
+forall [fbm : arch_sem.asmmem -> low_memory.Memory.mem]
+  [fbr : arch_sem.asmmem -> word.word arch_decl.reg_size]
+  [fb_dat : Boundary.addr -> arch_sem.asmmem -> arch_sem.asmmem]
+  [fb_cond : Boundary.addr -> arch_sem.asmmem -> bool]
+  [fb_tgt : Boundary.addr -> arch_sem.asmmem -> Boundary.addr] [cap : nat] 
+  [K : Type] [ks : list K] [fn : K -> var.funname] [fd : K -> arch_decl.asm_fundef],
+(forall k : K, is_true (ssrbool.in_mem (fn k) (ssrbool.mem entries))) ->
+(forall k : K, compiler.clear_registers_info cparams (fn k) <> None) ->
+(forall k : K, var.get_fundef (arch_decl.asm_funcs xp) (fn k) = Some (fd k)) ->
+(forall k : K,
+ boundary_check.check_export xp armv8a_boundary_check.armv8a_jmpi_ret
+   armv8a_boundary_check.armv8a_is_fence armv8a_boundary_check.armv8a_before_fence false 
+   (fn k) cap =
+ true) ->
+forall [pre : K -> Machine.state arch_sem.asmmem -> bool]
+  [pub : K -> Machine.state arch_sem.asmmem -> list BinNums.Z]
+  [xleak : K -> list BinNums.Z -> list Boundary.directive -> list Boundary.obs]
+  [xlen : K -> list BinNums.Z -> list Boundary.directive -> nat]
+  [xok : K -> list BinNums.Z -> list Boundary.directive -> bool]
+  [S : forall (k : K) (t : Machine.state arch_sem.asmmem),
+       JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (fn k) (pre k) t =
+       true ->
+       exists n : nat,
+         Machine.crun
+           (Machine.isolated
+              (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret
+                 (ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+                 (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat fb_cond fb_tgt
+                 armv8a_boundary_check.armv8a_is_fence)
+              (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+                 (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp (fn k))))
+           (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp (fn k)))
+           cap
+           (JasminEmbed.x_exit_j xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+              (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (fn k) (fd k))
+           t n <>
+         None],
+(forall k : K,
+ PostLink.src_link up xp (fn k) (fd k) (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (pre k)) ->
+forall [oreg : K -> arch_decl.asm_typed_reg -> Unwinding.output]
+  [omem : K -> list BinNums.Z -> word.word wsize.Uptr -> Unwinding.output],
+(forall k : K,
+ ArmFrame.arm_src_shape (lr:=armv8a_decl.R30) (fbm:=fbm) (fbr:=fbr) armv8a_params.armv8a_params
+   cparams entries up (xp:=xp) (fn:=fn k) (fd:=fd k)
+   (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+   (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (cap:=cap) (pre:=
+   pre k) (pub k) (xleak k) (xlen k) (xok k) (S k) (oreg k) (omem k)) ->
+(forall k : K, oreg k (arch_decl.ARReg arch_decl.ad_rsp) = Unwinding.Keep) ->
+(forall k : K,
+ Machine.sct_isolated
+   (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+      (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+      fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+   (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+      (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (boundary_check.reach xp (fn k)))
+   cap
+   (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+      (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+      (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+      (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=
+      fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+      (xok k) (S k))) ->
+forall [G : PostLink.jlabelling] [Gin : K -> PostLink.jlabelling],
+(forall (k : K) (r : arch_decl.asm_typed_reg) (o : Unwinding.output),
+ PostLink.ckind armv8a_params.armv8a_params cparams entries up (fn k) (fd k) ArmFrame.arm_pro_w
+   (ArmFrame.arm_tail_w armv8a_decl.R30) r =
+ Some o -> oreg k r = o) ->
+(forall k : K, PostLink.jcompat (Gin k) G (oreg k) (omem k)) ->
+(forall (k : K) (t1 t2 : Machine.state arch_sem.asmmem),
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (fn k) (pre k) t1 =
+ true ->
+ JasminEmbed.good xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+   (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (fn k) (pre k) t2 =
+ true -> PostLink.jagree (Gin k) (Machine.dat t1) (Machine.dat t2) -> pub k t1 = pub k t2) ->
+forall [C : Boundary.addr -> option (Machine.instr arch_sem.asmmem)]
+  [I : Machine.state arch_sem.asmmem -> Prop],
+Machine.unwind_step C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks)))
+  cap
+  (seq.map
+     (fun k : K =>
+      Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+        (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+        (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+        (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+        (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=
+        fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+        (xok k) (S k))
+     ks)
+  (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+MultiExport.call_agree_multi (xp:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+  (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+  (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond) (fb_tgt:=fb_tgt)
+  (is_fence:=armv8a_boundary_check.armv8a_is_fence) (cap:=cap) ks (fn:=fn) (fd:=fd) (pre:=pre) pub
+  xleak xlen xok S Gin C (EndToEnd.with_inv (EndToEnd.R_G G) I) ->
+(forall k : K,
+ List.In k ks ->
+ forall (s : Machine.state arch_sem.asmmem) (d : Boundary.directive)
+   (s' : Machine.state arch_sem.asmmem) (o : list Boundary.obs),
+ I s ->
+ Machine.step
+   (Machine.link C
+      (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret
+         (ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+         (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat fb_cond fb_tgt
+         armv8a_boundary_check.armv8a_is_fence)
+      (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks))))
+   (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+      (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks)))
+   cap s d =
+ Some (s', o) ->
+ Machine.boxed
+   (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+      (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks)))
+   (seq.map
+      (fun k0 : K =>
+       Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+         (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+         (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+         (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=
+         fn k0) (fd:=fd k0) (cap:=cap) (pre:=pre k0) (pub k0) (xleak k0) 
+         (xlen k0) (xok k0) (S k0))
+      ks)
+   s s' =
+ Some
+   (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+      (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm) (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+      (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+      (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=
+      fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+      (xok k) (S k)) ->
+ I
+   (Machine.x_post
+      (Checker.fexport (p:=xp) (jmpi_ret:=armv8a_boundary_check.armv8a_jmpi_ret)
+         (pro:=ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+         (tail:=ArmFrame.arm_tail_l armv8a_decl.R30 fbr)
+         (xret:=JasminEmbed.arm_xret armv8a_decl.R30) (fb_dat:=fb_dat) (fb_cond:=fb_cond)
+         (fb_tgt:=fb_tgt) (is_fence:=armv8a_boundary_check.armv8a_is_fence) (fn:=
+         fn k) (fd:=fd k) (cap:=cap) (pre:=pre k) (pub k) (xleak k) (xlen k) 
+         (xok k) (S k))
+      s')) ->
+forall [s1 s2 : Machine.state arch_sem.asmmem] (D : list Boundary.directive),
+EndToEnd.with_inv (EndToEnd.R_G G) I s1 s2 ->
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks)))
+  cap s1 D =
+Machine.exec_real C
+  (Checker.fcode xp armv8a_boundary_check.armv8a_jmpi_ret (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (JasminEmbed.arm_xret armv8a_decl.R30) fb_dat
+     fb_cond fb_tgt armv8a_boundary_check.armv8a_is_fence)
+  (Checker.inR xp (ArmFrame.arm_pro_l armv8a_decl.R30 fbm)
+     (ArmFrame.arm_tail_l armv8a_decl.R30 fbr) (MultiExport.regions xp (seq.map fn ks)))
+  cap s2 D
+
+InstancesMultiArm.armv8a_robust_sct_multi_inv is not universe polymorphic
+Arguments InstancesMultiArm.armv8a_robust_sct_multi_inv {atoI} {syscall_state}%type_scope
+  {sc_sem call_conv asm_scsem vregs avs} [cparams]
+  (print_uprogP print_sprogP print_linearP)%function_scope [entries]%list_scope%seq_scope 
+  [up xp] ok_xp [fbm fbr fb_dat fb_cond fb_tgt]%function_scope [cap]%nat_scope 
+  [K]%type_scope [ks]%list_scope%seq_scope [fn fd]%function_scope
+  (ok_fn hcrs Hfd Hck)%function_scope [pre pub xleak xlen xok S]%function_scope 
+  Hsrc%function_scope [oreg omem]%function_scope (Hshape Hsp_kind H_sct)%function_scope 
+  [G] [Gin]%function_scope (Hkind Hcompat Hpub)%function_scope [C I]%function_scope 
+  _ _ _%function_scope [s1 s2] D%list_scope%seq_scope _
+InstancesMultiArm.armv8a_robust_sct_multi_inv is opaque
+Expands to: Constant BoundarySCT.InstancesMultiArm.armv8a_robust_sct_multi_inv
+Declared in library BoundarySCT.InstancesMultiArm, line 286, characters 8-35
+exit 0

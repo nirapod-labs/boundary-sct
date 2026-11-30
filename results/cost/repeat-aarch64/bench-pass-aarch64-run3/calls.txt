@@ -1,0 +1,128 @@
+seckey_verify: 2680 calls per batch
+seckey_tweak_add: 3609 calls per batch
+pubkey_create: 283 calls per batch
+ecdsa_sign (sk): 188 calls per batch
+sha256 32B: 758 calls per batch
+sha512 32B: 920 calls per batch
+hmac_sha256 32B: 960 calls per batch
+sha256 16KiB: 391 calls per batch
+sha512 16KiB: 211 calls per batch
+hmac_sha256 16KiB: 373 calls per batch
+ctl f: 15408 calls per batch
+seckey_verify: 2677 calls per batch
+seckey_tweak_add: 2965 calls per batch
+pubkey_create: 289 calls per batch
+ecdsa_sign (sk): 188 calls per batch
+ctl f: 26569 calls per batch
+seckey_verify: 2295 calls per batch
+seckey_tweak_add: 3646 calls per batch
+pubkey_create: 286 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 400 calls per batch
+sha512 32B: 1017 calls per batch
+hmac_sha256 32B: 790 calls per batch
+sha256 16KiB: 416 calls per batch
+sha512 16KiB: 225 calls per batch
+hmac_sha256 16KiB: 406 calls per batch
+ctl f: 33579 calls per batch
+seckey_verify: 2677 calls per batch
+seckey_tweak_add: 2381 calls per batch
+pubkey_create: 291 calls per batch
+ecdsa_sign (sk): 185 calls per batch
+ctl f: 33550 calls per batch
+seckey_verify: 2323 calls per batch
+seckey_tweak_add: 3641 calls per batch
+pubkey_create: 288 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 400 calls per batch
+sha512 32B: 599 calls per batch
+hmac_sha256 32B: 826 calls per batch
+sha256 16KiB: 417 calls per batch
+sha512 16KiB: 216 calls per batch
+hmac_sha256 16KiB: 373 calls per batch
+ctl f: 35617 calls per batch
+seckey_verify: 3080 calls per batch
+seckey_tweak_add: 2961 calls per batch
+pubkey_create: 279 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+ctl f: 26533 calls per batch
+seckey_verify: 2352 calls per batch
+seckey_tweak_add: 3652 calls per batch
+pubkey_create: 288 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 240 calls per batch
+sha512 32B: 951 calls per batch
+hmac_sha256 32B: 888 calls per batch
+sha256 16KiB: 417 calls per batch
+sha512 16KiB: 218 calls per batch
+hmac_sha256 16KiB: 403 calls per batch
+ctl f: 21050 calls per batch
+seckey_verify: 2683 calls per batch
+seckey_tweak_add: 2957 calls per batch
+pubkey_create: 292 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+ctl f: 31010 calls per batch
+seckey_verify: 4416 calls per batch
+seckey_tweak_add: 3652 calls per batch
+pubkey_create: 292 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 1506 calls per batch
+sha512 32B: 1046 calls per batch
+hmac_sha256 32B: 775 calls per batch
+sha256 16KiB: 414 calls per batch
+sha512 16KiB: 215 calls per batch
+hmac_sha256 16KiB: 397 calls per batch
+ctl f: 63217 calls per batch
+seckey_verify: 4420 calls per batch
+seckey_tweak_add: 2965 calls per batch
+pubkey_create: 284 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+ctl f: 56824 calls per batch
+seckey_verify: 3996 calls per batch
+seckey_tweak_add: 3641 calls per batch
+pubkey_create: 287 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 2438 calls per batch
+sha512 32B: 1024 calls per batch
+hmac_sha256 32B: 803 calls per batch
+sha256 16KiB: 413 calls per batch
+sha512 16KiB: 227 calls per batch
+hmac_sha256 16KiB: 406 calls per batch
+ctl f: 63015 calls per batch
+seckey_verify: 4420 calls per batch
+seckey_tweak_add: 2954 calls per batch
+pubkey_create: 294 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+ctl f: 63731 calls per batch
+seckey_verify: 4009 calls per batch
+seckey_tweak_add: 3646 calls per batch
+pubkey_create: 290 calls per batch
+ecdsa_sign (sk): 188 calls per batch
+sha256 32B: 2377 calls per batch
+sha512 32B: 1047 calls per batch
+hmac_sha256 32B: 912 calls per batch
+sha256 16KiB: 416 calls per batch
+sha512 16KiB: 220 calls per batch
+hmac_sha256 16KiB: 405 calls per batch
+ctl f: 57656 calls per batch
+seckey_verify: 3951 calls per batch
+seckey_tweak_add: 2950 calls per batch
+pubkey_create: 289 calls per batch
+ecdsa_sign (sk): 185 calls per batch
+ctl f: 63627 calls per batch
+seckey_verify: 3996 calls per batch
+seckey_tweak_add: 3619 calls per batch
+pubkey_create: 289 calls per batch
+ecdsa_sign (sk): 187 calls per batch
+sha256 32B: 2210 calls per batch
+sha512 32B: 837 calls per batch
+hmac_sha256 32B: 920 calls per batch
+sha256 16KiB: 415 calls per batch
+sha512 16KiB: 224 calls per batch
+hmac_sha256 16KiB: 403 calls per batch
+ctl f: 63015 calls per batch
+seckey_verify: 4420 calls per batch
+seckey_tweak_add: 2965 calls per batch
+pubkey_create: 283 calls per batch
+ecdsa_sign (sk): 188 calls per batch
+ctl f: 63731 calls per batch

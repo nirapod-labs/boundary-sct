@@ -1,0 +1,9 @@
+# Build of Jasmin with patch series 1 alone, collected from its output
+date: 2026-11-27T06:50:26Z
+host: Darwin 27.0.0 arm64; Apple M4; 10 cores
+jasmin: upstream 1a54c9292f4de8003a2d3c42ebf51c674ea6ecea with series 1 applied by git am, commit 66e159457cd5e9db2e25f6b2ed9af6b3ac4d4c4d, tree e8d0c9d06472d0beaad27fba7f7d8f68a46381fa
+The OCaml toplevel, version 5.3.0
+The Rocq Prover, version 9.0.1
+command: make -j8 build (proofs, extraction, jasminc), from a fresh worktree
+result: exit 0, 316 s, 220 .vo, 0 warnings
+admitted: 0 occurrences of Admitted or admit under proofs/

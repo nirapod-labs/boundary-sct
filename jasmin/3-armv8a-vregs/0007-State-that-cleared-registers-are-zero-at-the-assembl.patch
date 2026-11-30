@@ -1,0 +1,75 @@
+From fb3cabbf1d316cda47ae7051e3a2e8c08229dc1b Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 17:07:05 +0600
+Subject: [PATCH 7/9] State that cleared registers are zero at the assembly
+ level
+
+Add ideal_regs, the register and flag state that register clearing fixes
+at the return of an export, stated on the assembly machine state, and
+the statement it_compile_prog_to_asm_ideal_regsP. Its proof is admitted
+at this commit, and the next commit gives it.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/compiler/it_compiler_proof.v | 41 +++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/proofs/compiler/it_compiler_proof.v b/proofs/compiler/it_compiler_proof.v
+index 9f48bdd73..a8f2a028b 100644
+--- a/proofs/compiler/it_compiler_proof.v
++++ b/proofs/compiler/it_compiler_proof.v
+@@ -1573,6 +1573,28 @@ rewrite /get_var get_var_vmap_of_asm_mem.
+ move: hnb; case: r => //= ?; by rewrite truncate_word_u.
+ Qed.
+ 
++(* Register state that register clearing, in clear_registers.v, fixes at
++   the return of an export function [xfd]. Every register of the clear list
++   [crp_regs] that is neither callee-saved nor a result register of [xfd]
++   holds 0 on its full width, and every flag of [crp_flags] holds its fixed
++   value.
++   - General and vector registers, XMM/YMM on x86-64, are covered.
++   - MMX registers, [regx], are not. The pass does not clear them, since
++     writing them switches the x87 unit to MMX mode.
++   - Callee-saved registers are absent. [iasmsem_exportcall] itself checks
++     that they hold their initial values at the return. *)
++Definition ideal_regs (xfd : asm_fundef) (t' : asmmem) : Prop :=
++  let crp := ap_crp aparams in
++  let kept r := (r \in callee_saved) || (r \in xfd.(asm_fd_res)) in
++  [/\ forall r : reg_t,
++        to_var r \in clear_registers.crp_regs crp -> ~~ kept (ARReg r) ->
++        t'.(asm_reg) r = 0%R
++    , forall r : xreg_t,
++        to_var r \in clear_registers.crp_regs crp -> ~~ kept (AXReg r) ->
++        t'.(asm_xreg) r = 0%R
++    & forall (f : rflag_t) b,
++        (to_var f, b) \in clear_registers.crp_flags crp -> t'.(asm_flag) f = Def b ].
++
+ Section BACK_END_TO_ASM.
+ 
+ Context
+@@ -1978,6 +2000,25 @@ apply: xrutt_weaken_v1;
+ by move=> T1 T2 //.
+ Qed.
+ 
++(* T_seq for registers. When register clearing is enabled for [fn], the final
++   assembly state of every run related to a source run by [full_pre]
++   satisfies [ideal_regs] as well as [full_post]. *)
++Lemma it_compile_prog_to_asm_ideal_regsP {fn} :
++  compile_prog_to_asm aparams cparams entries up = ok xp ->
++  fn \in entries ->
++  cparams.(clear_registers_info) fn <> None ->
++  exists xfd,
++    [/\ get_fundef xp.(asm_funcs) fn = Some xfd
++      , xfd.(asm_fd_export)
++      & wkequiv_io
++          (full_pre fn xfd)
++          (isem_unit up fn)
++          (isem_asm xp fn)
++          (fun s t s' t' => full_post fn xfd s t s' t' /\ ideal_regs xfd t')
++   ].
++Proof.
++Admitted.
++
+ End FULL.
+ 
+ End IT.

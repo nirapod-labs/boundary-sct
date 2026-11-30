@@ -1,0 +1,5 @@
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX

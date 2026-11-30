@@ -1,0 +1,42 @@
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 PASS (depth 4, cap 4)

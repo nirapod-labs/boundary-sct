@@ -1,0 +1,21 @@
+The edit behind the two test compilers of
+../../results/checker/dsb-isb/fence-control.txt (`new-nodsb`, sha256
+6d3b6e80, and `old-nodsb`, sha256 010ae4b4), copied from that record. It
+changes compiler/src/CIL/armv8a_params.ml, which the build extracts from
+proofs/compiler/armv8a_params.v, so that -clear-regs-fence emits `isb`
+alone on ARMv8-A. Apply it to a built tree of series 1 and 2 (up to patch
+0008 for `old-nodsb`, up to 0009 for `new-nodsb`) and rebuild the OCaml
+part alone (`dune build` in compiler/), so that the file is not extracted
+again. The binaries are not shipped, and this file was not applied again
+after the record.
+
+@@ -648,8 +648,7 @@
+         match crs with
+         | CRSregs -> []
+         | CRSregs_fence ->
+-         (Lopn ([], (coq_Oarmv8a atoI (ARMv8A_op (DSB, default_opts))),
+-           [])) :: ((Lopn ([],
++         ((Lopn ([],
+             (coq_Oarmv8a atoI (ARMv8A_op (ISB, default_opts))), [])) :: [])
+       in
+       let cmd =

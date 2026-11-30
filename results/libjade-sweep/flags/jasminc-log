@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stands in for jasminc in libjade's Makefile: logs directory, JASMINPATH and arguments.
+{ printf '%s\t%s' "$PWD" "${JASMINPATH-}"; for a in "$@"; do printf '\t%s' "$a"; done; printf '\n'; } >> "$JASMINC_LOG"

@@ -1,0 +1,110 @@
+# Controls for the test on every ISB, -check-boundary on ARMv8-A
+date: 2026-11-28T11:14:47Z
+host: Linux 6.18.40.1-microsoft-standard-WSL2 x86_64; AMD Ryzen 7 7700X 8-Core Processor
+jasminc new: c2c7036c9217ca8dd330f966d335416da805b5a58a13ed65d036ede24df57f62, series 1 and 2 with patch 0010
+jasminc old: 95d2ad80df9e91e7f75eef047454050b63da4b37f3e280084b8a5efecb6fd902, series 1 and 2 up to patch 0009
+
+## boundary-isb.jazz, without clearing
+$ jasminc -arch armv8a -system macosx -check-boundary 16 checker/boundary-isb.jazz
+new:
+  check-boundary: callee_pair PASS (depth 1, cap 16)
+  check-boundary: callee FAIL (depth 1, cap 16): g, instruction 2: ISB: this fence may not follow ADD x0, x0, 2
+  check-boundary: inner_pair PASS (depth 0, cap 16)
+  check-boundary: inner FAIL (depth 0, cap 16): inner, instruction 1: ISB: this fence may not follow ADD x0, x0, 1
+  exit 1, assembly sha256 bc6da8df1608109005ff59d6a89fda2417741d24df2690a6922876112e0136bb
+old:
+  check-boundary: callee_pair PASS (depth 1, cap 16)
+  check-boundary: callee PASS (depth 1, cap 16)
+  check-boundary: inner_pair PASS (depth 0, cap 16)
+  check-boundary: inner PASS (depth 0, cap 16)
+  exit 0, assembly sha256 bc6da8df1608109005ff59d6a89fda2417741d24df2690a6922876112e0136bb
+assembly of both compilers:
+  	.global	_callee_pair
+  	.global	_callee
+  	.global	_inner_pair
+  	.global	_inner
+  	.p2align	2
+  _callee_pair:
+  	str 	x30, [sp, #-16]!
+  	bl  	Lh$1
+  Lcallee_pair$1:
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  _callee:
+  	str 	x30, [sp, #-16]!
+  	bl  	Lg$1
+  Lcallee$1:
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  _inner_pair:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	dsb sy
+  	isb
+  	add 	x0, x0, #1
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  _inner:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	isb
+  	add 	x0, x0, #1
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  h:
+  Lh$1:
+  	add 	x0, x0, #2
+  	dsb sy
+  	isb
+  	add 	x0, x0, #1
+  	ret
+  	.p2align	2
+  g:
+  Lg$1:
+  	add 	x0, x0, #2
+  	isb
+  	add 	x0, x0, #1
+  	ret
+  	.ident	"Jasmin Compiler @VERSION@"
+
+## boundary-fence.jazz, without clearing
+$ jasminc -arch armv8a -system macosx -check-boundary 16 checker/boundary-fence.jazz
+new:
+  check-boundary: bare FAIL (depth 0, cap 16): the final fence ISB may not follow ADD x0, x0, 1
+  check-boundary: pair PASS (depth 0, cap 16)
+  exit 1, assembly sha256 bfb2729ea80952cd6225380d6a35b57ff97feb6c816ef3327bf04d4a640d87da
+old:
+  check-boundary: bare FAIL (depth 0, cap 16): the final fence ISB may not follow ADD x0, x0, 1
+  check-boundary: pair PASS (depth 0, cap 16)
+  exit 1, assembly sha256 bfb2729ea80952cd6225380d6a35b57ff97feb6c816ef3327bf04d4a640d87da
+assembly of both compilers:
+  	.global	_bare
+  	.global	_pair
+  	.p2align	2
+  _bare:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.p2align	2
+  _pair:
+  	str 	x30, [sp, #-16]!
+  	add 	x0, x0, #1
+  	dsb sy
+  	isb
+  	ldr 	x30, [sp], #16
+  	ret
+  	.ident	"Jasmin Compiler @VERSION@"

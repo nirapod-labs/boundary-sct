@@ -1,0 +1,8 @@
+/* Security types:
+modmsf jz_keypair_xonly_tweak_add : #transient *
+                                                       #transient ->
+                   #secret
+                   output corruption: #transient
+ constraints:
+
+*/

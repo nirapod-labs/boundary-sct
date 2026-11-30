@@ -1,0 +1,4 @@
+// Built without -clear-regs, so each export ends with its own barrier. The
+// checker must reject bare, whose isb has no dsb sy before it.
+export fn pair(reg u64 x) -> reg u64 { x += 1; #DSB(); #ISB(); return x; }
+export fn bare(reg u64 x) -> reg u64 { x += 1; #ISB(); return x; }

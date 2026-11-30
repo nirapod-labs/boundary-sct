@@ -1,0 +1,5 @@
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk PASS (depth 2, cap 4)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk PASS (depth 2, cap 4)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand FAIL (depth 5, cap 4): call depth 5 is above the cap 4

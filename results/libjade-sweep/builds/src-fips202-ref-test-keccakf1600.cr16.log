@@ -1,0 +1,1 @@
+check-boundary: keccakf1600 FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX

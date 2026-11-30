@@ -1,0 +1,63 @@
+# nirapod-sha2 aarch64 unit aarch64_sha2 (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | fpsr 00000000 00000000 00000000
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | fpsr 00000000 00000000 00000000
+raw sha256                 gpr  1 [ x4 ]  vec 20 words [ v0 v1 v2 v3 v4 v5 v6 v7 v16 v24 ]  flags 0  stack    0 words  touched   184 B  output-matches 0  nondet 0
+fpstatus raw sha256 | fpsr 00000000 00000000 00000000
+raw sha512                 gpr  1 [ x4 ]  vec 40 words [ v0 v1 v2 v3 v4 v5 v6 v7 v16 v17 v18 v19 v20 v22 v24 v25 v26 v27 v28 v29 ]  flags 0  stack    0 words  touched   280 B  output-matches 9  nondet 0
+fpstatus raw sha512 | fpsr 00000000 00000000 00000000
+raw hmac_sha256            gpr  1 [ x4 ]  vec 20 words [ v0 v1 v2 v3 v4 v5 v6 v7 v16 v24 ]  flags 0  stack    0 words  touched   568 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | fpsr 00000000 00000000 00000000
+raw hmac_sha512            gpr  1 [ x4 ]  vec 40 words [ v0 v1 v2 v3 v4 v5 v6 v7 v16 v17 v18 v19 v20 v22 v24 v25 v26 v27 v28 v29 ]  flags 0  stack    0 words  touched   984 B  output-matches 9  nondet 0
+fpstatus raw hmac_sha512 | fpsr 00000000 00000000 00000000
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   168 B  output-matches 0  nondet 0
+fpstatus api sha256 | fpsr 00000000 00000000 00000000
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus api sha512 | fpsr 00000000 00000000 00000000
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   552 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | fpsr 00000000 00000000 00000000
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   968 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | fpsr 00000000 00000000 00000000
+# nirapod-sha2 aarch64 unit aarch64_scalar (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | fpsr 00000000 00000000 00000000
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | fpsr 00000000 00000000 00000000
+raw sha256                 gpr 10 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus raw sha256 | fpsr 00000000 00000000 00000000
+raw sha512                 gpr  9 [ x7 x8 x9 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   424 B  output-matches 1  nondet 0
+fpstatus raw sha512 | fpsr 00000000 00000000 00000000
+raw hmac_sha256            gpr 10 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   632 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | fpsr 00000000 00000000 00000000
+raw hmac_sha512            gpr  9 [ x7 x8 x9 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 1  nondet 0
+fpstatus raw hmac_sha512 | fpsr 00000000 00000000 00000000
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   168 B  output-matches 0  nondet 0
+fpstatus api sha256 | fpsr 00000000 00000000 00000000
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus api sha512 | fpsr 00000000 00000000 00000000
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   552 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | fpsr 00000000 00000000 00000000
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   968 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | fpsr 00000000 00000000 00000000
+# nirapod-sha2 aarch64 unit aarch64_portable (api rows: dispatched unit); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+fpstatus ctl_leak (must show) | fpsr 00000000 00000000 00000000
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+fpstatus ctl_clean (must be 0) | fpsr 00000000 00000000 00000000
+raw sha256                 gpr  7 [ x5 x7 x9 x10 x11 x13 x14 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus raw sha256 | fpsr 00000000 00000000 00000000
+raw sha512                 gpr  9 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   424 B  output-matches 1  nondet 0
+fpstatus raw sha512 | fpsr 00000000 00000000 00000000
+raw hmac_sha256            gpr  7 [ x5 x7 x9 x10 x11 x13 x14 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   632 B  output-matches 0  nondet 0
+fpstatus raw hmac_sha256 | fpsr 00000000 00000000 00000000
+raw hmac_sha512            gpr  9 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 1  nondet 0
+fpstatus raw hmac_sha512 | fpsr 00000000 00000000 00000000
+api sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   168 B  output-matches 0  nondet 0
+fpstatus api sha256 | fpsr 00000000 00000000 00000000
+api sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+fpstatus api sha512 | fpsr 00000000 00000000 00000000
+api hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   552 B  output-matches 0  nondet 0
+fpstatus api hmac_sha256 | fpsr 00000000 00000000 00000000
+api hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   968 B  output-matches 0  nondet 0
+fpstatus api hmac_sha512 | fpsr 00000000 00000000 00000000

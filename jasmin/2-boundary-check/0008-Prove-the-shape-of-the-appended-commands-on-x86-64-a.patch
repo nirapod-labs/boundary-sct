@@ -1,0 +1,239 @@
+From 3ca6aff111270fdffdec104622f235e611a152e4 Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Tue, 24 Nov 2026 21:33:30 +0600
+Subject: [PATCH 8/8] Prove the shape of the appended commands on x86-64 and
+ ARMv8-A
+
+sz_cmd_ok and cr_cmd_ok take the parameters as arguments. ra_x86.v and
+ra_armv8a.v prove them for the stack zeroization and register clearing
+parameters of both architectures.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ proofs/_CoqProject          |  2 ++
+ proofs/compiler/ra_armv8a.v | 51 +++++++++++++++++++++++++++++++++
+ proofs/compiler/ra_passes.v | 57 ++++++++++++++++++++++---------------
+ proofs/compiler/ra_x86.v    | 51 +++++++++++++++++++++++++++++++++
+ 4 files changed, 138 insertions(+), 23 deletions(-)
+ create mode 100644 proofs/compiler/ra_armv8a.v
+ create mode 100644 proofs/compiler/ra_x86.v
+
+diff --git a/proofs/_CoqProject b/proofs/_CoqProject
+index 8582efe3..582b5b4e 100644
+--- a/proofs/_CoqProject
++++ b/proofs/_CoqProject
+@@ -129,7 +129,9 @@ compiler/makeReferenceArguments_proof.v
+ compiler/merge_varmaps.v
+ compiler/post_unrolling_check.v
+ compiler/propagate_inline.v
++compiler/ra_armv8a.v
+ compiler/ra_passes.v
++compiler/ra_x86.v
+ compiler/propagate_inline_proof.v
+ compiler/riscv.v
+ compiler/riscv_decl.v
+diff --git a/proofs/compiler/ra_armv8a.v b/proofs/compiler/ra_armv8a.v
+new file mode 100644
+index 00000000..c5806fde
+--- /dev/null
++++ b/proofs/compiler/ra_armv8a.v
+@@ -0,0 +1,51 @@
++(* * Shape of the appended commands, for ARMv8-A *)
++
++(* [ra_passes.sz_cmd_ok] and [ra_passes.cr_cmd_ok] for the stack zeroization
++   and register clearing parameters of ARMv8-A, as in ra_x86.v. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat eqtype seq.
++From mathcomp Require Import word_ssrZ.
++Require Import utils compiler_util label expr fexpr linear stack_zeroization clear_registers ra_passes.
++Require Import arch_decl arch_extra.
++Require Import armv8a_decl armv8a_extra armv8a_instr_decl armv8a_stack_zeroization armv8a_params.
++
++Set SsrOldRewriteGoalsOrder.
++
++Section ARMV8A.
++
++Lemma all_ok_ra {T} (P : pred T) (s : seq T) : (forall x, P x) -> all P s.
++Proof. by move=> h; elim: s => //= x s ->; rewrite h. Qed.
++
++
++Context {atoI : arch_toIdent}.
++
++Lemma armv8a_sz_cmd_ok : sz_cmd_ok armv8a_params.armv8a_szparams.
++Proof.
++  move=> szs rspn lbl ws_align ws stk_max cmd vars /=.
++  rewrite /armv8a_stack_zeroization.stack_zeroization_cmd; t_xrbindP => _.
++  have hstore : forall off, sz_instr_ok lbl (MkLI dummy_instr_info
++                  (armv8a_stack_zeroization.store_zero (vid rspn) ws off)).
++  + by move=> off; rewrite /armv8a_stack_zeroization.store_zero; case: store_mn_of_wsize.
++  case: szs => // -[<- _].
++  + rewrite /armv8a_stack_zeroization.stack_zero_loop !all_cat.
++    rewrite /armv8a_stack_zeroization.sz_init all_map /=.
++    by rewrite hstore /sz_instr_ok /= eqxx.
++  rewrite /armv8a_stack_zeroization.stack_zero_unrolled !all_cat.
++  rewrite /armv8a_stack_zeroization.sz_init all_map /=.
++  rewrite /armv8a_stack_zeroization.sz_unrolled all_map andbT.
++  by apply/allP => x _; apply: hstore.
++Qed.
++
++Lemma armv8a_cr_cmd_ok : cr_cmd_ok armv8a_params.armv8a_crparams.
++Proof.
++  move=> crs xs cmd vars /=; rewrite /armv8a_params.armv8a_clear_registers_cmd.
++  case: xs => [ | r xs] //.
++  t_xrbindP => c hc [<- _].
++  rewrite all_map all_cat; apply/andP; split.
++  + elim: (r :: xs) c hc => [ | x l ih] /= c; first by move=> [<-].
++    t_xrbindP => i hi c' hc' <- /=; rewrite ih // andbT.
++    by move: hi; rewrite /armv8a_params.armv8a_clear_reg; case: ifP => _ // [<-].
++  by case: crs.
++Qed.
++
++End ARMV8A.
+diff --git a/proofs/compiler/ra_passes.v b/proofs/compiler/ra_passes.v
+index ee323760..4f0e3379 100644
+--- a/proofs/compiler/ra_passes.v
++++ b/proofs/compiler/ra_passes.v
+@@ -12,8 +12,8 @@
+    - [sz_lra_run] and [cr_lra_run]. Steps of the old body are steps of the
+      new one. The appended command is plain, without call or return, and
+      its steps stay in it.  This needs the shape of the command that the
+-     architecture emits, [sz_cmd_ok] and [cr_cmd_ok], a hypothesis on each
+-     architecture.
++     architecture emits ([sz_cmd_ok], [cr_cmd_ok]), proved for each
++     architecture in ra_x86.v and ra_armv8a.v.
+    - [tunnel_lra_run]. A redirected jump skips steps of the old program that
+      only execute labels and local gotos. [tunnel_plan_wf_ra] is the proof of
+      [it_tunneling_proof.tunnel_plan_wf] with plain stretches in place of
+@@ -32,6 +32,36 @@ Set SsrOldRewriteGoalsOrder.
+ #[local] Existing Instance withsubword.
+ #[local] Existing Instance do_enforce_defined_variables.
+ 
++(* ---------------------------------------------------------------------- *)
++(* Shape of the appended commands                                          *)
++
++Section SHAPE.
++
++Context {asm_op : Type} {asmop : asmOp asm_op}.
++
++(* The command may contain operations, labels, and branches to the fresh
++   label that it receives. *)
++Definition sz_instr_ok (lbl : label) (i : linstr) : bool :=
++  match li_i i with
++  | Lopn _ _ _ | Lalign | Llabel _ _ => true
++  | Lcond _ l => l == lbl
++  | _ => false
++  end.
++
++Definition sz_cmd_ok (szparams : stack_zeroization_params) : Prop :=
++  forall szs rspn lbl ws_align ws stk_max cmd vars,
++    szp_cmd szparams szs rspn lbl ws_align ws stk_max = ok (cmd, vars) ->
++    all (sz_instr_ok lbl) cmd.
++
++(* The command contains only operations. *)
++Definition cr_instr_ok (i : linstr) : bool :=
++  if li_i i is Lopn _ _ _ then true else false.
++
++Definition cr_cmd_ok (crparams : clear_registers_params) : Prop :=
++  forall crs xs cmd vars, crp_cmd crparams crs xs = ok (cmd, vars) -> all cr_instr_ok cmd.
++
++End SHAPE.
++
+ Section WITH_PARAMS.
+ 
+ Context
+@@ -94,21 +124,8 @@ Context
+   (hszparams : h_stack_zeroization_params szparams)
+   (szs_of_fn : funname -> option (stack_zero_strategy * wsize)).
+ 
+-(* The command may contain operations, labels, and branches to the fresh
+-   label that it receives. *)
+-Definition sz_instr_ok (lbl : label) (i : linstr) : bool :=
+-  match li_i i with
+-  | Lopn _ _ _ | Lalign | Llabel _ _ => true
+-  | Lcond _ l => l == lbl
+-  | _ => false
+-  end.
+-
+-Definition sz_cmd_ok : Prop :=
+-  forall szs rspn lbl ws_align ws stk_max cmd vars,
+-    szp_cmd szparams szs rspn lbl ws_align ws stk_max = ok (cmd, vars) ->
+-    all (sz_instr_ok lbl) cmd.
+ 
+-Hypothesis hszcmd : sz_cmd_ok.
++Hypothesis hszcmd : sz_cmd_ok szparams.
+ 
+ Lemma stack_zeroization_lfd_cat rspn fn lfd lfd' :
+   stack_zeroization_lfd szparams szs_of_fn rspn fn lfd = ok lfd' ->
+@@ -185,14 +202,8 @@ Context
+   (hcrparams : h_clear_registers_params crparams)
+   (crs_of_fn : funname -> option clear_registers_strategy).
+ 
+-(* The command contains only operations. *)
+-Definition cr_instr_ok (i : linstr) : bool :=
+-  if li_i i is Lopn _ _ _ then true else false.
+-
+-Definition cr_cmd_ok : Prop :=
+-  forall crs xs cmd vars, crp_cmd crparams crs xs = ok (cmd, vars) -> all cr_instr_ok cmd.
+ 
+-Hypothesis hcrcmd : cr_cmd_ok.
++Hypothesis hcrcmd : cr_cmd_ok crparams.
+ 
+ Lemma clear_registers_lfd_ok lp fn lfd lfd' :
+   clear_registers_lfd crparams crs_of_fn lp fn lfd = ok lfd' ->
+diff --git a/proofs/compiler/ra_x86.v b/proofs/compiler/ra_x86.v
+new file mode 100644
+index 00000000..04b9ced6
+--- /dev/null
++++ b/proofs/compiler/ra_x86.v
+@@ -0,0 +1,51 @@
++(* * Shape of the appended commands, for x86-64 *)
++
++(* [ra_passes.sz_cmd_ok] and [ra_passes.cr_cmd_ok] for the stack zeroization
++   and register clearing parameters of x86-64. The commands contain only
++   operations, labels, and branches to the fresh label of stack
++   zeroization.  These are the architecture hypotheses of
++   [it_compiler_proof.it_compile_prog_to_asm_ra]. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool ssrnat eqtype seq.
++From mathcomp Require Import word_ssrZ.
++Require Import utils compiler_util label expr fexpr linear stack_zeroization clear_registers ra_passes.
++Require Import arch_decl arch_extra.
++Require Import x86_decl x86_extra x86_instr_decl x86_stack_zeroization x86_params.
++
++Set SsrOldRewriteGoalsOrder.
++
++Lemma all_ok_ra {T} (P : pred T) (s : seq T) : (forall x, P x) -> all P s.
++Proof. by move=> h; elim: s => //= x s ->; rewrite h. Qed.
++
++Section X86.
++
++Context {atoI : arch_toIdent}.
++
++Lemma x86_sz_cmd_ok : sz_cmd_ok x86_params.x86_szparams.
++Proof.
++  move=> szs rspn lbl ws_align ws stk_max cmd vars /=.
++  rewrite /x86_stack_zeroization.x86_stack_zero_cmd.
++  rewrite /x86_stack_zeroization.x86_stack_zero_loopSCT /x86_stack_zeroization.x86_stack_zero_loop
++    /x86_stack_zeroization.x86_stack_zero_unrolled.
++  case: szs; case: ifP => _ /= [<- _].
++  1-4: by rewrite /sz_instr_ok /= eqxx.
++  1-2: rewrite all_map /= all_cat all_map /= andbT.
++  1-2: by apply: all_ok_ra.
++Qed.
++
++Lemma x86_cr_cmd_ok : cr_cmd_ok x86_params.x86_crparams.
++Proof.
++  move=> crs xs cmd vars /=; rewrite /x86_params.x86_clear_registers_cmd.
++  case: [seq x <- _ | _] => [ | r _] //.
++  t_xrbindP => c hc _ [<- _].
++  rewrite all_map all_cat; apply/andP; split.
++  + elim: (x86_params.x86_gp_regs xs) c hc => [ | x l ih] /= c; first by move=> [<-].
++    t_xrbindP => i hi c' hc' <- /=; rewrite ih // andbT.
++    move: hi; rewrite /x86_params.x86_clear_reg.
++    by case: ifP => _; [move=> [<-] | case: ifP => _ // [<-]].
++  rewrite all_cat all_map /=; apply/andP; split; first by apply: all_ok_ra.
++  rewrite all_cat; apply/andP; split; first by case: x86_params.x86_mmx_regs.
++  by case: crs.
++Qed.
++
++End X86.

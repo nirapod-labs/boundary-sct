@@ -1,0 +1,787 @@
+# mldsa44.base.s ml_dsa_44_verify: path to ret in x87
+  line 26: jbe .Lml_dsa_44_verify$1: not taken
+  line 51: jne .Lml_dsa_44_verify$4: not taken
+  line 54: ret in x87
+# mldsa44.base.s ml_dsa_44_verify: path to ret in MMX
+  line 26: jbe .Lml_dsa_44_verify$1: taken
+  line 31: call .L__verify_internal$1, entered in x87, returns in MMX
+    line 182: jb .L__verify_internal$248: not taken
+    line 212: jb .L__verify_internal$246: not taken
+    line 242: jb .L__verify_internal$244: not taken
+    line 272: jb .L__verify_internal$242: not taken
+    line 405: je .L__verify_internal$226: not taken
+    line 439: je .L__verify_internal$220: not taken
+    line 458: jb .L__verify_internal$218: not taken
+    line 478: jb .L__verify_internal$216: not taken
+    line 498: jb .L__verify_internal$214: not taken
+    line 518: jb .L__verify_internal$212: not taken
+    line 528: jne .L__verify_internal$2: not taken
+    line 541: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 549: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 556: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 563: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 570: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 577: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 586: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 591: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 596: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 601: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 605: jb .L__verify_internal$194: taken
+    line 690: jne .L__verify_internal$181: not taken
+    line 699: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 707: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 714: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 721: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 728: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 735: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 744: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 749: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 754: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 759: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 763: jb .L__verify_internal$163: taken
+    line 848: jne .L__verify_internal$150: not taken
+    line 857: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 865: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 872: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 879: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 886: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 893: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 902: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 907: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 912: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 917: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 921: jb .L__verify_internal$132: taken
+    line 1006: jne .L__verify_internal$119: not taken
+    line 1015: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1023: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1030: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1037: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1044: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1051: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1060: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1065: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1070: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1075: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1079: jb .L__verify_internal$101: taken
+    line 1164: jne .L__verify_internal$88: not taken
+    line 1166: call .Lrow_vector__ntt$1, entered in x87, returns in x87
+    line 1219: jb .L__verify_internal$85: not taken
+    line 1269: jb .L__verify_internal$83: not taken
+    line 1319: jb .L__verify_internal$81: not taken
+    line 1369: jb .L__verify_internal$79: not taken
+    line 1383: jb .L__verify_internal$77: not taken
+    line 1386: call .Lshake256_absorb_commitment_hash$1, entered in x87, returns in x87
+    line 1390: call .Lshake256_squeezeblock$1, entered in x87, returns in MMX
+    line 1447: jb .L__verify_internal$68: not taken
+    line 1449: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 1459: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 1471: jb .L__verify_internal$64: not taken
+    line 1473: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 1478: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 1483: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 1486: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 1491: call .Lpolynomial__use_hints_gamma2_88$1, entered in MMX, returns in MMX
+    line 1496: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 1508: jb .L__verify_internal$56: not taken
+    line 1510: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 1515: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 1520: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 1523: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 1528: call .Lpolynomial__use_hints_gamma2_88$1, entered in MMX, returns in MMX
+    line 1533: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 1545: jb .L__verify_internal$48: not taken
+    line 1547: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 1552: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 1557: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 1560: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 1565: call .Lpolynomial__use_hints_gamma2_88$1, entered in MMX, returns in MMX
+    line 1570: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 1582: jb .L__verify_internal$40: not taken
+    line 1584: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 1589: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 1594: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 1597: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 1602: call .Lpolynomial__use_hints_gamma2_88$1, entered in MMX, returns in MMX
+    line 1627: jb .L__verify_internal$32: not taken
+    line 1635: call .Lcommitment__coefficients_to_bytestream_bits6$1, entered in MMX, returns in MMX
+    line 1649: jb .L__verify_internal$29: not taken
+    line 1671: jb .L__verify_internal$26: not taken
+    line 1679: call .Lcommitment__coefficients_to_bytestream_bits6$1, entered in MMX, returns in MMX
+    line 1693: jb .L__verify_internal$23: not taken
+    line 1715: jb .L__verify_internal$20: not taken
+    line 1723: call .Lcommitment__coefficients_to_bytestream_bits6$1, entered in MMX, returns in MMX
+    line 1737: jb .L__verify_internal$17: not taken
+    line 1759: jb .L__verify_internal$14: not taken
+    line 1767: call .Lcommitment__coefficients_to_bytestream_bits6$1, entered in MMX, returns in MMX
+    line 1781: jb .L__verify_internal$11: not taken
+    line 1787: call .Lhash_verification_key$1, entered in MMX, returns in MMX
+    line 1799: call .L__derive_message_representative$1, entered in MMX, returns in MMX
+    line 1806: call .L__derive_commitment_hash$1, entered in MMX, returns in MMX
+    line 1827: jb .L__verify_internal$6: not taken
+    line 1833: je .L__verify_internal$3: taken
+    line 1840: ret in MMX
+  line 51: jne .Lml_dsa_44_verify$4: not taken
+  line 54: ret in MMX
+# mldsa44.base.s ml_dsa_44_sign: path to ret in x87
+  line 75: jbe .Lml_dsa_44_sign$1: not taken
+  line 99: jne .Lml_dsa_44_sign$4: not taken
+  line 102: ret in x87
+# mldsa44.base.s ml_dsa_44_sign: path to ret in MMX
+  line 75: jbe .Lml_dsa_44_sign$1: taken
+  line 80: call .L__sign_internal$1, entered in x87, returns in MMX
+  line 99: jne .Lml_dsa_44_sign$4: not taken
+  line 102: ret in MMX
+# mldsa65.base.s ml_dsa_65_verify: path to ret in x87
+  line 26: jbe .Lml_dsa_65_verify$1: not taken
+  line 51: jne .Lml_dsa_65_verify$4: not taken
+  line 54: ret in x87
+# mldsa65.base.s ml_dsa_65_verify: path to ret in MMX
+  line 26: jbe .Lml_dsa_65_verify$1: taken
+  line 31: call .L__verify_internal$1, entered in x87, returns in MMX
+    line 182: jb .L__verify_internal$384: not taken
+    line 212: jb .L__verify_internal$382: not taken
+    line 242: jb .L__verify_internal$380: not taken
+    line 272: jb .L__verify_internal$378: not taken
+    line 302: jb .L__verify_internal$376: not taken
+    line 435: je .L__verify_internal$360: not taken
+    line 469: je .L__verify_internal$354: not taken
+    line 488: jb .L__verify_internal$352: not taken
+    line 508: jb .L__verify_internal$350: not taken
+    line 528: jb .L__verify_internal$348: not taken
+    line 548: jb .L__verify_internal$346: not taken
+    line 568: jb .L__verify_internal$344: not taken
+    line 578: jne .L__verify_internal$2: not taken
+    line 591: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 599: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 606: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 613: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 620: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 627: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 636: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 641: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 646: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 651: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 655: jb .L__verify_internal$326: taken
+    line 741: jne .L__verify_internal$313: not taken
+    line 750: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 758: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 765: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 772: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 779: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 786: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 795: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 800: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 805: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 810: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 814: jb .L__verify_internal$295: taken
+    line 900: jne .L__verify_internal$282: not taken
+    line 909: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 917: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 924: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 931: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 938: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 945: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 954: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 959: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 964: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 969: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 973: jb .L__verify_internal$264: taken
+    line 1059: jne .L__verify_internal$251: not taken
+    line 1068: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1076: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1083: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1090: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1097: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1104: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1113: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1118: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1123: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1128: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1132: jb .L__verify_internal$233: taken
+    line 1218: jne .L__verify_internal$220: not taken
+    line 1227: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1235: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1242: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1249: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1256: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1263: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1272: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1277: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1282: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1287: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1291: jb .L__verify_internal$202: taken
+    line 1377: jne .L__verify_internal$189: not taken
+    line 1386: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1394: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1401: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1408: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1415: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1422: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1431: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1436: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1441: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1446: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1450: jb .L__verify_internal$171: taken
+    line 1536: jne .L__verify_internal$158: not taken
+    line 1545: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1553: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1560: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1567: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1574: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1581: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1590: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1595: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1600: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1605: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1609: jb .L__verify_internal$140: taken
+    line 1695: jne .L__verify_internal$127: not taken
+    line 1702: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1710: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1717: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1724: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1731: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1738: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1747: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1752: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1757: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1762: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1766: jb .L__verify_internal$109: taken
+    line 1852: jne .L__verify_internal$96: not taken
+    line 1854: call .Lrow_vector__ntt$1, entered in x87, returns in x87
+    line 1915: jb .L__verify_internal$93: not taken
+    line 1973: jb .L__verify_internal$91: not taken
+    line 2031: jb .L__verify_internal$89: not taken
+    line 2089: jb .L__verify_internal$87: not taken
+    line 2147: jb .L__verify_internal$85: not taken
+    line 2205: jb .L__verify_internal$83: not taken
+    line 2219: jb .L__verify_internal$81: not taken
+    line 2222: call .Lshake256_absorb_commitment_hash$1, entered in x87, returns in x87
+    line 2226: call .Lshake256_squeezeblock$1, entered in x87, returns in MMX
+    line 2283: jb .L__verify_internal$72: not taken
+    line 2285: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2295: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2307: jb .L__verify_internal$68: not taken
+    line 2309: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2314: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2319: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2322: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2327: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2332: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2344: jb .L__verify_internal$60: not taken
+    line 2346: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2351: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2356: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2359: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2364: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2369: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2381: jb .L__verify_internal$52: not taken
+    line 2383: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2388: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2393: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2396: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2401: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2406: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2418: jb .L__verify_internal$44: not taken
+    line 2420: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2425: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2430: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2433: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2438: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2443: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2455: jb .L__verify_internal$36: not taken
+    line 2457: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2462: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2467: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2470: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2475: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2480: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 2492: jb .L__verify_internal$28: not taken
+    line 2494: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 2499: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 2504: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 2507: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 2512: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 2557: jb .L__verify_internal$21: not taken
+    line 2599: jb .L__verify_internal$19: not taken
+    line 2641: jb .L__verify_internal$17: not taken
+    line 2683: jb .L__verify_internal$15: not taken
+    line 2725: jb .L__verify_internal$13: not taken
+    line 2767: jb .L__verify_internal$11: not taken
+    line 2773: call .Lhash_verification_key$1, entered in MMX, returns in MMX
+    line 2785: call .L__derive_message_representative$1, entered in MMX, returns in MMX
+    line 2792: call .L__derive_commitment_hash$1, entered in MMX, returns in MMX
+    line 2813: jb .L__verify_internal$6: not taken
+    line 2819: je .L__verify_internal$3: taken
+    line 2826: ret in MMX
+  line 51: jne .Lml_dsa_65_verify$4: not taken
+  line 54: ret in MMX
+# mldsa65.base.s ml_dsa_65_sign: path to ret in x87
+  line 75: jbe .Lml_dsa_65_sign$1: not taken
+  line 99: jne .Lml_dsa_65_sign$4: not taken
+  line 102: ret in x87
+# mldsa65.base.s ml_dsa_65_sign: path to ret in MMX
+  line 75: jbe .Lml_dsa_65_sign$1: taken
+  line 80: call .L__sign_internal$1, entered in x87, returns in MMX
+  line 99: jne .Lml_dsa_65_sign$4: not taken
+  line 102: ret in MMX
+# mldsa87.base.s ml_dsa_87_verify: path to ret in x87
+  line 26: jbe .Lml_dsa_87_verify$1: not taken
+  line 51: jne .Lml_dsa_87_verify$4: not taken
+  line 54: ret in x87
+# mldsa87.base.s ml_dsa_87_verify: path to ret in MMX
+  line 26: jbe .Lml_dsa_87_verify$1: taken
+  line 31: call .L__verify_internal$1, entered in x87, returns in MMX
+    line 182: jb .L__verify_internal$602: not taken
+    line 212: jb .L__verify_internal$600: not taken
+    line 242: jb .L__verify_internal$598: not taken
+    line 272: jb .L__verify_internal$596: not taken
+    line 302: jb .L__verify_internal$594: not taken
+    line 332: jb .L__verify_internal$592: not taken
+    line 362: jb .L__verify_internal$590: not taken
+    line 495: je .L__verify_internal$574: not taken
+    line 529: je .L__verify_internal$568: not taken
+    line 548: jb .L__verify_internal$566: not taken
+    line 568: jb .L__verify_internal$564: not taken
+    line 588: jb .L__verify_internal$562: not taken
+    line 608: jb .L__verify_internal$560: not taken
+    line 628: jb .L__verify_internal$558: not taken
+    line 648: jb .L__verify_internal$556: not taken
+    line 668: jb .L__verify_internal$554: not taken
+    line 678: jne .L__verify_internal$2: not taken
+    line 691: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 699: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 706: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 713: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 720: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 727: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 736: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 741: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 746: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 751: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 755: jb .L__verify_internal$536: taken
+    line 840: jne .L__verify_internal$523: not taken
+    line 849: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 857: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 864: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 871: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 878: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 885: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 894: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 899: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 904: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 909: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 913: jb .L__verify_internal$505: taken
+    line 998: jne .L__verify_internal$492: not taken
+    line 1007: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1015: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1022: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1029: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1036: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1043: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1052: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1057: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1062: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1067: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1071: jb .L__verify_internal$474: taken
+    line 1156: jne .L__verify_internal$461: not taken
+    line 1165: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1173: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1180: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1187: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1194: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1201: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1210: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1215: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1220: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1225: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1229: jb .L__verify_internal$443: taken
+    line 1314: jne .L__verify_internal$430: not taken
+    line 1323: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1331: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1338: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1345: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1352: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1359: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1368: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1373: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1378: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1383: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1387: jb .L__verify_internal$412: taken
+    line 1472: jne .L__verify_internal$399: not taken
+    line 1481: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1489: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1496: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1503: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1510: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1517: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1526: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1531: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1536: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1541: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1545: jb .L__verify_internal$381: taken
+    line 1630: jne .L__verify_internal$368: not taken
+    line 1639: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1647: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1654: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1661: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1668: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1675: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1684: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1689: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1694: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1699: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1703: jb .L__verify_internal$350: taken
+    line 1788: jne .L__verify_internal$337: not taken
+    line 1797: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1805: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1812: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1819: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1826: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1833: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1842: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1847: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1852: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1857: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 1861: jb .L__verify_internal$319: taken
+    line 1946: jne .L__verify_internal$306: not taken
+    line 1955: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 1963: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1970: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1977: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1984: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 1991: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2000: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2005: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2010: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2015: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2019: jb .L__verify_internal$288: taken
+    line 2104: jne .L__verify_internal$275: not taken
+    line 2113: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 2121: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2128: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2135: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2142: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2149: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2158: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2163: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2168: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2173: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2177: jb .L__verify_internal$257: taken
+    line 2262: jne .L__verify_internal$244: not taken
+    line 2271: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 2279: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2286: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2293: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2300: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2307: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2316: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2321: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2326: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2331: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2335: jb .L__verify_internal$226: taken
+    line 2420: jne .L__verify_internal$213: not taken
+    line 2429: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 2437: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2444: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2451: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2458: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2465: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2474: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2479: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2484: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2489: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2493: jb .L__verify_internal$195: taken
+    line 2578: jne .L__verify_internal$182: not taken
+    line 2587: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 2595: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2602: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2609: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2616: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2623: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2632: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2637: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2642: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2647: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2651: jb .L__verify_internal$164: taken
+    line 2736: jne .L__verify_internal$151: not taken
+    line 2745: call .Lshake128_absorb_34_4x$1, entered in x87, returns in x87
+    line 2753: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2760: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2767: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2774: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2781: call .Lshake128_squeezeblock4x$1, entered in x87, returns in x87
+    line 2790: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2795: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2800: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2805: call .Lmatrix_A__rejection_sample_multiple_blocks$1, entered in x87, returns in x87
+    line 2809: jb .L__verify_internal$133: taken
+    line 2894: jne .L__verify_internal$120: not taken
+    line 2896: call .Lrow_vector__ntt$1, entered in x87, returns in x87
+    line 2973: jb .L__verify_internal$117: not taken
+    line 3047: jb .L__verify_internal$115: not taken
+    line 3121: jb .L__verify_internal$113: not taken
+    line 3195: jb .L__verify_internal$111: not taken
+    line 3269: jb .L__verify_internal$109: not taken
+    line 3343: jb .L__verify_internal$107: not taken
+    line 3417: jb .L__verify_internal$105: not taken
+    line 3491: jb .L__verify_internal$103: not taken
+    line 3505: jb .L__verify_internal$101: not taken
+    line 3508: call .Lshake256_absorb_commitment_hash$1, entered in x87, returns in x87
+    line 3512: call .Lshake256_squeezeblock$1, entered in x87, returns in MMX
+    line 3569: jb .L__verify_internal$92: not taken
+    line 3571: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3581: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3593: jb .L__verify_internal$88: not taken
+    line 3595: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3600: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3605: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3608: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3613: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3618: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3630: jb .L__verify_internal$80: not taken
+    line 3632: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3637: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3642: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3645: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3650: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3655: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3667: jb .L__verify_internal$72: not taken
+    line 3669: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3674: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3679: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3682: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3687: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3692: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3704: jb .L__verify_internal$64: not taken
+    line 3706: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3711: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3716: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3719: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3724: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3729: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3741: jb .L__verify_internal$56: not taken
+    line 3743: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3748: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3753: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3756: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3761: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3766: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3778: jb .L__verify_internal$48: not taken
+    line 3780: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3785: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3790: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3793: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3798: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3803: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3815: jb .L__verify_internal$40: not taken
+    line 3817: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3822: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3827: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3830: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3835: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3840: call .Lt1__decode_polynomial$1, entered in MMX, returns in MMX
+    line 3852: jb .L__verify_internal$32: not taken
+    line 3854: call .Lpolynomial__ntt$1, entered in MMX, returns in MMX
+    line 3859: call .Lpolynomial__pointwise_montgomery_multiply_and_reduce$1, entered in MMX, returns in MMX
+    line 3864: call .Lpolynomial__subtract_to_intt_range$1, entered in MMX, returns in MMX
+    line 3867: call .Lpolynomial__invert_ntt_montgomery$1, entered in MMX, returns in MMX
+    line 3872: call .Lpolynomial__use_hints_gamma2_32$1, entered in MMX, returns in MMX
+    line 3917: jb .L__verify_internal$25: not taken
+    line 3959: jb .L__verify_internal$23: not taken
+    line 4001: jb .L__verify_internal$21: not taken
+    line 4043: jb .L__verify_internal$19: not taken
+    line 4085: jb .L__verify_internal$17: not taken
+    line 4127: jb .L__verify_internal$15: not taken
+    line 4169: jb .L__verify_internal$13: not taken
+    line 4211: jb .L__verify_internal$11: not taken
+    line 4217: call .Lhash_verification_key$1, entered in MMX, returns in MMX
+    line 4229: call .L__derive_message_representative$1, entered in MMX, returns in MMX
+    line 4236: call .L__derive_commitment_hash$1, entered in MMX, returns in MMX
+    line 4257: jb .L__verify_internal$6: not taken
+    line 4263: je .L__verify_internal$3: taken
+    line 4270: ret in MMX
+  line 51: jne .Lml_dsa_87_verify$4: not taken
+  line 54: ret in MMX
+# mldsa87.base.s ml_dsa_87_sign: path to ret in x87
+  line 75: jbe .Lml_dsa_87_sign$1: not taken
+  line 99: jne .Lml_dsa_87_sign$4: not taken
+  line 102: ret in x87
+# mldsa87.base.s ml_dsa_87_sign: path to ret in MMX
+  line 75: jbe .Lml_dsa_87_sign$1: taken
+  line 80: call .L__sign_internal$1, entered in x87, returns in MMX
+  line 99: jne .Lml_dsa_87_sign$4: not taken
+  line 102: ret in MMX
+# mlkem1024.base.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand: path to ret in x87
+  line 3947: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3951: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3955: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3959: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3964: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3968: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3972: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3976: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 4189: je .Ljade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand$1: not taken
+  line 6669: jne .Ljade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand$62: not taken
+  line 6672: ret in x87
+# mlkem1024.base.s jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand: path to ret in MMX
+  line 3947: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3951: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3955: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3959: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 3964: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3968: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3972: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 3976: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 4189: je .Ljade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand$1: taken
+  line 4250: call .L_sha3_256A_APK$1, entered in x87, returns in MMX
+  line 4256: call .L_sha3_512A_A64$1, entered in MMX, returns in MMX
+  line 4270: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 4274: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 4278: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 4282: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 4297: call .L_i_poly_frommsg$1, entered in MMX, returns in MMX
+  line 4303: call .L_gen_matrix_avx2$1, entered in MMX, returns in MMX
+  line 4315: call .L_poly_getnoise_eta1_4x$1, entered in MMX, returns in MMX
+  line 4327: call .L_poly_getnoise_eta1_4x$1, entered in MMX, returns in MMX
+  line 4336: call .L_poly_getnoise_eta2$1, entered in MMX, returns in MMX
+  line 4340: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 4343: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 4346: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 4349: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 4354: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 4359: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4364: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4369: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 4374: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 4379: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4384: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4389: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 4394: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 4399: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4404: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4409: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 4414: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 4419: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4424: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4429: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 4434: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 4439: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4444: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 4449: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 4452: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 4455: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 4458: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 4461: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 4464: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 4468: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4472: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4476: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4480: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4484: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4488: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 4990: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 4993: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 4996: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 4999: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 6484: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 6669: jne .Ljade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand$62: not taken
+  line 6672: ret in MMX
+# mlkem512.base.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand: path to ret in x87
+  line 1970: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 1974: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 1979: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 1983: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2100: je .Ljade_kem_mlkem_mlkem512_amd64_avx2_enc_derand$1: not taken
+  line 3250: jne .Ljade_kem_mlkem_mlkem512_amd64_avx2_enc_derand$33: not taken
+  line 3253: ret in x87
+# mlkem512.base.s jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand: path to ret in MMX
+  line 1970: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 1974: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 1979: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 1983: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2100: je .Ljade_kem_mlkem_mlkem512_amd64_avx2_enc_derand$1: taken
+  line 2136: call .L_sha3_256A_APK$1, entered in x87, returns in MMX
+  line 2142: call .L_sha3_512A_A64$1, entered in MMX, returns in MMX
+  line 2156: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 2160: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 2175: call .L_i_poly_frommsg$1, entered in MMX, returns in MMX
+  line 2181: call .L_gen_matrix_avx2$1, entered in MMX, returns in MMX
+  line 2193: call .L_poly_getnoise_eta1122_4x$1, entered in MMX, returns in MMX
+  line 2202: call .L_poly_getnoise_eta2$1, entered in MMX, returns in MMX
+  line 2206: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 2209: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 2214: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 2219: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 2224: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 2229: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 2234: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 2239: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 2242: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 2245: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 2248: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 2252: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 2256: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 2260: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 2264: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 2568: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 2571: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 3224: call .L_i_poly_compress_dv4$1, entered in MMX, returns in MMX
+  line 3250: jne .Ljade_kem_mlkem_mlkem512_amd64_avx2_enc_derand$33: not taken
+  line 3253: ret in MMX
+# mlkem768.base.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: path to ret in x87
+  line 2695: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2699: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2703: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2708: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2712: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2716: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2881: je .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$1: not taken
+  line 4510: jne .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$46: not taken
+  line 4513: ret in x87
+# mlkem768.base.s jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: path to ret in MMX
+  line 2695: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2699: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2703: call .L_i_poly_frombytes$1, entered in x87, returns in x87
+  line 2708: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2712: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2716: call .L_i_poly_tobytes$1, entered in x87, returns in x87
+  line 2881: je .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$1: taken
+  line 2927: call .L_sha3_256A_APK$1, entered in x87, returns in MMX
+  line 2933: call .L_sha3_512A_A64$1, entered in MMX, returns in MMX
+  line 2947: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 2951: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 2955: call .L_i_poly_frombytes$1, entered in MMX, returns in MMX
+  line 2970: call .L_i_poly_frommsg$1, entered in MMX, returns in MMX
+  line 2976: call .L_gen_matrix_avx2$1, entered in MMX, returns in MMX
+  line 2988: call .L_poly_getnoise_eta1_4x$1, entered in MMX, returns in MMX
+  line 3000: call .L_poly_getnoise_eta1_4x$1, entered in MMX, returns in MMX
+  line 3004: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 3007: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 3010: call .L_poly_ntt$1, entered in MMX, returns in MMX
+  line 3015: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 3020: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 3025: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 3030: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 3035: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 3040: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 3045: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 3050: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 3055: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 3060: call .L_poly_basemul$1, entered in MMX, returns in MMX
+  line 3065: call .L_poly_basemul_acc$1, entered in MMX, returns in MMX
+  line 3070: call .L_poly_basemul_acc_red$1, entered in MMX, returns in MMX
+  line 3073: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 3076: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 3079: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 3082: call .L_poly_invntt$1, entered in MMX, returns in MMX
+  line 3086: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 3090: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 3094: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 3098: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 3102: call .L_poly_add2$1, entered in MMX, returns in MMX
+  line 3505: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 3508: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 3511: call .L_poly_csubq$1, entered in MMX, returns in MMX
+  line 4484: call .L_i_poly_compress_dv4$1, entered in MMX, returns in MMX
+  line 4510: jne .Ljade_kem_mlkem_mlkem768_amd64_avx2_enc_derand$46: not taken
+  line 4513: ret in MMX

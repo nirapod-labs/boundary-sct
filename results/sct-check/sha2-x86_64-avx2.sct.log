@@ -1,0 +1,1299 @@
+/* Security types:
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__bswap32 : 
+                   #poly = { n = ?7, s = ?6} ->
+                   #poly = { n = ?7, s = ?6}
+                   output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__bswap64 : #poly = { n = ?15, s = ?14} ->
+#poly = { n = ?15, s = ?14}
+output corruption: #public
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__fill64_mem : #[ptr = public, val = secret] *
+                                                   #public * #public *
+                                                   #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__fill128_mem : #[ptr = public, val = secret] *
+                                                    #public * #public *
+                                                    #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__zero64 : #[ptr = public, val = { n = ?367, s = ?366}] *
+                                               #public * #public * #msf ->
+#[ptr = public, val = { n = ?367, s = ?366}] * #msf
+output corruption: #public
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__zero128 : #[ptr = public, val = { n = ?511, s = ?510}] *
+                                                #public * #public * #msf ->
+#[ptr = public, val = { n = ?511, s = ?510}] * #msf
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_avx2_round : #poly = { n = ?657, s = ?656} *
+                                                            #poly = { n = ?659, s = ?658} *
+                                                            #poly = { n = ?661, s = ?660} *
+                                                            #public *
+                                                            #secret *
+                                                            #secret *
+                                                            #secret *
+                                                            #public * #public ->
+#poly = { n = ?649, s = ?648} * #poly = { n = ?651, s = ?650} *
+#poly = { n = ?653, s = ?652} * #secret
+output corruption: #public
+ constraints:
+?661 <= ?653 ?651 ?649, ?660 <= ?652 ?650 ?648, ?659 <= ?651 ?649,
+?658 <= ?650 ?648, ?657 <= ?653 ?651 ?649, ?656 <= ?652 ?650 ?648, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_avx2 : #[ptr = public, val = secret] *
+                                                      #secret * #public *
+                                                      #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha256_compress : #[ptr = public, val = secret] *
+                                                         #[ptr = public, val = secret] *
+                                                         #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha256_compress_one : #[ptr = public, val = secret] *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha256_compress_two : #[ptr = public, val = secret] *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_compress_blocks : #[ptr = public, val = secret] *
+                                                              #public *
+                                                              #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_init : #[ptr = public, val = { n = ?1695, s = secret}] ->
+#[ptr = public, val = { n = ?1695, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha224_init : #[ptr = public, val = { n = ?1731, s = secret}] ->
+#[ptr = public, val = { n = ?1731, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_absorb_mem : #[ptr = public, val = secret] *
+                                                         #[ptr = public, val = secret] *
+                                                         #public * #public *
+                                                         #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256::_sha256_finalize : #[ptr = transient, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256::__sha256_mem_from : #[ptr = transient, val = secret] *
+                                                                 #[ptr = public, val = secret] *
+                                                                 #public *
+                                                                 #public *
+                                                                 #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha224::_sha256_finalize : #[ptr = transient, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha224::__sha256_mem_from : #[ptr = transient, val = secret] *
+                                                                 #[ptr = public, val = secret] *
+                                                                 #public *
+                                                                 #public *
+                                                                 #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_mem : #[ptr = public, val = secret] *
+                                                  #public * #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha224_mem : #[ptr = public, val = secret] *
+                                                  #public * #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_avx2_round : #poly = { n = ?2557, s = ?2556} *
+                                                            #poly = { n = ?2559, s = ?2558} *
+                                                            #poly = { n = ?2561, s = ?2560} *
+                                                            #public *
+                                                            #secret *
+                                                            #public * #public ->
+#poly = { n = ?2549, s = ?2548} * #poly = { n = ?2551, s = ?2550} *
+#poly = { n = ?2553, s = ?2552} * #secret
+output corruption: #public
+ constraints:
+?2559 <= ?2551 ?2549, ?2558 <= ?2550 ?2548, ?2557 <= ?2553 ?2551 ?2549,
+?2556 <= ?2552 ?2550 ?2548, ?2561 <= ?2553 ?2551 ?2549,
+?2560 <= ?2552 ?2550 ?2548, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_avx2 : #[ptr = public, val = secret] *
+                                                      #secret * #public *
+                                                      #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha512_compress : #[ptr = public, val = secret] *
+                                                         #[ptr = public, val = secret] *
+                                                         #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha512_compress_one : #[ptr = public, val = secret] *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::_sha512_compress_two : #[ptr = public, val = secret] *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_compress_blocks : #[ptr = public, val = secret] *
+                                                              #public *
+                                                              #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_load_iv : #[ptr = public, val = { n = ?3555, s = secret}] *
+                                                         #[ptr = public, val = { n = ?3555, s = secret}] ->
+#[ptr = public, val = { n = ?3555, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_init : #[ptr = public, val = { n = ?3589, s = secret}] ->
+#[ptr = public, val = { n = ?3589, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha384_init : #[ptr = public, val = { n = ?3604, s = secret}] ->
+#[ptr = public, val = { n = ?3604, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_224_init : #[ptr = public, val = { n = ?3619, s = secret}] ->
+#[ptr = public, val = { n = ?3619, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_256_init : #[ptr = public, val = { n = ?3634, s = secret}] ->
+#[ptr = public, val = { n = ?3634, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_absorb_mem : #[ptr = public, val = secret] *
+                                                         #[ptr = public, val = secret] *
+                                                         #public * #public *
+                                                         #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512::_sha512_finalize : #[ptr = transient, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512::__sha512_mem_from : #[ptr = transient, val = secret] *
+                                                                 #[ptr = public, val = secret] *
+                                                                 #public *
+                                                                 #public *
+                                                                 #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha384::_sha512_finalize : #[ptr = transient, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha384::__sha512_mem_from : #[ptr = transient, val = secret] *
+                                                                 #[ptr = public, val = secret] *
+                                                                 #public *
+                                                                 #public *
+                                                                 #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_224::_sha512_finalize : #[ptr = transient, val = secret] *
+                                                                    #[ptr = public, val = secret] *
+                                                                    #[ptr = public, val = secret] *
+                                                                    #public *
+                                                                    #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_224::__sha512_mem_from : 
+#[ptr = transient, val = secret] * #[ptr = public, val = secret] * #public *
+#public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_256::_sha512_finalize : #[ptr = transient, val = secret] *
+                                                                    #[ptr = public, val = secret] *
+                                                                    #[ptr = public, val = secret] *
+                                                                    #public *
+                                                                    #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_256::__sha512_mem_from : 
+#[ptr = transient, val = secret] * #[ptr = public, val = secret] * #public *
+#public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_mem : #[ptr = public, val = secret] *
+                                                  #public * #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha384_mem : #[ptr = public, val = secret] *
+                                                  #public * #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_224_mem : #[ptr = public, val = secret] *
+                                                      #public * #public *
+                                                      #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_256_mem : #[ptr = public, val = secret] *
+                                                      #public * #public *
+                                                      #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_hmac_sha256_keyblock_mem : #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_hmac_sha512_keyblock_mem : #[ptr = public, val = secret] *
+                                                                #public *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha256_init : #secret *
+                                                           #secret *
+                                                           #[ptr = public, val = secret] *
+                                                           #msf ->
+#secret * #secret * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha512_init : #secret *
+                                                           #secret *
+                                                           #[ptr = public, val = secret] *
+                                                           #msf ->
+#secret * #secret * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha256_outer : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #public * #secret *
+                                                          #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha256_finalize : #secret *
+                                                             #[ptr = public, val = secret] *
+                                                             #[ptr = public, val = secret] *
+                                                             #public *
+                                                             #secret * #msf ->
+#secret * #[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha512_outer : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #public * #secret *
+                                                          #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha512_finalize : #secret *
+                                                             #[ptr = public, val = secret] *
+                                                             #[ptr = public, val = secret] *
+                                                             #public *
+                                                             #secret * #msf ->
+#secret * #[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha2_tag : #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha2_ctx_open : #[ptr = public, val = secret] *
+                                                        #msf ->
+#public * #public
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha2_room : #poly = { n = ?6185, s = ?6184} ->
+#poly = { n = ?6185, s = ?6184}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_ctx_load : #[ptr = public, val = { n = ?6207, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6211, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6215, s = secret}] ->
+#[ptr = public, val = { n = ?6207, s = secret}] *
+#[ptr = public, val = { n = ?6211, s = secret}]
+output corruption: #transient
+ constraints:
+?6215 <= ?6207 ?6211, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_ctx_load : #[ptr = public, val = { n = ?6303, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6307, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6311, s = secret}] ->
+#[ptr = public, val = { n = ?6303, s = secret}] *
+#[ptr = public, val = { n = ?6307, s = secret}]
+output corruption: #transient
+ constraints:
+?6311 <= ?6303 ?6307, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_ctx_init : #[ptr = public, val = { n = ?6403, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6403, s = secret}] *
+                                                          #poly = { n = ?6403, s = secret} *
+                                                          #poly = { n = ?6403, s = secret} ->
+#[ptr = public, val = { n = ?6403, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_ctx_init : #[ptr = public, val = { n = ?6467, s = secret}] *
+                                                          #[ptr = public, val = { n = ?6467, s = secret}] *
+                                                          #poly = { n = ?6467, s = secret} *
+                                                          #poly = { n = ?6467, s = secret} ->
+#[ptr = public, val = { n = ?6467, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_ctx_update : #[ptr = public, val = secret] *
+                                                         #public * #public *
+                                                         #public * #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_ctx_update : #[ptr = public, val = secret] *
+                                                         #public * #public *
+                                                         #public * #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha224_ctx::__ctx_finalize : #[ptr = public, val = secret] *
+                                                                  #[ptr = transient, val = secret] *
+                                                                  #public *
+                                                                  #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha224_ctx::_sha2_ctx_final : #[ptr = public, val = secret] *
+                                                                   #[ptr = public, val = secret] *
+                                                                   #public *
+                                                                   #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_ctx::__ctx_finalize : #[ptr = public, val = secret] *
+                                                                  #[ptr = transient, val = secret] *
+                                                                  #public *
+                                                                  #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_ctx::_sha2_ctx_final : #[ptr = public, val = secret] *
+                                                                   #[ptr = public, val = secret] *
+                                                                   #public *
+                                                                   #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha384_ctx::__ctx_finalize : #[ptr = public, val = secret] *
+                                                                  #[ptr = transient, val = secret] *
+                                                                  #public *
+                                                                  #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha384_ctx::_sha2_ctx_final : #[ptr = public, val = secret] *
+                                                                   #[ptr = public, val = secret] *
+                                                                   #public *
+                                                                   #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_ctx::__ctx_finalize : #[ptr = public, val = secret] *
+                                                                  #[ptr = transient, val = secret] *
+                                                                  #public *
+                                                                  #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_ctx::_sha2_ctx_final : #[ptr = public, val = secret] *
+                                                                   #[ptr = public, val = secret] *
+                                                                   #public *
+                                                                   #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_224_ctx::__ctx_finalize : 
+#[ptr = public, val = secret] * #[ptr = transient, val = secret] * #public *
+#msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_224_ctx::_sha2_ctx_final : 
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_256_ctx::__ctx_finalize : 
+#[ptr = public, val = secret] * #[ptr = transient, val = secret] * #public *
+#msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_256_ctx::_sha2_ctx_final : 
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha256_ctx_init : #[ptr = transient, val = secret] *
+                                                             #public *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha512_ctx_init : #[ptr = transient, val = secret] *
+                                                             #public *
+                                                             #public * #msf ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha256_ctx_final : #[ptr = public, val = { n = ?7549, s = secret}] *
+                                                              #[ptr = { n = public, s = ?7554}, val = secret] *
+                                                              #msf ->
+#[ptr = public, val = { n = ?7549, s = secret}] *
+#[ptr = { n = public, s = ?7554}, val = secret] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::__hmac_sha512_ctx_final : #[ptr = public, val = { n = ?7794, s = secret}] *
+                                                              #[ptr = { n = public, s = ?7799}, val = secret] *
+                                                              #msf ->
+#[ptr = public, val = { n = ?7794, s = secret}] *
+#[ptr = { n = public, s = ?7799}, val = secret] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_hmac_sha256_mem : #[ptr = public, val = secret] *
+                                                       #public * #public *
+                                                       #public * #public *
+                                                       #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_hmac_sha512_mem : #[ptr = public, val = secret] *
+                                                       #public * #public *
+                                                       #public * #public *
+                                                       #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__Sigma0_8x : #poly = { n = ?8209, s = ?8208} ->
+#poly = { n = ?8209, s = ?8208}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__Sigma1_8x : #poly = { n = ?8249, s = ?8248} ->
+#poly = { n = ?8249, s = ?8248}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sigma0_8x : #poly = { n = ?8289, s = ?8288} ->
+#poly = { n = ?8289, s = ?8288}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sigma1_8x : #poly = { n = ?8323, s = ?8322} ->
+#poly = { n = ?8323, s = ?8322}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_round : #poly = { n = ?8359, s = ?8358} *
+                                                          #poly = { n = ?8361, s = ?8360} *
+                                                          #poly = { n = ?8363, s = ?8362} *
+                                                          #public ->
+#poly = { n = ?8363, s = ?8362} * #poly = { n = ?8357, s = ?8356}
+output corruption: #public
+ constraints:
+?8361 <= ?8363 ?8357, ?8360 <= ?8362 ?8356, ?8359 <= ?8363 ?8357,
+?8358 <= ?8362 ?8356, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_schedule : #[ptr = public, val = { n = ?8511, s = secret}] *
+                                                             #public ->
+#[ptr = public, val = { n = ?8511, s = secret}] *
+#poly = { n = ?8511, s = secret}
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_block : #[ptr = public, val = secret] *
+                                                       #[ptr = public, val = secret] *
+                                                       #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_transpose : #secret *
+                                                              #secret ->
+#secret
+output corruption: #public
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_compress : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_compress_lanes : #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = transient] *
+                                                                #public *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_init : #[ptr = public, val = { n = ?9505, s = secret}] ->
+#[ptr = public, val = { n = ?9505, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_from : #[ptr = public, val = { n = ?9571, s = secret}] *
+                                                         #[ptr = public, val = { n = ?9575, s = secret}] *
+                                                         #[ptr = public, val = { n = ?9571, s = secret}] *
+                                                         #[ptr = public, val = { n = ?9575, s = secret}] ->
+#[ptr = public, val = { n = ?9571, s = secret}] *
+#[ptr = public, val = { n = ?9575, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_absorb_lanes : #[ptr = public, val = secret] *
+                                                              #[ptr = public, val = secret] *
+                                                              #public *
+                                                              #[ptr = public, val = transient] *
+                                                              #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_finalize : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_lanes : #[ptr = public, val = secret] *
+                                                       #[ptr = public, val = transient] *
+                                                       #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__Sigma0_4x : #poly = { n = ?10386, s = ?10385} ->
+#poly = { n = ?10386, s = ?10385}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__Sigma1_4x : #poly = { n = ?10426, s = ?10425} ->
+#poly = { n = ?10426, s = ?10425}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sigma0_4x : #poly = { n = ?10466, s = ?10465} *
+                                                    #poly = { n = ?10466, s = ?10465} ->
+#poly = { n = ?10466, s = ?10465}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sigma1_4x : #poly = { n = ?10494, s = ?10493} ->
+#poly = { n = ?10494, s = ?10493}
+output corruption: #public
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_round : #poly = { n = ?10530, s = ?10529} *
+                                                          #poly = { n = ?10532, s = ?10531} *
+                                                          #poly = { n = ?10534, s = ?10533} *
+                                                          #public ->
+#poly = { n = ?10534, s = ?10533} * #poly = { n = ?10528, s = ?10527}
+output corruption: #public
+ constraints:
+?10532 <= ?10534 ?10528, ?10531 <= ?10527 ?10533, ?10530 <= ?10534 ?10528,
+?10529 <= ?10527 ?10533, 
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_schedule : #[ptr = public, val = { n = ?10682, s = secret}] *
+                                                             #public *
+                                                             #poly = { n = ?10686, s = secret} ->
+#[ptr = public, val = { n = ?10676, s = secret}] *
+#poly = { n = ?10680, s = secret}
+output corruption: #transient
+ constraints:
+?10686 <= ?10680 ?10676, ?10682 <= ?10680 ?10676, 
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_block : #[ptr = public, val = secret] *
+                                                       #[ptr = public, val = secret] *
+                                                       #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_transpose : #poly = { n = ?11117, s = ?11116} *
+                                                              #poly = { n = ?11119, s = ?11118} *
+                                                              #poly = { n = ?11121, s = ?11120} *
+                                                              #poly = { n = ?11123, s = ?11122} *
+                                                              #poly = { n = ?11125, s = ?11124} ->
+#poly = { n = ?11109, s = ?11108} * #poly = { n = ?11111, s = ?11110} *
+#poly = { n = ?11113, s = ?11112} * #poly = { n = ?11115, s = ?11114}
+output corruption: #public
+ constraints:
+?11125 <= ?11115 ?11113 ?11111 ?11109, ?11124 <= ?11114 ?11112 ?11110 ?11108,
+?11123 <= ?11115 ?11113 ?11111 ?11109, ?11122 <= ?11114 ?11112 ?11110 ?11108,
+?11121 <= ?11115 ?11113 ?11111 ?11109, ?11120 <= ?11114 ?11112 ?11110 ?11108,
+?11119 <= ?11115 ?11113 ?11111 ?11109, ?11118 <= ?11114 ?11112 ?11110 ?11108,
+?11117 <= ?11115 ?11113 ?11111 ?11109, ?11116 <= ?11114 ?11112 ?11110 ?11108, 
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_compress : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_compress_lanes : #[ptr = public, val = secret] *
+                                                                #[ptr = public, val = transient] *
+                                                                #public *
+                                                                #public *
+                                                                #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_init : #[ptr = public, val = { n = ?11681, s = secret}] ->
+#[ptr = public, val = { n = ?11681, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_from : #[ptr = public, val = { n = ?11747, s = secret}] *
+                                                         #[ptr = public, val = { n = ?11751, s = secret}] *
+                                                         #[ptr = public, val = { n = ?11747, s = secret}] *
+                                                         #[ptr = public, val = { n = ?11751, s = secret}] ->
+#[ptr = public, val = { n = ?11747, s = secret}] *
+#[ptr = public, val = { n = ?11751, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_absorb_lanes : #[ptr = public, val = secret] *
+                                                              #[ptr = public, val = secret] *
+                                                              #public *
+                                                              #[ptr = public, val = transient] *
+                                                              #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_finalize : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #public * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_lanes : #[ptr = public, val = secret] *
+                                                       #[ptr = public, val = transient] *
+                                                       #public * #msf ->
+#[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha256_x8_ctx_init : #[ptr = public, val = { n = ?12620, s = secret}] ->
+#[ptr = public, val = { n = ?12620, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_ctx_from : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_ctx_update : #[ptr = public, val = secret] *
+                                                            #[ptr = public, val = transient] *
+                                                            #public * #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha256_x8_ctx_final : #[ptr = public, val = secret] *
+                                                           #[ptr = public, val = secret] *
+                                                           #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf nirapod_sha2_jz_x86_64_avx2::__sha512_x4_ctx_init : #[ptr = public, val = { n = ?12905, s = secret}] ->
+#[ptr = public, val = { n = ?12905, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_ctx_from : #[ptr = public, val = secret] *
+                                                          #[ptr = public, val = secret] *
+                                                          #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_ctx_update : #[ptr = public, val = secret] *
+                                                            #[ptr = public, val = transient] *
+                                                            #public * #msf ->
+#[ptr = public, val = secret] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::_sha512_x4_ctx_final : #[ptr = public, val = secret] *
+                                                           #[ptr = public, val = secret] *
+                                                           #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public *
+#msf
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha224 : #[ptr = transient, val = secret] *
+                                             #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256 : #[ptr = transient, val = secret] *
+                                             #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha384 : #[ptr = transient, val = secret] *
+                                             #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512 : #[ptr = transient, val = secret] *
+                                             #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_224 : #[ptr = transient, val = secret] *
+                                                 #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_256 : #[ptr = transient, val = secret] *
+                                                 #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha224_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha224_update : #[ptr = transient, val = secret] *
+                                                    #transient * #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha224_final : #[ptr = transient, val = secret] *
+                                                   #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_update : #[ptr = transient, val = secret] *
+                                                    #transient * #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_final : #[ptr = transient, val = secret] *
+                                                   #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha384_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha384_update : #[ptr = transient, val = secret] *
+                                                    #transient * #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha384_final : #[ptr = transient, val = secret] *
+                                                   #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_update : #[ptr = transient, val = secret] *
+                                                    #transient * #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_final : #[ptr = transient, val = secret] *
+                                                   #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_224_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_224_update : #[ptr = transient, val = secret] *
+                                                        #transient *
+                                                        #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_224_final : #[ptr = transient, val = secret] *
+                                                       #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_256_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_256_update : #[ptr = transient, val = secret] *
+                                                        #transient *
+                                                        #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_256_final : #[ptr = transient, val = secret] *
+                                                       #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha256 : #[ptr = transient, val = secret] *
+                                                  #transient * #transient *
+                                                  #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha512 : #[ptr = transient, val = secret] *
+                                                  #transient * #transient *
+                                                  #transient * #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init : #[ptr = transient, val = secret] *
+                                                       #transient *
+                                                       #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update : #[ptr = transient, val = secret] *
+                                                         #transient *
+                                                         #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final : #[ptr = transient, val = secret] *
+                                                        #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init : #[ptr = transient, val = secret] *
+                                                       #transient *
+                                                       #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update : #[ptr = transient, val = secret] *
+                                                         #transient *
+                                                         #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final : #[ptr = transient, val = secret] *
+                                                        #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_x8 : #[ptr = transient, val = secret] *
+                                                #[ptr = transient, val = transient] *
+                                                #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_x8_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from : #[ptr = transient, val = secret] *
+                                                          #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_x8_update : #[ptr = transient, val = secret] *
+                                                       #[ptr = transient, val = transient] *
+                                                       #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha256_x8_final : #[ptr = transient, val = secret] *
+                                                      #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_x4 : #[ptr = transient, val = secret] *
+                                                #[ptr = transient, val = transient] *
+                                                #transient ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_x4_init : #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from : #[ptr = transient, val = secret] *
+                                                          #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_x4_update : #[ptr = transient, val = secret] *
+                                                       #[ptr = transient, val = transient] *
+                                                       #transient ->
+#[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf nirapod_sha2_jz_x86_64_avx2::sha512_x4_final : #[ptr = transient, val = secret] *
+                                                      #[ptr = transient, val = secret] ->
+#[ptr = transient, val = secret] * #[ptr = transient, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+*/

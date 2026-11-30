@@ -1,0 +1,39 @@
+# secp256k1 x86_64 noz; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_verify              gpr  4 [ rcx rdx rsi r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    24 B  output-matches 0  nondet 0
+pubkey_create              gpr  7 [ rcx rsi rdi r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack  105 words (sp-1184..sp-88)  touched  1128 B  output-matches 14  nondet 0
+ecdsa_sign (sk)            gpr  4 [ rdx rsi rdi r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack  136 words (sp-1728..sp-96)  touched  1664 B  output-matches 24  nondet 0
+ecdsa_sign (nd)            gpr  4 [ rdx rsi rdi r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack  142 words (sp-1728..sp-96)  touched  1664 B  output-matches 24  nondet 0
+seckey_negate              gpr  6 [ rcx rdx rsi r8 r10 r11 ]  vec  0 words [ ]  flags 1  mmx 0 [ ]  x87tag 00  stack    0 words  touched    24 B  output-matches 3  nondet 0
+seckey_tweak_add           gpr  6 [ rdx rsi r8 r9 r10 r11 ]  vec  0 words [ ]  flags 1  mmx 0 [ ]  x87tag 00  stack    4 words (sp-80..sp-56)  touched    64 B  output-matches 5  nondet 0
+seckey_tweak_mul           gpr  3 [ rdx rsi r8 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    4 words (sp-112..sp-88)  touched   112 B  output-matches 3  nondet 0
+keypair_create             gpr  7 [ rdx rsi rdi r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack  109 words (sp-1184..sp-88)  touched  1128 B  output-matches 18  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  7 [ rdx rsi rdi r8 r9 r10 r11 ]  vec  0 words [ ]  flags 1  mmx 0 [ ]  x87tag 00  stack  311 words (sp-3304..sp-72)  touched  3288 B  output-matches 18  nondet 0
+# secp256k1 x86_64 z; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_verify              gpr  3 [ rcx rdx r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    32 B  output-matches 0  nondet 0
+pubkey_create              gpr  5 [ rcx r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1224 B  output-matches 4  nondet 0
+ecdsa_sign (sk)            gpr  2 [ rdx r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 2  nondet 0
+ecdsa_sign (nd)            gpr  2 [ rdx r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 2  nondet 0
+seckey_negate              gpr  5 [ rcx rdx r8 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    40 B  output-matches 3  nondet 0
+seckey_tweak_add           gpr  5 [ rdx r8 r9 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    80 B  output-matches 4  nondet 0
+seckey_tweak_mul           gpr  2 [ rdx r8 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   128 B  output-matches 2  nondet 0
+keypair_create             gpr  5 [ rdx r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1224 B  output-matches 4  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  5 [ rdx r8 r9 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  3312 B  output-matches 4  nondet 0
+# secp256k1 x86_64 prod; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_verify              gpr  3 [ rcx r9 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    32 B  output-matches 0  nondet 0
+pubkey_create              gpr  5 [ rcx r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1224 B  output-matches 4  nondet 0
+ecdsa_sign (sk)            gpr  3 [ rcx rdx r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 3  nondet 0
+ecdsa_sign (nd)            gpr  3 [ rcx rdx r8 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1736 B  output-matches 3  nondet 0
+seckey_negate              gpr  4 [ rdx r9 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    40 B  output-matches 3  nondet 0
+seckey_tweak_add           gpr  5 [ rdx r8 r9 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched    80 B  output-matches 4  nondet 0
+seckey_tweak_mul           gpr  2 [ rdx r8 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched   136 B  output-matches 2  nondet 0
+keypair_create             gpr  6 [ rcx rdx r8 r9 r10 r11 ]  vec 12 words [ zmm0 zmm3 zmm4 ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  1224 B  output-matches 5  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  6 [ rcx rdx r8 r9 r10 r11 ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched  3312 B  output-matches 5  nondet 0

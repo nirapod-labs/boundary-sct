@@ -1,0 +1,131 @@
+### control.base.s
+k: writes none (2 functions)
+f: writes none (3 functions)
+### mldsa44.base.s
+ml_dsa_44_verify: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (27 functions)
+ml_dsa_44_sign: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (30 functions)
+ml_dsa_44_keygen: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (25 functions)
+### mldsa65.base.s
+ml_dsa_65_verify: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (26 functions)
+ml_dsa_65_sign: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (30 functions)
+ml_dsa_65_keygen: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (25 functions)
+### mldsa87.base.s
+ml_dsa_87_verify: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (26 functions)
+ml_dsa_87_sign: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (29 functions)
+ml_dsa_87_keygen: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (25 functions)
+### mlkem1024.base.s
+jade_kem_mlkem_mlkem1024_amd64_avx2_check_sk: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (3 functions)
+jade_kem_mlkem_mlkem1024_amd64_avx2_check_pk: writes none (4 functions)
+jade_kem_mlkem_mlkem1024_amd64_avx2_dec: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (30 functions)
+jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (27 functions)
+jade_kem_mlkem_mlkem1024_amd64_avx2_keypair_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (22 functions)
+### mlkem512.base.s
+jade_kem_mlkem_mlkem512_amd64_avx2_check_sk: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (3 functions)
+jade_kem_mlkem_mlkem512_amd64_avx2_check_pk: writes none (4 functions)
+jade_kem_mlkem_mlkem512_amd64_avx2_dec: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (30 functions)
+jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (27 functions)
+jade_kem_mlkem_mlkem512_amd64_avx2_keypair_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (22 functions)
+### mlkem768.base.s
+jade_kem_mlkem_mlkem768_amd64_avx2_check_sk: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (3 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_check_pk: writes none (4 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_dec: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (31 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (28 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (24 functions)
+### proofs-fips202-extracted-toEC_keccak1600.base.s
+squeeze_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_bcast_updstate_avx2x4: writes none (5 functions)
+finish_updstate_avx2x4: writes none (3 functions)
+init_updstate_avx2x4: writes none (2 functions)
+ststatus_updstate_avx2x4: writes none (2 functions)
+squeeze_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+absorb_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+finish_updstate: writes none (3 functions)
+init_updstate: writes none (2 functions)
+ststatus_updstate: writes none (2 functions)
+### proofs-fips202-extracted-toEC_keccak1600_avx2.base.s
+### proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE.base.s
+### proofs-fips202-extracted-toEC_keccak1600_ref.base.s
+squeeze_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+absorb_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+finish_updstate: writes none (3 functions)
+init_updstate: writes none (2 functions)
+ststatus_updstate: writes none (2 functions)
+### proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s
+squeeze_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5'] (5 functions)
+absorb_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5'] (5 functions)
+squeeze_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+absorb_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+finish_updstate: writes none (3 functions)
+init_updstate: writes none (2 functions)
+ststatus_updstate: writes none (2 functions)
+### proofs-safety-fips202-extracted-toEC_keccak1600.base.s
+squeeze_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_bcast_updstate_avx2x4: writes none (5 functions)
+finish_updstate_avx2x4: writes none (3 functions)
+init_updstate_avx2x4: writes none (2 functions)
+ststatus_updstate_avx2x4: writes none (2 functions)
+squeeze_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+absorb_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+finish_updstate: writes none (3 functions)
+init_updstate: writes none (2 functions)
+ststatus_updstate: writes none (2 functions)
+### proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s
+squeeze_updstate_avx2x4: writes none (5 functions)
+absorb_updstate_avx2x4: writes none (5 functions)
+absorb_bcast_updstate_avx2x4: writes none (5 functions)
+squeeze_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5'] (5 functions)
+absorb_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5'] (5 functions)
+squeeze_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_updstate_avx2x4: writes none (5 functions)
+absorb_m_bcast_updstate_avx2x4: writes none (5 functions)
+finish_updstate_avx2x4: writes none (3 functions)
+init_updstate_avx2x4: writes none (2 functions)
+ststatus_updstate_avx2x4: writes none (2 functions)
+squeeze_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+absorb_m_updstate: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (5 functions)
+finish_updstate: writes none (3 functions)
+init_updstate: writes none (2 functions)
+ststatus_updstate: writes none (2 functions)
+### src-fips202-avx2-common-keccak1600_avx2_test.base.s
+_sha3_256A_A1184: writes none (3 functions)
+### src-fips202-avx2-test-keccakf1600_avx2.base.s
+keccakf1600x1_avx2: writes none (3 functions)
+keccakf1600_avx2: writes none (3 functions)
+### src-fips202-avx2-test-keccakf1600_avx2x4.base.s
+keccakf1600x4: writes none (2 functions)
+### src-fips202-avx2-test-keccakf1600_avx2x4_alt.base.s
+keccakf1600x4_alt: writes none (4 functions)
+### src-fips202-avx2-test-keccakf1600_avx2x4_nat.base.s
+keccakf1600x4_nat: writes none (2 functions)
+### src-fips202-avx2-test-keccakf1600_avx2x4_ref.base.s
+keccakf1600x4_ref: writes none (2 functions)
+### src-fips202-ref-common-keccak1600_ref_test.base.s
+_sha3_256A_A1184: writes ['%mm0', '%mm1', '%mm2', '%mm3'] (2 functions)
+### src-fips202-ref-common-keccakf1600_opt.base.s
+keccakf1600_opt: writes ['%mm0'] (1 functions)
+### src-fips202-ref-common-keccakf1600_pround_basic.base.s
+pround_basic_inlined: writes none (1 functions)
+### src-fips202-ref-test-keccakf1600.base.s
+keccakf1600: writes ['%mm0'] (2 functions)
+### src-fips202-ref-test-keccakf1600_basic.base.s
+keccakf1600_basic: writes none (2 functions)
+### src-fips202-ref-test-keccakf1600_opt.base.s
+keccakf1600_opt: writes ['%mm0'] (2 functions)
+### src-fips202-ref-test-keccakf1600_ref.base.s
+keccakf1600_ref: writes ['%mm0'] (3 functions)
+### src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s
+shake256x4_A128__A32_A1_avx2x4: writes none (2 functions)
+shake128x4_absorb_squeeze3blocks_avx2x4: writes none (2 functions)
+shake128x4_absorb_avx2x4: writes none (1 functions)
+shake256_A32__A1600_avx2: writes none (3 functions)
+shake256_A32__A1120_avx2: writes none (3 functions)
+sha3_256A_A1568_avx2: writes none (3 functions)
+sha3_256A_A1184_avx2: writes none (3 functions)
+shake128_next_state_avx2: writes none (3 functions)
+shake128_absorb_squeeze3blocks_avx2: writes none (3 functions)
+shake256x4_A128__A32_A1_avx2: writes none (2 functions)
+shake256_A128__A32_A1_avx2: writes none (3 functions)
+sha3_512A_A64_avx2: writes none (3 functions)
+sha3_512A_A33_avx2: writes none (3 functions)

@@ -1,0 +1,172 @@
+
+## aarch64-sha2.txt: nirapod-sha2 aarch64 unit aarch64_sha2 (api rows: dispatched unit)
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+raw sha256                 fpsr 0 0 0 same
+raw sha512                 fpsr 0 0 0 same
+raw hmac_sha256            fpsr 0 0 0 same
+raw hmac_sha512            fpsr 0 0 0 same
+api sha256                 fpsr 0 0 0 same
+api sha512                 fpsr 0 0 0 same
+api hmac_sha256            fpsr 0 0 0 same
+api hmac_sha512            fpsr 0 0 0 same
+
+## aarch64-sha2.txt: nirapod-sha2 aarch64 unit aarch64_scalar (api rows: dispatched unit)
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+raw sha256                 fpsr 0 0 0 same
+raw sha512                 fpsr 0 0 0 same
+raw hmac_sha256            fpsr 0 0 0 same
+raw hmac_sha512            fpsr 0 0 0 same
+api sha256                 fpsr 0 0 0 same
+api sha512                 fpsr 0 0 0 same
+api hmac_sha256            fpsr 0 0 0 same
+api hmac_sha512            fpsr 0 0 0 same
+
+## aarch64-sha2.txt: nirapod-sha2 aarch64 unit aarch64_portable (api rows: dispatched unit)
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+raw sha256                 fpsr 0 0 0 same
+raw sha512                 fpsr 0 0 0 same
+raw hmac_sha256            fpsr 0 0 0 same
+raw hmac_sha512            fpsr 0 0 0 same
+api sha256                 fpsr 0 0 0 same
+api sha512                 fpsr 0 0 0 same
+api hmac_sha256            fpsr 0 0 0 same
+api hmac_sha512            fpsr 0 0 0 same
+
+## aarch64-secp256k1.txt: secp256k1 aarch64 noz
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+seckey_verify              fpsr 0 0 0 same
+pubkey_create              fpsr 0 0 0 same
+ecdsa_sign (sk)            fpsr 0 0 0 same
+ecdsa_sign (nd)            fpsr 0 0 0 same
+seckey_negate              fpsr 0 0 0 same
+seckey_tweak_add           fpsr 0 0 0 same
+seckey_tweak_mul           fpsr 0 0 0 same
+keypair_create             fpsr 0 0 0 same
+keypair_sec                fpsr 0 0 0 same
+keypair_xonly_tweak_add    fpsr 0 0 0 same
+
+## aarch64-secp256k1.txt: secp256k1 aarch64 z
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+seckey_verify              fpsr 0 0 0 same
+pubkey_create              fpsr 0 0 0 same
+ecdsa_sign (sk)            fpsr 0 0 0 same
+ecdsa_sign (nd)            fpsr 0 0 0 same
+seckey_negate              fpsr 0 0 0 same
+seckey_tweak_add           fpsr 0 0 0 same
+seckey_tweak_mul           fpsr 0 0 0 same
+keypair_create             fpsr 0 0 0 same
+keypair_sec                fpsr 0 0 0 same
+keypair_xonly_tweak_add    fpsr 0 0 0 same
+
+## aarch64-secp256k1.txt: secp256k1 aarch64 prod
+ctl_leak (must show)       fpsr 0 0 0 same
+ctl_clean (must be 0)      fpsr 0 0 0 same
+seckey_verify              fpsr 0 0 0 same
+pubkey_create              fpsr 0 0 0 same
+ecdsa_sign (sk)            fpsr 0 0 0 same
+ecdsa_sign (nd)            fpsr 0 0 0 same
+seckey_negate              fpsr 0 0 0 same
+seckey_tweak_add           fpsr 0 0 0 same
+seckey_tweak_mul           fpsr 0 0 0 same
+keypair_create             fpsr 0 0 0 same
+keypair_sec                fpsr 0 0 0 same
+keypair_xonly_tweak_add    fpsr 0 0 0 same
+
+## x86_64-sha2.txt: nirapod-sha2 x86_64 unit x86_64_shani (api rows: dispatched unit)
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-sha2.txt: nirapod-sha2 x86_64 unit x86_64_avx2 (api rows: dispatched unit)
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-sha2.txt: nirapod-sha2 x86_64 unit x86_64_portable (api rows: dispatched unit)
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+raw hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha256                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api sha512                 mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha256            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+api hmac_sha512            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-secp256k1.txt: secp256k1 x86_64 noz
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_verify              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+pubkey_create              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (sk)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (nd)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_negate              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_add           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_mul           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_create             mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_sec                mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_xonly_tweak_add    mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-secp256k1.txt: secp256k1 x86_64 z
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_verify              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+pubkey_create              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (sk)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (nd)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_negate              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_add           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_mul           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_create             mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_sec                mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_xonly_tweak_add    mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-secp256k1.txt: secp256k1 x86_64 prod
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_verify              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+pubkey_create              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (sk)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+ecdsa_sign (nd)            mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_negate              mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_add           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+seckey_tweak_mul           mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_create             mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_sec                mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+keypair_xonly_tweak_add    mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+
+## x86_64-libjade.txt: formosa-libjade x86_64 avx2 (committed asm)
+ctl_leak (must show)       mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+ctl_clean (must be 0)      mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw 0 0 0 same
+mlkem768 keypair_derand    mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+mlkem768 enc_derand        mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+mlkem768 dec               mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+mldsa65 keygen             mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+mldsa65 sign               mxcsr 1f80 1f80 1f80 same  fcw 37f 37f 37f same  fsw 0 0 0 same  ftw ff ff ff changed
+
+## Totals over targets (controls left out)
+fpsr  targets  54  same as at the call  54  changed, equal in all runs   0  residue   0  nondet   0   (controls: 12)
+mxcsr targets  59  same as at the call  59  changed, equal in all runs   0  residue   0  nondet   0   (controls: 14)
+fcw   targets  59  same as at the call  59  changed, equal in all runs   0  residue   0  nondet   0   (controls: 14)
+fsw   targets  59  same as at the call  59  changed, equal in all runs   0  residue   0  nondet   0   (controls: 14)
+ftw   targets  59  same as at the call  54  changed, equal in all runs   5  residue   0  nondet   0   (controls: 14)

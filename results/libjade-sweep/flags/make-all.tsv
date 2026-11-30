@@ -1,0 +1,6 @@
+$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mldsa44_avx2.s	mldsa/avx2/sct/44/mldsa.jazz
+$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mldsa65_avx2.s	mldsa/avx2/sct/65/mldsa.jazz
+$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mldsa87_avx2.s	mldsa/avx2/sct/87/mldsa.jazz
+$LIBJADE/src	Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mlkem1024_avx2.s	mlkem/avx2/sct/1024/jmlkem.jazz
+$LIBJADE/src	Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mlkem512_avx2.s	mlkem/avx2/sct/512/jmlkem.jazz
+$LIBJADE/src	Keccak=fips202	-arch=x86-64	-o	$OUT/flags/build-unused/mlkem768_avx2.s	mlkem/avx2/sct/768/jmlkem.jazz

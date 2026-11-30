@@ -1,0 +1,51 @@
+# outputs of every copy against the build without clearing
+== check-ctl __aa __cr __crf __sb __nsh __ish __isb __dsb
+ctl f	s=0	ret 88	out -	same in all copies
+ctl f	s=1	ret 88	out -	same in all copies
+f	x=0	ret 6	out -	same in all copies
+f	x=0x1	ret 8	out -	same in all copies
+f	x=0x29	ret 88	out -	same in all copies
+f	x=0xffffffff	ret 8589934596	out -	same in all copies
+f	x=0x7fffffffffffffff	ret 4	out -	same in all copies
+f	x=0xffffffffffffffff	ret 4	out -	same in all copies
+f	x=0x123456789abcdef	ret 163971058432973796	out -	same in all copies
+72 comparisons against the base copy, 0 differences
+== check-secp __aa __cr __crf __sb __nsh __ish __isb __dsb
+seckey_verify	s=0	ret 1	out -	same in all copies
+seckey_verify	s=1	ret 1	out -	same in all copies
+pubkey_create	s=0	ret 1	out 69d6f7016ab8993b0dd1b773e96fac72511a572bd25187ae58d2d46746dd55ba9899d635ade0ce72c4bc44aba493551656fe061caf93c99dab187d977fd98973	same in all copies
+pubkey_create	s=1	ret 1	out 96504aa4b9430c03d990aeddc9701d2206c4783327d4c1b7bfae4dea01474d38ae998d24f5071d3c29fa0cedfe687a59222ebe6cfd82c96dbf84d3764d32beb9	same in all copies
+ecdsa_sign (sk)	s=0	ret 1	out dea255ce4d5aca17237588742e8d433fc20efe4a726d5b1863b90eecdb758ffe4ec4c9299a58b106c367d5846b170f571c75613ae8eafcac08e5a71d6943a35a	same in all copies
+ecdsa_sign (sk)	s=1	ret 1	out b58db53fc804f68d9f953fdce877a34c5348498568e67aa6275c548761faef8a0ffca0ffffe6c949ac69f2025c3c3b550b9490dfa3df5655ca91695300153bd7	same in all copies
+ecdsa_sign (nd)	s=0	ret 1	out 66af58ea1293939df1151da17dab639727ec3fcb4211879f5827b288f41551a23bb814d19057a9447fe6d81bef8450051057719589cd3ce86801fed32babe2dd	same in all copies
+ecdsa_sign (nd)	s=1	ret 1	out 68a2694e264d9e8fd5463c11e9d7554d64022435695f2106d2beb86f75b5b67c50ae66deb66467e5d81a39b6da9231098b2269afc3fec826ba7a58ac8f0e21d8	same in all copies
+seckey_negate	s=0	ret 1	out e0c563bbf81ea47d926fd13c8ee75b9faed7a64cccfc1ed1abdd05cea8a234e0	same in all copies
+seckey_negate	s=1	ret 1	out 94fd2a8157cc0eb661db38aff04479c0d6956a3969bc706b58c7ab2e3e6e05cb	same in all copies
+seckey_tweak_add	s=0	ret 1	out 617cde864a239dc4afd27105b35ae6a14e1978dc248ec3ac56379b0069d64ea3	same in all copies
+seckey_tweak_add	s=1	ret 1	out ad4517c0ea76338be067099251fdc880265bb4ef87ce7212a94cf5a0d40a7db8	same in all copies
+seckey_tweak_mul	s=0	ret 1	out 0bf523cec20a8f1b789fd7c95b84739d864059d0d626c781a87e28d2e735d0e0	same in all copies
+seckey_tweak_mul	s=1	ret 1	out 37f2cbe23308b5ebd1aa883940abb4605a4237ebfd8c8a398be462ea605a338e	same in all copies
+keypair_create	s=0	ret 1	out 1f3a9c4407e15b826d902ec37118a45f0bd73699e24c816a13f558be27940c6169d6f7016ab8993b0dd1b773e96fac72511a572bd25187ae58d2d46746dd55ba9899d635ade0ce72c4bc44aba493551656fe061caf93c99dab187d977fd98973	same in all copies
+keypair_create	s=1	ret 1	out 6b02d57ea833f1499e24c7500fbb863de41972ad458c2fd0670ab35e91c83b7696504aa4b9430c03d990aeddc9701d2206c4783327d4c1b7bfae4dea01474d38ae998d24f5071d3c29fa0cedfe687a59222ebe6cfd82c96dbf84d3764d32beb9	same in all copies
+keypair_sec	s=0	ret 1	out 1f3a9c4407e15b826d902ec37118a45f0bd73699e24c816a13f558be27940c61	same in all copies
+keypair_sec	s=1	ret 1	out 6b02d57ea833f1499e24c7500fbb863de41972ad458c2fd0670ab35e91c83b76	same in all copies
+keypair_xonly_tweak_add	s=0	ret 1	out 2307a5fe3a60e6bfd4b2137ed1299de3366b0ba85ff5c0d82e4ce9841aae35e1fe1781e2fd21d3c6ac9ab3bee4349eb0de48ea0a1af1ff8d15c572e5d8e5585ef16b724e6f71e4672e181617ee7d7ad83d7f05bbba01d9ebea67f88a39b21b78	same in all copies
+keypair_xonly_tweak_add	s=1	ret 1	out d73f6cc39a0e50f8a41d7af23286bc0318d7ac7babfeb2ad9b09ed7080b0480dedfcf223639398cddb1a3e1565d40d0c0ff0257f537f24f3880fd287f3683520775fc1ffc9472b480914badbc0a7f308f95c9f3db1c91945ee0fced4ee996050	same in all copies
+seckey_verify	key=0	ret 0	out -	same in all copies
+seckey_verify	key=1	ret 1	out -	same in all copies
+seckey_verify	key=n-1	ret 1	out -	same in all copies
+seckey_verify	key=n	ret 0	out -	same in all copies
+seckey_verify	key=n+1	ret 0	out -	same in all copies
+seckey_verify	key=2^256-1	ret 0	out -	same in all copies
+seckey_verify	key=SK[0]	ret 1	out -	same in all copies
+seckey_verify	key=SK[1]	ret 1	out -	same in all copies
+seckey_tweak_add	sk+tweak=SK[0]+TWEAK	ret 1	out 617cde864a239dc4afd27105b35ae6a14e1978dc248ec3ac56379b0069d64ea3	same in all copies
+seckey_tweak_add	sk+tweak=SK[1]+TWEAK	ret 1	out ad4517c0ea76338be067099251fdc880265bb4ef87ce7212a94cf5a0d40a7db8	same in all copies
+seckey_tweak_add	sk+tweak=SK[0]+0	ret 1	out 1f3a9c4407e15b826d902ec37118a45f0bd73699e24c816a13f558be27940c61	same in all copies
+seckey_tweak_add	sk+tweak=1+(n-2)	ret 1	out fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140	same in all copies
+seckey_tweak_add	sk+tweak=(n-1)+1	ret 0	out 0000000000000000000000000000000000000000000000000000000000000000	same in all copies
+seckey_tweak_add	sk+tweak=1+(n-1)	ret 0	out 0000000000000000000000000000000000000000000000000000000000000000	same in all copies
+seckey_tweak_add	sk+tweak=SK[0]+n	ret 0	out 0000000000000000000000000000000000000000000000000000000000000000	same in all copies
+seckey_tweak_add	sk+tweak=0+TWEAK	ret 0	out 0000000000000000000000000000000000000000000000000000000000000000	same in all copies
+seckey_tweak_add	sk+tweak=(n-1)+(n-1)	ret 1	out fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd036413f	same in all copies
+296 comparisons against the base copy, 0 differences

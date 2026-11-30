@@ -1,0 +1,275 @@
+# formosa-libjade 408898d7 sweep: summary (from summary.py; per-export rows in exports.tsv)
+
+## builds
+198 jasminc runs, 174 wrote assembly, 24 did not
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined base exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined cr16 exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined crf16 exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined crf8 exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined none16 exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_avx2_inlined none8 exit 1: typing: error reading file "fips202/extracted/keccakf1600_avx2x4.jinc" (fips202/extracted/keccakf1600_avx2x4.jinc: No such file or directory)
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE base exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE cr16 exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE crf16 exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE crf8 exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE none16 exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_ASIZE none8 exit 1: len.21243 (defined at "$LIBJADE/src/fips202/ref/common/keccak1600_updstate_ASIZE.jinc", line 158 (2-5))
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 base exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 cr16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 crf16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 crf8 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 none16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4 none8 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE base exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE cr16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE crf16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE crf8 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE none16 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no assembly: proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE none8 exit 1: typing error: unknown variable: `KECCAK_PERMUTATION'
+  no export in the assembly of proofs-fips202-extracted-toEC_keccak1600_avx2
+  no export in the assembly of proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE
+
+## tier A: implementations (src/<scheme>/avx2/sct/<set>, built by src/Makefile)
+entry | exports | MMX at ret (base): every path / some path | MMX at ret (crf16) | depth max (per export) | none16 | none8 | crf16 | crf8 | cr16 | external calls | zeroization (base)
+mldsa44 | 3 | 1 / 3 | 0 | 4 (4,4,3) | 3P/0F | 3P/0F | 3P/0F | 3P/0F | 0P/3F | none | loopSCT u256 x3
+mldsa65 | 3 | 1 / 3 | 0 | 4 (4,4,3) | 3P/0F | 3P/0F | 3P/0F | 3P/0F | 0P/3F | none | loopSCT u256 x3
+mldsa87 | 3 | 1 / 3 | 0 | 4 (4,4,3) | 3P/0F | 3P/0F | 3P/0F | 3P/0F | 0P/3F | none | loopSCT u256 x3
+mlkem1024 | 5 | 3 / 4 | 0 | 5 (2,2,5,5,5) | 5P/0F | 5P/0F | 5P/0F | 5P/0F | 0P/5F | none | loopSCT u256 x5
+mlkem512 | 5 | 3 / 4 | 0 | 5 (2,2,5,5,5) | 5P/0F | 5P/0F | 5P/0F | 5P/0F | 0P/5F | none | loopSCT u256 x5
+mlkem768 | 5 | 3 / 4 | 0 | 5 (2,2,5,5,5) | 5P/0F | 5P/0F | 5P/0F | 5P/0F | 0P/5F | none | loopSCT u256 x5
+
+### tier A totals
+  entry points 6, with assembly 6, export builds 24
+  base: MMX on every path: 12; crf16: 0
+  base: MMX on some path: 21; crf16: 0
+  base: x87 on every path: 3; crf16: 24
+  base: unknown: 0; crf16: 0
+  none16 PASS 24 FAIL 0 none 0
+  none8  PASS 24 FAIL 0 none 0
+  crf16  PASS 24 FAIL 0 none 0
+  crf8   PASS 24 FAIL 0 none 0
+  cr16   PASS 0 FAIL 24 none 0
+  FAIL cr16: 3 x the last instruction of the body is not a fence: cmp RAX, RAX
+  FAIL cr16: 21 x the last instruction of the body is not a fence: cmp RCX, RCX
+  depth (calldepth.py, crf16): 2: 6, 3: 3, 4: 6, 5: 9
+
+## tier B: test and building-block harnesses under src/ (no build file compiles them)
+entry | exports | MMX at ret (base): every path / some path | MMX at ret (crf16) | depth max (per export) | none16 | none8 | crf16 | crf8 | cr16 | external calls | zeroization (base)
+src-fips202-avx2-common-keccak1600_avx2_test | 1 | 0 / 0 | 0 | 2 (2) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-avx2-test-keccakf1600_avx2 | 2 | 0 / 0 | 0 | 2 (2,2) | 0P/2F | 0P/2F | 2P/0F | 2P/0F | 0P/2F | none | none x2
+src-fips202-avx2-test-keccakf1600_avx2x4 | 1 | 0 / 0 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-avx2-test-keccakf1600_avx2x4_alt | 1 | 0 / 0 | 0 | 2 (2) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-avx2-test-keccakf1600_avx2x4_nat | 1 | 0 / 0 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-avx2-test-keccakf1600_avx2x4_ref | 1 | 0 / 0 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-common-keccak1600_ref_test | 1 | 1 / 1 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-common-keccakf1600_opt | 1 | 1 / 1 | 0 | 0 (0) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-common-keccakf1600_pround_basic | 1 | 0 / 0 | 0 | 0 (0) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-test-keccakf1600 | 1 | 1 / 1 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-test-keccakf1600_basic | 1 | 0 / 0 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-test-keccakf1600_opt | 1 | 1 / 1 | 0 | 1 (1) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-fips202-ref-test-keccakf1600_ref | 1 | 1 / 1 | 0 | 2 (2) | 0P/1F | 0P/1F | 1P/0F | 1P/0F | 0P/1F | none | none x1
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2 | 13 | 0 / 0 | 0 | 2 (1,1,0,2,2,2,2,2,2,1,2,2,2) | 0P/13F | 0P/13F | 13P/0F | 13P/0F | 0P/13F | none | none x13
+
+### tier B totals
+  entry points 14, with assembly 14, export builds 27
+  base: MMX on every path: 5; crf16: 0
+  base: MMX on some path: 5; crf16: 0
+  base: x87 on every path: 22; crf16: 27
+  base: unknown: 0; crf16: 0
+  none16 PASS 0 FAIL 27 none 0
+  none8  PASS 0 FAIL 27 none 0
+  crf16  PASS 27 FAIL 0 none 0
+  crf8   PASS 27 FAIL 0 none 0
+  cr16   PASS 0 FAIL 27 none 0
+  FAIL cr16: 27 x the last instruction of the body is not a fence: cmp RAX, RAX
+  FAIL none16: 11 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none16: 12 x the last instruction of the body is not a fence: mov RSP, R10
+  FAIL none16: 1 x the last instruction of the body is not a fence: mov RSP, R11
+  FAIL none16: 3 x the last instruction of the body is not a fence: mov RSP, RSI
+  FAIL none8: 11 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none8: 12 x the last instruction of the body is not a fence: mov RSP, R10
+  FAIL none8: 1 x the last instruction of the body is not a fence: mov RSP, R11
+  FAIL none8: 3 x the last instruction of the body is not a fence: mov RSP, RSI
+  depth (calldepth.py, crf16): 0: 3, 1: 10, 2: 14
+
+## tier C: EasyCrypt extraction harnesses under proofs/ (only jasmin2ec reads them)
+entry | exports | MMX at ret (base): every path / some path | MMX at ret (crf16) | depth max (per export) | none16 | none8 | crf16 | crf8 | cr16 | external calls | zeroization (base)
+proofs-fips202-extracted-toEC_avx2_inlined | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600 | 11 | 2 / 2 | 0 | 2 (2,2,2,2,1,1,2,2,2,1,1) | 0P/11F | 0P/11F | 11P/0F | 11P/0F | 0P/11F | none | none x11
+proofs-fips202-extracted-toEC_keccak1600_ASIZE | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600_avx2 | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600_avx2x4 | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE | no assembly or no export
+proofs-fips202-extracted-toEC_keccak1600_ref | 5 | 2 / 2 | 0 | 2 (2,2,2,1,1) | 0P/5F | 0P/5F | 5P/0F | 5P/0F | 0P/5F | none | none x5
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE | 7 | 4 / 4 | 0 | 2 (2,2,2,2,2,1,1) | 0P/7F | 0P/7F | 7P/0F | 7P/0F | 0P/7F | none | none x7
+proofs-safety-fips202-extracted-toEC_keccak1600 | 11 | 2 / 2 | 0 | 2 (2,2,2,2,1,1,2,2,2,1,1) | 0P/11F | 0P/11F | 11P/0F | 11P/0F | 0P/11F | none | none x11
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE | 16 | 4 / 4 | 0 | 2 (2,2,2,2,2,2,2,2,2,1,1,2,2,2,1,1) | 0P/16F | 0P/16F | 16P/0F | 16P/0F | 0P/16F | none | none x16
+
+### tier C totals
+  entry points 11, with assembly 5, export builds 50
+  base: MMX on every path: 14; crf16: 0
+  base: MMX on some path: 14; crf16: 0
+  base: x87 on every path: 36; crf16: 50
+  base: unknown: 0; crf16: 0
+  none16 PASS 0 FAIL 50 none 0
+  none8  PASS 0 FAIL 50 none 0
+  crf16  PASS 50 FAIL 0 none 0
+  crf8   PASS 50 FAIL 0 none 0
+  cr16   PASS 0 FAIL 50 none 0
+  FAIL cr16: 50 x the last instruction of the body is not a fence: cmp RAX, RAX
+  FAIL none16: 26 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none16: 13 x the last instruction of the body is not a fence: mov RSP, R10
+  FAIL none16: 7 x the last instruction of the body is not a fence: mov RSP, R11
+  FAIL none16: 2 x the last instruction of the body is not a fence: mov RSP, R8
+  FAIL none16: 2 x the last instruction of the body is not a fence: mov RSP, R9
+  FAIL none8: 26 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none8: 13 x the last instruction of the body is not a fence: mov RSP, R10
+  FAIL none8: 7 x the last instruction of the body is not a fence: mov RSP, R11
+  FAIL none8: 2 x the last instruction of the body is not a fence: mov RSP, R8
+  FAIL none8: 2 x the last instruction of the body is not a fence: mov RSP, R9
+  depth (calldepth.py, crf16): 1: 16, 2: 34
+
+## tier control: checker control program (boundary-control.jazz)
+entry | exports | MMX at ret (base): every path / some path | MMX at ret (crf16) | depth max (per export) | none16 | none8 | crf16 | crf8 | cr16 | external calls | zeroization (base)
+control | 2 | 0 / 0 | 0 | 2 (1,2) | 0P/2F | 0P/2F | 1P/1F | 1P/1F | 0P/2F | __jasmin_syscall_randombytes__ | none x2
+
+### tier control totals
+  entry points 1, with assembly 1, export builds 2
+  base: MMX on every path: 0; crf16: 0
+  base: MMX on some path: 0; crf16: 0
+  base: x87 on every path: 2; crf16: 2
+  base: unknown: 0; crf16: 0
+  none16 PASS 0 FAIL 2 none 0
+  none8  PASS 0 FAIL 2 none 0
+  crf16  PASS 1 FAIL 1 none 0
+  crf8   PASS 1 FAIL 1 none 0
+  cr16   PASS 0 FAIL 2 none 0
+  FAIL cr16: 2 x the last instruction of the body is not a fence: cmp RCX, RCX
+  FAIL crf16: 1 x k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+  FAIL crf8: 1 x k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+  FAIL none16: 1 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none16: 1 x the last instruction of the body is not a fence: mov RSP, RSI
+  FAIL none8: 1 x the last instruction of the body is not a fence: mov RSP, <mem>
+  FAIL none8: 1 x the last instruction of the body is not a fence: mov RSP, RSI
+  depth (calldepth.py, crf16): 1: 1, 2: 1
+
+## consistency
+  mldsa44: ok
+  mldsa65: ok
+  mldsa87: ok
+  mlkem1024: ok
+  mlkem512: ok
+  mlkem768: ok
+  proofs-fips202-extracted-toEC_keccak1600: ok
+  proofs-fips202-extracted-toEC_keccak1600_avx2: ok
+  proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE: ok
+  proofs-fips202-extracted-toEC_keccak1600_ref: ok
+  proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE: ok
+  proofs-safety-fips202-extracted-toEC_keccak1600: ok
+  proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE: ok
+  src-fips202-avx2-common-keccak1600_avx2_test: ok
+  src-fips202-avx2-test-keccakf1600_avx2: ok
+  src-fips202-avx2-test-keccakf1600_avx2x4: ok
+  src-fips202-avx2-test-keccakf1600_avx2x4_alt: ok
+  src-fips202-avx2-test-keccakf1600_avx2x4_nat: ok
+  src-fips202-avx2-test-keccakf1600_avx2x4_ref: ok
+  src-fips202-ref-common-keccak1600_ref_test: ok
+  src-fips202-ref-common-keccakf1600_opt: ok
+  src-fips202-ref-common-keccakf1600_pround_basic: ok
+  src-fips202-ref-test-keccakf1600: ok
+  src-fips202-ref-test-keccakf1600_basic: ok
+  src-fips202-ref-test-keccakf1600_opt: ok
+  src-fips202-ref-test-keccakf1600_ref: ok
+  src-mlkem-avx2-sct-common-mlkem_keccak_avx2: ok
+  control: depth k: checker 0 calldepth 1
+  (ok: base, none16 and none8 assembly equal; crf16 and crf8 equal; for tier A host equals base; checker and calldepth.py depths equal, base and crf16 depths equal; mmx_mode.py and mmx_writes.py find the same written MMX registers; zeroization emitted as declared; one verdict per export)
+
+## native x87 test (x87_all)
+  shipped: 48 calls, 30 in MMX mode; valid inputs: 24 calls, 21 in MMX mode; unexpected results 0
+    control ctl_mmx (must be MMX): MMX mode
+    control ctl_emms (must be x87): x87 mode
+    control ctl_none (must be x87): x87 mode
+    mlkem512 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem512 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem512 dec (sk fails hash): ret -1, MMX mode
+    mlkem512 check_sk (sk fails hash): ret -1, MMX mode
+    mlkem768 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem768 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem768 dec (sk fails hash): ret -1, MMX mode
+    mlkem768 check_sk (sk fails hash): ret -1, MMX mode
+    mlkem1024 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem1024 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem1024 dec (sk fails hash): ret -1, MMX mode
+    mlkem1024 check_sk (sk fails hash): ret -1, MMX mode
+    mldsa44 sign (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (wrong challenge): ret -1, MMX mode
+    mldsa44 verify (malformed): ret -1, x87 mode
+    mldsa65 sign (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (wrong challenge): ret -1, MMX mode
+    mldsa65 verify (malformed): ret -1, x87 mode
+    mldsa87 sign (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (wrong challenge): ret -1, MMX mode
+    mldsa87 verify (malformed): ret -1, x87 mode
+    valid inputs, x87 mode: mlkem512 check_pk, mlkem768 check_pk, mlkem1024 check_pk
+  base: 48 calls, 30 in MMX mode; valid inputs: 24 calls, 21 in MMX mode; unexpected results 0
+    control ctl_mmx (must be MMX): MMX mode
+    control ctl_emms (must be x87): x87 mode
+    control ctl_none (must be x87): x87 mode
+    mlkem512 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem512 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem512 dec (sk fails hash): ret -1, MMX mode
+    mlkem512 check_sk (sk fails hash): ret -1, MMX mode
+    mlkem768 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem768 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem768 dec (sk fails hash): ret -1, MMX mode
+    mlkem768 check_sk (sk fails hash): ret -1, MMX mode
+    mlkem1024 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem1024 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem1024 dec (sk fails hash): ret -1, MMX mode
+    mlkem1024 check_sk (sk fails hash): ret -1, MMX mode
+    mldsa44 sign (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (wrong challenge): ret -1, MMX mode
+    mldsa44 verify (malformed): ret -1, x87 mode
+    mldsa65 sign (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (wrong challenge): ret -1, MMX mode
+    mldsa65 verify (malformed): ret -1, x87 mode
+    mldsa87 sign (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (wrong challenge): ret -1, MMX mode
+    mldsa87 verify (malformed): ret -1, x87 mode
+    valid inputs, x87 mode: mlkem512 check_pk, mlkem768 check_pk, mlkem1024 check_pk
+  crf16: 48 calls, 0 in MMX mode; valid inputs: 24 calls, 0 in MMX mode; unexpected results 0
+    control ctl_mmx (must be MMX): MMX mode
+    control ctl_emms (must be x87): x87 mode
+    control ctl_none (must be x87): x87 mode
+    mlkem512 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem512 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem512 dec (sk fails hash): ret -1, x87 mode
+    mlkem512 check_sk (sk fails hash): ret -1, x87 mode
+    mlkem768 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem768 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem768 dec (sk fails hash): ret -1, x87 mode
+    mlkem768 check_sk (sk fails hash): ret -1, x87 mode
+    mlkem1024 enc_derand (pk fails modulus): ret -1, x87 mode
+    mlkem1024 check_pk (pk fails modulus): ret -1, x87 mode
+    mlkem1024 dec (sk fails hash): ret -1, x87 mode
+    mlkem1024 check_sk (sk fails hash): ret -1, x87 mode
+    mldsa44 sign (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (context 256 bytes): ret -1, x87 mode
+    mldsa44 verify (wrong challenge): ret -1, x87 mode
+    mldsa44 verify (malformed): ret -1, x87 mode
+    mldsa65 sign (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (context 256 bytes): ret -1, x87 mode
+    mldsa65 verify (wrong challenge): ret -1, x87 mode
+    mldsa65 verify (malformed): ret -1, x87 mode
+    mldsa87 sign (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (context 256 bytes): ret -1, x87 mode
+    mldsa87 verify (wrong challenge): ret -1, x87 mode
+    mldsa87 verify (malformed): ret -1, x87 mode
+    valid inputs, x87 mode: mlkem512 keypair_derand, mlkem512 enc_derand, mlkem512 dec, mlkem512 check_pk, mlkem512 check_sk, mlkem768 keypair_derand, mlkem768 enc_derand, mlkem768 dec, mlkem768 check_pk, mlkem768 check_sk, mlkem1024 keypair_derand, mlkem1024 enc_derand, mlkem1024 dec, mlkem1024 check_pk, mlkem1024 check_sk, mldsa44 keygen, mldsa44 sign, mldsa44 verify, mldsa65 keygen, mldsa65 sign, mldsa65 verify, mldsa87 keygen, mldsa87 sign, mldsa87 verify

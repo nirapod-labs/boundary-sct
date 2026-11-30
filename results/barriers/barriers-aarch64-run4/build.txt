@@ -1,0 +1,194 @@
+# compilers and checkouts
+jasminc-boundary: cf20b6248d44c4dd3211ebf26b27c0cadefab31bfe148068a4af536aa89a8b52, ccea463620362260867737e370787a124b97b3ff, tree 3fc8c6d1e73bd3db789d6c0ec9578f1e04619219
+secp256k1: 820882eb542fe610b49863f63e31a16da69c0552 (0 changed files)
+# generation
+boundary/ctl.none.s: jasminc -arch armv8a -system macosx $MEASURE/checker/boundary-control.jazz
+boundary/ctl.clear-regs.s: jasminc -arch armv8a -system macosx -clear-regs $MEASURE/checker/boundary-control.jazz
+boundary/ctl.clear-regs-fence.s: jasminc -arch armv8a -system macosx -clear-regs-fence $MEASURE/checker/boundary-control.jazz
+boundary/secp.none.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 $SECP/src/jasmin/secp256k1.jazz
+boundary/secp.clear-regs.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs $SECP/src/jasmin/secp256k1.jazz
+boundary/secp.clear-regs-fence.s: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+# boundary check of secp's -clear-regs-fence build
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 16)
+check-boundary: jz_keypair_create PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 16)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 16)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 16)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 16)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 16)
+check-boundary: jz_scalar_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 16)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 16)
+# sha256 against LAB/artifact/results/cost/repeat-aarch64/bench-pass-aarch64.env
+b76cbf10fa33a0aa2302638cb258431b03e87383d6772cf13dede443604d3678  boundary/ctl.none.s  equal to the record
+1dd327054b1d324f4f4d376ada41594cb8491307acfaf37e356cc99bac7da897  boundary/ctl.clear-regs.s  equal to the record
+3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc  boundary/ctl.clear-regs-fence.s  equal to the record
+d1a2025b878288a59082c6e21d5cdf2c4c4f83ccb9a79e4c797ae62eceda7ae8  boundary/secp.none.s  equal to the record
+75ff41f5007e33cd6a95e06b8c7cb9c6c6fd80e23a48692c96fccceaf7dc16f0  boundary/secp.clear-regs.s  equal to the record
+4edc55d1c8516775555c78da28f74b60230e3f277509f86049996f5062cd99ea  boundary/secp.clear-regs-fence.s  equal to the record
+# variants of the -clear-regs-fence builds
+boundary/ctl.clear-regs-fence.s: 2 exit pairs, one per export; CR equals CRF without them
+boundary/ctl.sb.s: exit pairs replaced by sb; diff against CRF: 2 c hunks, one per exit pair, barrier lines only
+boundary/ctl.nsh.s: exit pairs replaced by dsb nsh / isb; diff against CRF: 2 c hunks, one per exit pair, barrier lines only
+boundary/ctl.ish.s: exit pairs replaced by dsb ish / isb; diff against CRF: 2 c hunks, one per exit pair, barrier lines only
+boundary/ctl.isb.s: exit pairs replaced by isb; diff against CRF: 2 d hunks, one per exit pair, barrier lines only
+boundary/ctl.dsb.s: exit pairs replaced by dsb sy; diff against CRF: 2 d hunks, one per exit pair, barrier lines only
+exports in file order: _k _f
+boundary/secp.clear-regs-fence.s: 19 exit pairs, one per export; CR equals CRF without them
+boundary/secp.sb.s: exit pairs replaced by sb; diff against CRF: 19 c hunks, one per exit pair, barrier lines only
+boundary/secp.nsh.s: exit pairs replaced by dsb nsh / isb; diff against CRF: 19 c hunks, one per exit pair, barrier lines only
+boundary/secp.ish.s: exit pairs replaced by dsb ish / isb; diff against CRF: 19 c hunks, one per exit pair, barrier lines only
+boundary/secp.isb.s: exit pairs replaced by isb; diff against CRF: 19 d hunks, one per exit pair, barrier lines only
+boundary/secp.dsb.s: exit pairs replaced by dsb sy; diff against CRF: 19 d hunks, one per exit pair, barrier lines only
+exports in file order: _jz_keypair_xonly_tweak_add _jz_keypair_sec _jz_keypair_create _jz_pubkey_combine_get _jz_pubkey_combine_add _jz_pubkey_tweak_mul _jz_pubkey_tweak_add _jz_pubkey_negate _jz_seckey_tweak_mul _jz_seckey_tweak_add _jz_seckey_negate _jz_ecdsa_verify _jz_ecdsa_sign _jz_sig_normalize _jz_scalar_check _jz_pubkey_check _jz_pubkey_decompress _jz_pubkey_create _jz_seckey_verify
+3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc  boundary/ctl.clear-regs-fence.s
+1dd327054b1d324f4f4d376ada41594cb8491307acfaf37e356cc99bac7da897  boundary/ctl.clear-regs.s
+7253b1f2d6b051faf6886b32346f86d0528840106cc7c86e384ce81a23d95f01  boundary/ctl.dsb.s
+c496a46bd86a349f9557b04e09b50d62f108bba672581a8e01f46089d05e235a  boundary/ctl.isb.s
+8aff122bfa89998178b902d5162aed9bda0caf2eba83cf18e970d219d7924fa1  boundary/ctl.ish.s
+b76cbf10fa33a0aa2302638cb258431b03e87383d6772cf13dede443604d3678  boundary/ctl.none.s
+e723cd1be3a52379c2f08c9ca1a0091a582c88ddd91c74fbea565a9064d3f2f8  boundary/ctl.nsh.s
+c7c6e405e98df7027ab2d3fe27cfca47a4d8811d435100f33e08eaa39c7fdb8a  boundary/ctl.sb.s
+4edc55d1c8516775555c78da28f74b60230e3f277509f86049996f5062cd99ea  boundary/secp.clear-regs-fence.s
+75ff41f5007e33cd6a95e06b8c7cb9c6c6fd80e23a48692c96fccceaf7dc16f0  boundary/secp.clear-regs.s
+7b240ec6b67812f9fe9412ed0448274ec962be3586673adaa2743cf42feee4db  boundary/secp.dsb.s
+4acc6484e99f396c01b2fa1efbb6ab34d5ae217468602a59bbc5ce78be5877e6  boundary/secp.isb.s
+28d80ba187c75588e82816188375a52e7a44adc058a8185cd7782b8ef9ad31ed  boundary/secp.ish.s
+d1a2025b878288a59082c6e21d5cdf2c4c4f83ccb9a79e4c797ae62eceda7ae8  boundary/secp.none.s
+b4630dd435de15c201ae8bc6d1d6a75dc193ac418178765f785c48ef036e773f  boundary/secp.nsh.s
+d0148d893483cd5612a85ba205a15bc0cb4f5642a4878cb1187dacbc5c2ce201  boundary/secp.sb.s
+# exit sequences in the assembled objects (objdump -d)
+ctl none: 2 exits; barriers in the object: 
+ctl cr: 2 exits, each 'no barrier' after the clearing block; barriers in the object: 
+ctl crf: 2 exits, each 'dsb sy; isb' after the clearing block; barriers in the object: dsb sy 2, isb 2
+ctl sb: 2 exits, each 'sb' after the clearing block; barriers in the object: sb 2
+ctl nsh: 2 exits, each 'dsb nsh; isb' after the clearing block; barriers in the object: dsb nsh 2, isb 2
+ctl ish: 2 exits, each 'dsb ish; isb' after the clearing block; barriers in the object: dsb ish 2, isb 2
+ctl isb: 2 exits, each 'isb' after the clearing block; barriers in the object: isb 2
+ctl dsb: 2 exits, each 'dsb sy' after the clearing block; barriers in the object: dsb sy 2
+secp none: 19 exits; barriers in the object: dsb sy 55, isb 55, csdb 109
+secp cr: 19 exits, each 'no barrier' after the clearing block; barriers in the object: dsb sy 55, isb 55, csdb 109
+secp crf: 19 exits, each 'dsb sy; isb' after the clearing block; barriers in the object: dsb sy 74, isb 74, csdb 109
+secp sb: 19 exits, each 'sb' after the clearing block; barriers in the object: dsb sy 55, isb 55, sb 19, csdb 109
+secp nsh: 19 exits, each 'dsb nsh; isb' after the clearing block; barriers in the object: dsb sy 55, dsb nsh 19, isb 74, csdb 109
+secp ish: 19 exits, each 'dsb ish; isb' after the clearing block; barriers in the object: dsb sy 55, dsb ish 19, isb 74, csdb 109
+secp isb: 19 exits, each 'isb' after the clearing block; barriers in the object: dsb sy 55, isb 74, csdb 109
+secp dsb: 19 exits, each 'dsb sy' after the clearing block; barriers in the object: dsb sy 74, isb 55, csdb 109
+# bench-barriers.c: cost/bench-pass.c with bench-barriers-v2.patch
+@@ -16,7 +16,10 @@
+  *      the rotated order (r + k) mod nv, so drift and frequency changes hit
+  *      all variants alike.
+  * Output, one line per repetition and variant:
+- *   <target>\t<variant>\t<rep>\t<ns per call>\t<ticks per call>
++ *   <target>\t<variant>\t<rep>\t<ns per call>\t<ticks per call>\t<cpu>
++ * cpu: number of the CPU that the thread runs on right after the batch
++ * (pthread_cpu_number_np on macOS, outside the timed interval; -1
++ * elsewhere), to tell performance from efficiency cores.
+  * ticks: x86-64 TSC (rdtsc, LFENCE before and after the start read,
+  * RDTSCP then LFENCE at the end), a fixed-rate reference clock, not core
+  * cycles; AArch64: 0 (no user cycle counter on Apple M4).
+@@ -36,6 +39,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ #ifdef __APPLE__
++#include <pthread.h>
+ #include <pthread/qos.h>
+ #endif
+ 
+@@ -51,7 +55,7 @@
+ 
+ #include TARGETS_H
+ 
+-#define MAXV 8
++#define MAXV 16
+ 
+ typedef uint64_t fn6(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+ 
+@@ -174,10 +178,21 @@
+ 		f[0] = (fn6 *)tg->fn;
+ 		for (int v = 1; v < nv; v++)
+ 			f[v] = (fn6 *)variant(tg->fn, vname[v]);
+-		long n = 1;
+-		while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
+-			n *= 2;
+-		n = (long)(n * batch_ns / (batch(f[0], args, n).ns * n) + 0.5);
++		/* The final measurement must take at least batch_ns / 8: a
++		 * preemption in an early doubling step can stop the loop at a
++		 * small n, and one call of ~25 ns can then read 0 ns on the
++		 * M4's 24 MHz clock, giving n = LONG_MAX and a hang. */
++		long n;
++		for (;;) {
++			n = 1;
++			while (batch(f[0], args, n).ns * n < batch_ns / 4 && n < (1L << 30))
++				n *= 2;
++			double t = batch(f[0], args, n).ns * n;
++			if (t >= batch_ns / 8) {
++				n = (long)(n * batch_ns / t + 0.5);
++				break;
++			}
++		}
+ 		if (n < 1)
+ 			n = 1;
+ 		for (long w = 0; w < warm; w++)
+@@ -187,7 +202,13 @@
+ 			for (int k = 0; k < nv; k++) {
+ 				int v = (int)((r + k) % nv);
+ 				struct meas m = batch(f[v], args, n);
+-				printf("%s\t%s\t%ld\t%.4f\t%.4f\n", tg->name, vname[v], r, m.ns, m.ticks);
++				long cpu = -1;
++#ifdef __APPLE__
++				size_t c;
++				if (pthread_cpu_number_np(&c) == 0)
++					cpu = (long)c;
++#endif
++				printf("%s\t%s\t%ld\t%.4f\t%.4f\t%ld\n", tg->name, vname[v], r, m.ns, m.ticks, cpu);
+ 			}
+ 		fprintf(stderr, "%s: %ld calls per batch\n", tg->name, n);
+ 	}
+# CPU clusters (ioreg -p IODeviceTree -n cpus): cpu0:E cpu1:E cpu2:E cpu3:E cpu4:E cpu5:E cpu6:P cpu7:P cpu8:P cpu9:P
+# renaming and link
+boundary/ctl.none.ren.s: 2 exports renamed with __aa
+boundary/ctl.clear-regs.ren.s: 2 exports renamed with __cr
+boundary/ctl.clear-regs-fence.ren.s: 2 exports renamed with __crf
+boundary/ctl.sb.ren.s: 2 exports renamed with __sb
+boundary/ctl.nsh.ren.s: 2 exports renamed with __nsh
+boundary/ctl.ish.ren.s: 2 exports renamed with __ish
+boundary/ctl.isb.ren.s: 2 exports renamed with __isb
+boundary/ctl.dsb.ren.s: 2 exports renamed with __dsb
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L0 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L1 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L2 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L3 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L4 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L5 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L6 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L7 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o bench-ctl-L8 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/ctl.dsb.ren.s boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s
+cc -O2 -I$MEASURE/cost -DBP_CTL -DTARGETS_H="bench-pass-targets.h" -o check-ctl check-outputs.c $MEASURE/residue/probe_aarch64.S boundary/ctl.none.s boundary/ctl.none.ren.s boundary/ctl.clear-regs.ren.s boundary/ctl.clear-regs-fence.ren.s boundary/ctl.sb.ren.s boundary/ctl.nsh.ren.s boundary/ctl.ish.ren.s boundary/ctl.isb.ren.s boundary/ctl.dsb.ren.s
+boundary/secp.none.ren.s: 19 exports renamed with __aa
+boundary/secp.clear-regs.ren.s: 19 exports renamed with __cr
+boundary/secp.clear-regs-fence.ren.s: 19 exports renamed with __crf
+boundary/secp.sb.ren.s: 19 exports renamed with __sb
+boundary/secp.nsh.ren.s: 19 exports renamed with __nsh
+boundary/secp.ish.ren.s: 19 exports renamed with __ish
+boundary/secp.isb.ren.s: 19 exports renamed with __isb
+boundary/secp.dsb.ren.s: 19 exports renamed with __dsb
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L0 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L1 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L2 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L3 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L4 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L5 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L6 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L7 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.isb.ren.s boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o bench-secp-L8 bench-barriers.c $MEASURE/residue/probe_aarch64.S boundary/secp.dsb.ren.s boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s
+cc -O2 -I$MEASURE/residue -DTARGETS_H="targets_secp256k1.h" -o check-secp check-outputs.c $MEASURE/residue/probe_aarch64.S boundary/secp.none.s boundary/secp.none.ren.s boundary/secp.clear-regs.ren.s boundary/secp.clear-regs-fence.ren.s boundary/secp.sb.ren.s boundary/secp.nsh.ren.s boundary/secp.ish.ren.s boundary/secp.isb.ren.s boundary/secp.dsb.ren.s

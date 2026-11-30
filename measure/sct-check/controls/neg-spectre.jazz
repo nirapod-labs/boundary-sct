@@ -1,0 +1,21 @@
+// Negative control for --sct alone: a bounds check, then a load whose
+// result becomes the address of a second load (Spectre v1). Index and
+// memory are public, so jasmin-ct without --sct accepts the program. No
+// speculative-load hardening protects the first result, which a
+// mispredicted bounds check makes transient, so jasmin-ct --sct must
+// reject the second load. pos-spectre.jazz adds the protection.
+#[ct = "public × public × public → public", sct = "transient × transient × transient → public"]
+export fn leak_spectre(reg u64 p, reg u64 q, reg u64 i) -> reg u64 {
+  reg u64 r msf;
+  reg bool b;
+  msf = #init_msf();
+  r = 0;
+  b = i < 16;
+  if b {
+    r = [p + 8 * i];
+    #declassify(r);
+    r = [q + 8 * r];
+    #declassify(r);
+  }
+  return r;
+}

@@ -1,0 +1,607 @@
+# Print Assumptions on Jasmin with patch series 3 (tree bdd54ba817c339d617783b9893375ccf10255470), Apple M4, OCaml 4.14.4, Rocq 9.0.1
+# One Print Assumptions per lemma, in the order of the counts below; rocq compiled the file with the -R and -arg flags of proofs/_CoqProject.
+# Baseline: the same lemmas on the unpatched base 87a265ecc (tree cfd72699bdbfbbbb5fbff8ac1253f2b804afbbae).
+ideal_regsP: 27 axioms
+compile_prog_to_asmP: 27 axioms
+exportcall_cleared_all: 26 axioms
+armv8a_hcrparams: 24 axioms
+armv8a_h_params: 25 axioms
+x86_hcrparams: 26 axioms
+compile_prog_to_asmP subset of ideal_regsP: True; equal: True
+exportcall_cleared_all subset of ideal_regsP: True; equal: False
+armv8a_hcrparams subset of ideal_regsP: True; equal: False
+armv8a_h_params subset of ideal_regsP: True; equal: False
+x86_hcrparams subset of ideal_regsP: False; equal: False
+baseline compile_prog_to_asmP: 27 axioms, equal to ideal_regsP: True
+baseline armv8a_h_params: 25 axioms, equal to armv8a_h_params above: True
+## axioms of ideal_regsP
+  Eqdep.Eq_rect_eq.eq_rect_eq
+  Int63.Uint63Axioms.eqb_correct
+  Int63.Uint63Axioms.eqb_refl
+  PrimInt63.add
+  PrimInt63.compares
+  PrimInt63.eqb
+  PrimInt63.int
+  PrimInt63.land
+  PrimInt63.leb
+  PrimInt63.lor
+  PrimInt63.lsl
+  PrimInt63.lsr
+  PrimInt63.ltb
+  PrimInt63.sub
+  ProofIrrelevance.proof_irrelevance
+  Sint63Axioms.compare_spec
+  Uint63Axioms.add_spec
+  Uint63Axioms.leb_spec
+  Uint63Axioms.lor_spec
+  Uint63Axioms.lsl_spec
+  Uint63Axioms.lsr_spec
+  Uint63Axioms.ltb_spec
+  Uint63Axioms.of_to_Z
+  Uint63Axioms.sub_spec
+  label.decode_encode_label
+  label.decode_label
+  label.encode_label
+## raw rocq output
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+ProofIrrelevance.proof_irrelevance : forall (P : Prop) (p1 p2 : P), p1 = p2
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+label.decode_encode_label :
+  forall pd : wsize.PointerData,
+  label.decode_encode_label_t label.encode_label label.decode_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+ProofIrrelevance.proof_irrelevance : forall (P : Prop) (p1 p2 : P), p1 = p2
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+label.decode_encode_label :
+  forall pd : wsize.PointerData,
+  label.decode_encode_label_t label.encode_label label.decode_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+ProofIrrelevance.proof_irrelevance : forall (P : Prop) (p1 p2 : P), p1 = p2
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+waes.MixColumns : word.word wsize.U128 -> word.word wsize.U128
+waes.InvMixColumns : word.word wsize.U128 -> word.word wsize.U128
+## raw rocq output, baseline
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+ProofIrrelevance.proof_irrelevance : forall (P : Prop) (p1 p2 : P), p1 = p2
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+label.decode_encode_label :
+  forall pd : wsize.PointerData,
+  label.decode_encode_label_t label.encode_label label.decode_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+Uint63Axioms.sub_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.sub x y) =
+  IntDef.Z.modulo (IntDef.Z.sub (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.of_to_Z :
+  forall x : PrimInt63.int, Uint63Axioms.of_Z (Uint63Axioms.to_Z x) = x
+Uint63Axioms.ltb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.ltb x y = true <->
+  IntDef.Z.lt (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+Uint63Axioms.lsr_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsr x p) =
+  IntDef.Z.div (Uint63Axioms.to_Z x)
+    (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+       (Uint63Axioms.to_Z p))
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lsl_spec :
+  forall x p : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.lsl x p) =
+  IntDef.Z.modulo
+    (IntDef.Z.mul (Uint63Axioms.to_Z x)
+       (IntDef.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))
+          (Uint63Axioms.to_Z p)))
+    Uint63Axioms.wB
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.lor_spec :
+  forall x y i : PrimInt63.int,
+  Uint63Axioms.bit (PrimInt63.lor x y) i =
+  (Uint63Axioms.bit x i || Uint63Axioms.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63Axioms.leb_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.leb x y = true <->
+  IntDef.Z.le (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y)
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+Int63.Uint63Axioms.eqb_refl :
+  forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Int63.Uint63Axioms.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+Eqdep.Eq_rect_eq.eq_rect_eq :
+  forall (U : Type) (p : U) (Q : U -> Type) (x : Q p) (h : p = p),
+  x = eq_rect p Q x p h
+label.encode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  label.remote_label -> option (word.word wsize.Uptr)
+label.decode_label :
+  forall pd : wsize.PointerData,
+  list label.remote_label ->
+  word.word wsize.Uptr -> option label.remote_label
+PrimInt63.compares : PrimInt63.int -> PrimInt63.int -> comparison
+Sint63Axioms.compare_spec :
+  forall x y : PrimInt63.int,
+  PrimInt63.compares x y =
+  IntDef.Z.compare (Sint63Axioms.to_Z x) (Sint63Axioms.to_Z y)
+Uint63Axioms.add_spec :
+  forall x y : PrimInt63.int,
+  Uint63Axioms.to_Z (PrimInt63.add x y) =
+  IntDef.Z.modulo (IntDef.Z.add (Uint63Axioms.to_Z x) (Uint63Axioms.to_Z y))
+    Uint63Axioms.wB
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int

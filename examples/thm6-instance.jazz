@@ -1,0 +1,7 @@
+// Export of rocq/InstanceX86.v. s and the result are secret, p is public.
+export fn f(reg u64 s, reg u64 p) -> reg u64 {
+  reg u64 r;
+  r = s;
+  r ^= p;
+  return r;
+}

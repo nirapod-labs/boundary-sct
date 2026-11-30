@@ -1,0 +1,54 @@
+seckey_verify: 3901 calls per batch
+seckey_tweak_add: 2640 calls per batch
+ctl f: 56907 calls per batch
+seckey_verify: 3259 calls per batch
+seckey_tweak_add: 2477 calls per batch
+ctl f: 44281 calls per batch
+seckey_verify: 3264 calls per batch
+seckey_tweak_add: 2957 calls per batch
+ctl f: 37342 calls per batch
+seckey_verify: 2838 calls per batch
+seckey_tweak_add: 2936 calls per batch
+ctl f: 56092 calls per batch
+seckey_verify: 3889 calls per batch
+seckey_tweak_add: 2634 calls per batch
+ctl f: 56014 calls per batch
+seckey_verify: 3712 calls per batch
+seckey_tweak_add: 2713 calls per batch
+ctl f: 33550 calls per batch
+seckey_verify: 2576 calls per batch
+seckey_tweak_add: 2716 calls per batch
+ctl f: 29744 calls per batch
+seckey_verify: 3895 calls per batch
+seckey_tweak_add: 2637 calls per batch
+ctl f: 56822 calls per batch
+seckey_verify: 3889 calls per batch
+seckey_tweak_add: 2671 calls per batch
+ctl f: 26145 calls per batch
+seckey_verify: 3938 calls per batch
+seckey_tweak_add: 2713 calls per batch
+ctl f: 56907 calls per batch
+seckey_verify: 3858 calls per batch
+seckey_tweak_add: 2713 calls per batch
+ctl f: 56173 calls per batch
+seckey_verify: 3945 calls per batch
+seckey_tweak_add: 2713 calls per batch
+ctl f: 56741 calls per batch
+seckey_verify: 4137 calls per batch
+seckey_tweak_add: 2961 calls per batch
+ctl f: 63015 calls per batch
+seckey_verify: 3876 calls per batch
+seckey_tweak_add: 2961 calls per batch
+ctl f: 56254 calls per batch
+seckey_verify: 3882 calls per batch
+seckey_tweak_add: 2671 calls per batch
+ctl f: 56094 calls per batch
+seckey_verify: 3964 calls per batch
+seckey_tweak_add: 2713 calls per batch
+ctl f: 57741 calls per batch
+seckey_verify: 4003 calls per batch
+seckey_tweak_add: 2640 calls per batch
+ctl f: 56014 calls per batch
+seckey_verify: 3895 calls per batch
+seckey_tweak_add: 2961 calls per batch
+ctl f: 56905 calls per batch

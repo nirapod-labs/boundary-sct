@@ -1,0 +1,20 @@
+// Positive control: neg-spectre.jazz with selective speculative-load
+// hardening. jasmin-ct must accept it, with and without --sct.
+#[ct = "public × public × public → public", sct = "transient × transient × transient → public"]
+export fn safe_spectre(reg u64 p, reg u64 q, reg u64 i) -> reg u64 {
+  reg u64 r msf;
+  reg bool b;
+  msf = #init_msf();
+  r = 0;
+  b = i < 16;
+  if b {
+    msf = #update_msf(b, msf);
+    r = [p + 8 * i];
+    #declassify(r);
+    r = #protect(r, msf);
+    r = [q + 8 * r];
+    #declassify(r);
+    r = #protect(r, msf);
+  }
+  return r;
+}

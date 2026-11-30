@@ -1,0 +1,14 @@
+# Clean build of Jasmin with patch series 1 and 2, and the Rocq development against it
+date: 2026-11-27T04:22:47Z
+host: Darwin 27.0.0 arm64; Apple M4; 10 cores
+jasmin: 742b5eaf57a40f54b0d4dcf4a0bf56f76771ab02, tree 3fc8c6d1e73bd3db789d6c0ec9578f1e04619219, status lines 0
+The OCaml toplevel, version 5.3.0
+The Rocq Prover, version 9.0.1
+commands: make clean state (git clean -xdf), then make -j8 build in the Jasmin tree;
+          make -j8 JASMIN=<tree>/proofs in a copy of artifact/rocq
+jasmin: exit 0, 401 s, 228 .vo
+admitted: 0 occurrences of Admitted or admit under proofs/
+jasmin warnings: 2, both SSReflect 'cannot obtain new equations', at compiler/ra_armv8a.v:43 and compiler/ra_x86.v:40
+rocq: exit 0, 316 s, 25 .vo (the machine was also building compilers at the time), for rocq/ as it was on that date
+rocq now: 27 .vo. rocq/verification/build.log is a later build of the current rocq/, whose files match rocq/verification/sources-sha256.txt: make -j6 JASMIN=<jasmin>/proofs model jasmin, exit 0, 48.91 s, 27 .vo. rocq/verification/env.txt gives its date, 2026-11-28, and its Jasmin tree, 4f1373178c9c590aae57a46ab9d8b1effd901cdc
+rocq axioms: Assumptions.v and AssumptionsMulti.v print the same output as artifact/rocq/verification/assumptions.log and assumptions-multi.log, up to whitespace

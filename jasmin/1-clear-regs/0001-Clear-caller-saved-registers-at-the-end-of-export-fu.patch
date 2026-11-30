@@ -1,0 +1,492 @@
+From 111c4c8a0fedf4d21be57407dbbb7f05ecfae5dc Mon Sep 17 00:00:00 2001
+From: "H.M. Yousuf" <hmyousuf@nirapod.org>
+Date: Mon, 23 Nov 2026 21:44:55 +0600
+Subject: [PATCH 01/10] Clear caller-saved registers at the end of export
+ functions
+
+Add a linear pass after stack zeroization. With -clear-regs or
+-clear-regs-fence, every export function ends with code that sets to
+zero the caller-saved registers that hold no result, then sets the flags
+to fixed values. -clear-regs-fence adds a speculation barrier.
+
+On x86-64 the code clears general-purpose registers with xor r32 and
+XMM0-XMM15 with vpxor ymm, then runs cmp r, r and lfence. On ARMv8-A it
+clears X0-X17 with mov #0, then runs cmp x, x and dsb sy; isb. ARM
+Cortex-M and RISC-V reject the options.
+
+it_compiler_proof.v does not build at this commit. The next commit
+proves the pass.
+
+Co-authored-by: Rifat Ahmed <rifatahmed@nirapod.org>
+---
+ compiler/src/compile.ml                 |   1 +
+ compiler/src/glob_options.ml            |  10 ++
+ proofs/_CoqProject                      |   2 +
+ proofs/compiler/arch_params.v           |   4 +
+ proofs/compiler/arm_params.v            |   1 +
+ proofs/compiler/armv8a_params.v         |  52 ++++++++++
+ proofs/compiler/clear_registers.v       | 128 ++++++++++++++++++++++++
+ proofs/compiler/clear_registers_proof.v |   1 +
+ proofs/compiler/compiler.v              |   9 ++
+ proofs/compiler/riscv_params.v          |   1 +
+ proofs/compiler/x86_params.v            |  59 +++++++++++
+ 11 files changed, 268 insertions(+)
+ create mode 100644 proofs/compiler/clear_registers.v
+ create mode 100644 proofs/compiler/clear_registers_proof.v
+
+diff --git a/compiler/src/compile.ml b/compiler/src/compile.ml
+index 81e3577e..2aaa0c33 100644
+--- a/compiler/src/compile.ml
++++ b/compiler/src/compile.ml
+@@ -496,6 +496,7 @@ let compile (type reg regx xreg rflag cond asm_op extra_op)
+       Compiler.spill_to_mmx;
+       Compiler.slh_info;
+       Compiler.stack_zero_info = szs_of_fn;
++      Compiler.clear_registers_info = (fun _ -> !Glob_options.clear_registers);
+       Compiler.dead_vars_ufd;
+       Compiler.dead_vars_sfd;
+       Compiler.pp_sr;
+diff --git a/compiler/src/glob_options.ml b/compiler/src/glob_options.ml
+index a8143ca0..cd8e5185 100644
+--- a/compiler/src/glob_options.ml
++++ b/compiler/src/glob_options.ml
+@@ -70,6 +70,9 @@ let set_stack_zero_strategy s =
+ let stack_zero_size = ref None
+ let set_stack_zero_size s = stack_zero_size := Some (Annot.ws_of_string s)
+ 
++let clear_registers = ref None
++let set_clear_registers crs () = clear_registers := Some crs
++
+ let callee_saved_strategy_options =
+   [ "tight", CSS_Tight; "pessimistic", CSS_Pessimistic; "optimistic", CSS_Optimistic ]
+ 
+@@ -165,6 +168,7 @@ let print_strings = function
+   | Compiler.DeadCode_RegAllocation      -> "rallocd"  , "dead code after register allocation"
+   | Compiler.Linearization               -> "linear"   , "linearization"
+   | Compiler.StackZeroization            -> "stackzero", "stack zeroization"
++  | Compiler.ClearRegisters              -> "clearregs", "register clearing"
+   | Compiler.Tunneling                   -> "tunnel"   , "tunneling"
+   | Compiler.Assembly                    -> "asm"      , "generation of assembly"
+ 
+@@ -227,6 +231,12 @@ let options = [
+     "-stack-zero-size",
+       Arg.Symbol (List.map fst Annot.ws_strings, set_stack_zero_size),
+       " Select stack zeroization size for export functions";
++    "-clear-regs",
++      Arg.Unit (set_clear_registers Clear_registers.CRSregs),
++      " Clear the caller-saved registers that are not results, and set the flags to fixed values, at the end of export functions";
++    "-clear-regs-fence",
++      Arg.Unit (set_clear_registers Clear_registers.CRSregs_fence),
++      " Same as -clear-regs, followed by a speculation barrier";
+     "-pliveness", Arg.Set print_liveness, " Print liveness information during register allocation"
+   ] @  List.map print_option Compiler.compiler_step_list @ List.map stop_after_option Compiler.compiler_step_list
+ 
+diff --git a/proofs/_CoqProject b/proofs/_CoqProject
+index b405a0ef..9ab6587b 100644
+--- a/proofs/_CoqProject
++++ b/proofs/_CoqProject
+@@ -88,6 +88,8 @@ compiler/array_copy.v
+ compiler/array_copy_proof.v
+ compiler/array_init.v
+ compiler/array_init_proof.v
++compiler/clear_registers.v
++compiler/clear_registers_proof.v
+ compiler/compiler_util.v
+ compiler/compiler.v
+ compiler/constant_prop.v
+diff --git a/proofs/compiler/arch_params.v b/proofs/compiler/arch_params.v
+index 50530cfc..75117fc7 100644
+--- a/proofs/compiler/arch_params.v
++++ b/proofs/compiler/arch_params.v
+@@ -5,6 +5,7 @@ Require Import
+   arch_decl
+   arch_extra.
+ Require
++  clear_registers
+   linearization
+   lowering
+   stack_alloc_params
+@@ -68,6 +69,9 @@ Record architecture_params
+     (* Stack zeroization parameters. See stack_zeroization.v *)
+     ap_szp : stack_zeroization.stack_zeroization_params;
+ 
++    (* Register clearing parameters. See clear_registers.v *)
++    ap_crp : clear_registers.clear_registers_params;
++
+     (* ------------------------------------------------------------------------ *)
+     (* Shared across multiple passes. *)
+ 
+diff --git a/proofs/compiler/arm_params.v b/proofs/compiler/arm_params.v
+index 16ac4219..b93279c2 100644
+--- a/proofs/compiler/arm_params.v
++++ b/proofs/compiler/arm_params.v
+@@ -330,6 +330,7 @@ Definition arm_params : architecture_params :=
+     ap_lap := arm_laparams;
+     ap_agp := arm_agparams;
+     ap_szp := arm_szparams;
++    ap_crp := clear_registers.clear_registers_unsupported;
+     ap_shp := arm_shparams;
+     ap_is_move_op := arm_is_move_op;
+   |}.
+diff --git a/proofs/compiler/armv8a_params.v b/proofs/compiler/armv8a_params.v
+index d97bd880..2e6f8993 100644
+--- a/proofs/compiler/armv8a_params.v
++++ b/proofs/compiler/armv8a_params.v
+@@ -12,6 +12,7 @@ Require Import
+   fexpr
+   shift_kind.
+ Require Import
++  clear_registers
+   lea
+   linearization
+   lower_glob_load
+@@ -412,6 +413,56 @@ Definition armv8a_szparams : stack_zeroization_params :=
+     szp_cmd := stack_zeroization_cmd;
+   |}.
+ 
++(* ------------------------------------------------------------------------ *)
++(* Register clearing parameters. *)
++
++(* Caller-saved general-purpose registers R0-R17 under AAPCS64. R18 is not
++   in the model, R19-R29 and SP are callee-saved, and R30 holds the return
++   address. This model has no vector register, so Jasmin code writes none. *)
++Definition armv8a_clear_regs : seq var :=
++  map to_var [:: R0; R1; R2; R3; R4; R5; R6; R7; R8; R9;
++                 R10; R11; R12; R13; R14; R15; R16; R17 ].
++
++Definition armv8a_clear_flags : seq (var * bool) :=
++  [:: (to_var NF, false); (to_var ZF, true); (to_var CF, true);
++      (to_var VF, false) ].
++
++(* [MOV x, #0] reads nothing. *)
++Definition armv8a_clear_reg (x : var) : cexec linstr_r :=
++  if vtype x == aword reg_size then
++    ok (Lopn [:: LLvar (mk_var_i x) ] (Oarmv8a (ARMv8A_op MOV default_opts))
++         [:: Rexpr (fconst reg_size 0) ])
++  else Error (clear_registers.E.error (compiler_util.pp_s "unexpected register type")).
++
++(* Implementation:
++     MOV x, #0 for every register x to clear
++     CMP r, r where r is a cleared register (N=0, Z=1, C=1, V=0)
++     DSB SY; ISB (strategy CRSregs_fence) *)
++Definition armv8a_clear_registers_cmd
++  (crs : clear_registers_strategy) (xs : seq var) : cexec (lcmd * Sv.t) :=
++  if xs is r :: _ then
++    Let cmd := mapM armv8a_clear_reg xs in
++    let ri := Rexpr (Fvar (mk_var_i r)) in
++    let lflags := [seq LLvar (mk_var_i (to_var f)) | f <- rflags ] in
++    let cmp := Lopn lflags (Oarmv8a (ARMv8A_op CMP default_opts)) [:: ri; ri ] in
++    let fence :=
++      if crs is CRSregs_fence then
++        [:: Lopn [::] (Oarmv8a (ARMv8A_op DSB default_opts)) [::]
++          ; Lopn [::] (Oarmv8a (ARMv8A_op ISB default_opts)) [::] ]
++      else [::]
++    in
++    let cmd := map (MkLI dummy_instr_info) (cmd ++ cmp :: fence) in
++    let vars := sv_of_list fst armv8a_clear_flags in
++    ok (cmd, Sv.union (sv_of_list id xs) vars)
++  else Error (clear_registers.E.error (compiler_util.pp_s "no register to clear")).
++
++Definition armv8a_crparams : clear_registers_params :=
++  {|
++    crp_regs := armv8a_clear_regs;
++    crp_flags := armv8a_clear_flags;
++    crp_cmd := armv8a_clear_registers_cmd;
++  |}.
++
+ (* ------------------------------------------------------------------------ *)
+ (* Lowering of the loads from a global. *)
+ 
+@@ -451,6 +502,7 @@ Definition armv8a_params : architecture_params :=
+     ap_lap := armv8a_laparams;
+     ap_agp := armv8a_agparams;
+     ap_szp := armv8a_szparams;
++    ap_crp := armv8a_crparams;
+     ap_shp := armv8a_shparams;
+     ap_is_move_op := armv8a_is_move_op;
+   |}.
+diff --git a/proofs/compiler/clear_registers.v b/proofs/compiler/clear_registers.v
+new file mode 100644
+index 00000000..fe78502e
+--- /dev/null
++++ b/proofs/compiler/clear_registers.v
+@@ -0,0 +1,128 @@
++(* Clear caller-saved registers before returning from export functions. *)
++
++(* This pass appends a command to the end of the linear body of each
++   selected export function, hence after stack zeroization. This command sets
++   every caller-saved register that holds no result to zero, then sets flags
++   to fixed values and, depending on the strategy, ends with a speculation
++   barrier.
++
++   Parameters:
++   - [crp_regs] lists registers to consider. The pass removes callee-saved
++     registers, the stack pointer and result registers.
++   - [crp_flags] lists flags and their values after the command, for the
++     proof.
++   - [crp_cmd : clear_registers_strategy -> seq var -> cexec (lcmd * Sv.t)]
++     gives linear code that clears a given list of registers, and the set of
++     variables that it writes. *)
++
++From mathcomp Require Import ssreflect ssrfun ssrbool seq eqtype.
++
++Require Import
++  expr
++  linear
++  utils.
++Require Import compiler_util linear_util.
++Require Import one_varmap.
++
++Module E.
++
++  Definition pass : string := "clear registers".
++
++  Definition error msg : pp_error_loc :=
++    {|
++      pel_msg := msg;
++      pel_fn := None;
++      pel_fi := None;
++      pel_ii := None;
++      pel_vi := None;
++      pel_pass := Some pass;
++      pel_internal := true;
++    |}.
++
++  Definition not_supported : pp_error_loc :=
++    {|
++      pel_msg := pp_s "register clearing is not supported on this architecture";
++      pel_fn := None;
++      pel_fi := None;
++      pel_ii := None;
++      pel_vi := None;
++      pel_pass := Some pass;
++      pel_internal := false;
++    |}.
++
++End E.
++
++Variant clear_registers_strategy :=
++| CRSregs       (* clear registers and flags *)
++| CRSregs_fence (* same, followed by a speculation barrier *)
++.
++
++(* -------------------------------------------------------------------- *)
++(* Architecture-specific parameters. *)
++Record clear_registers_params {asm_op : Type} {asmop : asmOp asm_op} :=
++  {
++    crp_regs : seq var;
++      (* registers to clear unless callee-saved or results *)
++    crp_flags : seq (var * bool);
++      (* flags and their values after the command *)
++    crp_cmd :
++      clear_registers_strategy ->
++      seq var ->                 (* registers to clear *)
++      cexec (lcmd * Sv.t);
++        (* command and set of written variables *)
++  }.
++
++(* For architectures that do not implement the pass. *)
++Definition clear_registers_unsupported {asm_op : Type} {asmop : asmOp asm_op}
++  : clear_registers_params :=
++  {|
++    crp_regs := [::];
++    crp_flags := [::];
++    crp_cmd := fun _ _ => Error E.not_supported;
++  |}.
++
++Section CLEAR_REGISTERS.
++
++Context
++  {pd: PointerData}
++  {asm_op : Type} {asmop: asmOp asm_op}
++  {ovmi : one_varmap_info}
++  (crparams : clear_registers_params)
++  (crs_of_fn : funname -> option clear_registers_strategy).
++
++(* Registers that must keep their value at the return of [lfd]. *)
++Definition cr_kept (rspn : Ident.ident) (lfd : lfundef) : Sv.t :=
++  Sv.add (vid rspn) (Sv.union callee_saved (sv_of_list v_var lfd.(lfd_res))).
++
++Definition cleared_regs (rspn : Ident.ident) (lfd : lfundef) : seq var :=
++  [seq x <- crp_regs crparams | ~~ Sv.mem x (cr_kept rspn lfd) ].
++
++Definition clear_registers_lfd_body rspn lfd crs : cexec lfundef :=
++  Let: (cmd, vars) := crp_cmd crparams crs (cleared_regs rspn lfd) in
++  Let _ :=
++    assert (disjoint vars (cr_kept rspn lfd))
++           (E.error
++             (pp_box
++               [:: pp_s "The register clearing code modified registers that";
++                   pp_s "should be unchanged per the calling conventions"]))
++  in
++  ok (map_lfundef (fun c => c ++ cmd) lfd).
++
++Definition clear_registers_lfd rspn fn (lfd : lfundef) : cexec lfundef :=
++  if crs_of_fn fn is Some crs then
++    if lfd_export lfd then clear_registers_lfd_body rspn lfd crs
++    else ok lfd
++  else ok lfd.
++
++Definition clear_registers_lprog (lp : lprog) : cexec lprog :=
++  Let lp_funs := map_cflprog_name (clear_registers_lfd lp.(lp_rsp)) lp.(lp_funcs) in
++  ok
++    {|
++      lp_rip := lp_rip lp;
++      lp_rsp := lp_rsp lp;
++      lp_globs := lp_globs lp;
++      lp_glob_names := lp_glob_names lp;
++      lp_funcs := lp_funs;
++    |}.
++
++End CLEAR_REGISTERS.
+diff --git a/proofs/compiler/clear_registers_proof.v b/proofs/compiler/clear_registers_proof.v
+new file mode 100644
+index 00000000..cb718ac5
+--- /dev/null
++++ b/proofs/compiler/clear_registers_proof.v
+@@ -0,0 +1 @@
++Require Export clear_registers.
+diff --git a/proofs/compiler/compiler.v b/proofs/compiler/compiler.v
+index ef83aaae..563d40d2 100644
+--- a/proofs/compiler/compiler.v
++++ b/proofs/compiler/compiler.v
+@@ -19,6 +19,7 @@ Require Import
+   array_copy
+   array_expansion
+   array_init
++  clear_registers
+   constant_prop
+   dead_calls
+   lower_spill
+@@ -122,6 +123,7 @@ Variant compiler_step :=
+   | DeadCode_RegAllocation      : compiler_step
+   | Linearization               : compiler_step
+   | StackZeroization            : compiler_step
++  | ClearRegisters              : compiler_step
+   | Tunneling                   : compiler_step
+   | Assembly                    : compiler_step.
+ 
+@@ -160,6 +162,7 @@ Definition compiler_step_list := [::
+   ; DeadCode_RegAllocation
+   ; Linearization
+   ; StackZeroization
++  ; ClearRegisters
+   ; Tunneling
+   ; Assembly
+ ].
+@@ -201,6 +204,7 @@ Record compiler_params
+   spill_to_mmx     : var -> bool;
+   slh_info         : _uprog → funname → seq slh_t * seq slh_t;
+   stack_zero_info  : funname -> option (stack_zero_strategy * option wsize);
++  clear_registers_info : funname -> option clear_registers_strategy;
+   dead_vars_ufd    : _ufun_decl -> instr_info -> Sv.t;
+     (* This analyzes a function body and associates to each instruction,
+        identified by its instr_info, the set of variables that become dead after
+@@ -497,6 +501,11 @@ Definition compiler_back_end entries (pd: sprog) :=
+   in
+   Let pl := stack_zeroization_lprog aparams.(ap_szp) szs_of_fn pl in
+   let pl := cparams.(print_linear) StackZeroization pl in
++  (* register clearing                 *)
++  Let pl :=
++    clear_registers_lprog aparams.(ap_crp) cparams.(clear_registers_info) pl
++  in
++  let pl := cparams.(print_linear) ClearRegisters pl in
+   (* tunneling                         *)
+   Let pl := tunnel_program pl in
+   let pl := cparams.(print_linear) Tunneling pl in
+diff --git a/proofs/compiler/riscv_params.v b/proofs/compiler/riscv_params.v
+index 7375fa75..07d8ca2e 100644
+--- a/proofs/compiler/riscv_params.v
++++ b/proofs/compiler/riscv_params.v
+@@ -271,6 +271,7 @@ Definition riscv_params : architecture_params :=
+     ap_agp := riscv_agparams;
+     ap_lap := riscv_laparams;
+     ap_szp := riscv_szparams;
++    ap_crp := clear_registers.clear_registers_unsupported;
+     ap_shp := riscv_shparams;
+     ap_is_move_op := riscv_is_move_op;
+   |}.
+diff --git a/proofs/compiler/x86_params.v b/proofs/compiler/x86_params.v
+index d2f45764..c905107c 100644
+--- a/proofs/compiler/x86_params.v
++++ b/proofs/compiler/x86_params.v
+@@ -7,6 +7,7 @@ Require Import
+   expr
+   fexpr.
+ Require Import
++  clear_registers
+   linearization
+   lowering
+   stack_alloc_params
+@@ -283,6 +284,63 @@ Definition x86_szparams : stack_zeroization_params :=
+     szp_cmd := x86_stack_zero_cmd;
+   |}.
+ 
++(* ------------------------------------------------------------------------ *)
++(* Register clearing parameters. *)
++
++(* Every general-purpose register except RSP, and every XMM register. All
++   are caller-saved under System V. The pass removes results and registers
++   that the calling convention marks callee-saved: RBX, RBP, R12-R15 and,
++   under Windows, RDI, RSI, XMM6-XMM15. MMX registers are not cleared, since
++   writing them switches the x87 unit to MMX mode. *)
++Definition x86_clear_regs : seq var :=
++  map to_var [:: RAX; RCX; RDX; RBX; RBP; RSI; RDI;
++                 R8; R9; R10; R11; R12; R13; R14; R15 ]
++  ++ map to_var xmm_registers.
++
++Definition x86_clear_flags : seq (var * bool) :=
++  [:: (to_var OF, false); (to_var CF, false); (to_var SF, false);
++      (to_var PF, true); (to_var ZF, true) ].
++
++Definition x86_clear_lflags : seq lexpr :=
++  map (fun f => LLvar (mk_var_i (to_var f))) [:: OF; CF; SF; PF; ZF ].
++
++(* [x = #set0()], as [xor r32, r32] or [vpxor ymm, ymm, ymm], reads nothing.
++   Its 256-bit form clears the whole YMM register. *)
++Definition x86_clear_reg (x : var) : cexec linstr_r :=
++  let xi := LLvar (mk_var_i x) in
++  if vtype x == aword U64 then
++    ok (Lopn (x86_clear_lflags ++ [:: xi ]) (Oasm (ExtOp (Oset0 U64))) [::])
++  else if vtype x == aword U256 then
++    ok (Lopn [:: xi ] (Oasm (ExtOp (Oset0 U256))) [::])
++  else Error (clear_registers.E.error (compiler_util.pp_s "unexpected register type")).
++
++(* Implementation:
++     x = #set0() for every register x to clear
++     ?{flags} = #CMP(r, r) where r is a cleared general-purpose register
++     LFENCE (strategy CRSregs_fence)
++   The comparison sets OF, CF, SF, PF, ZF and AF, which the model omits, to
++   fixed values. After [xor] alone, AF is architecturally undefined. *)
++Definition x86_clear_registers_cmd
++  (crs : clear_registers_strategy) (xs : seq var) : cexec (lcmd * Sv.t) :=
++  if [seq x <- xs | vtype x == aword U64 ] is r :: _ then
++    Let cmd := mapM x86_clear_reg xs in
++    let ri := Rexpr (Fvar (mk_var_i r)) in
++    let cmp := Lopn x86_clear_lflags (Ox86 (CMP U64)) [:: ri; ri ] in
++    let fence :=
++      if crs is CRSregs_fence then [:: Lopn [::] (Ox86 LFENCE) [::] ] else [::]
++    in
++    let cmd := map (MkLI dummy_instr_info) (cmd ++ cmp :: fence) in
++    let vars := sv_of_list fst x86_clear_flags in
++    ok (cmd, Sv.union (sv_of_list id xs) vars)
++  else Error (clear_registers.E.error (compiler_util.pp_s "no general-purpose register to clear")).
++
++Definition x86_crparams : clear_registers_params :=
++  {|
++    crp_regs := x86_clear_regs;
++    crp_flags := x86_clear_flags;
++    crp_cmd := x86_clear_registers_cmd;
++  |}.
++
+ (* ------------------------------------------------------------------------ *)
+ (* Shared parameters. *)
+ 
+@@ -306,6 +364,7 @@ Definition x86_params : architecture_params :=
+     ap_lap := {| lap_lower_address := fun _ p => ok p |};
+     ap_agp := x86_agparams;
+     ap_szp := x86_szparams;
++    ap_crp := x86_crparams;
+     ap_shp := x86_shparams;
+     ap_is_move_op := x86_is_move_op;
+   |}.

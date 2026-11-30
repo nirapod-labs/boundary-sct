@@ -1,0 +1,5 @@
+check-boundary: squeeze_m_updstate PASS (depth 2, cap 8)
+check-boundary: absorb_m_updstate PASS (depth 2, cap 8)
+check-boundary: finish_updstate PASS (depth 2, cap 8)
+check-boundary: init_updstate PASS (depth 1, cap 8)
+check-boundary: ststatus_updstate PASS (depth 1, cap 8)

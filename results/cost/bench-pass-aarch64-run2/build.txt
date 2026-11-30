@@ -1,0 +1,23 @@
+# generation
+simd: jasminc-simd-86b0464f7 sha256 888123164becb4825889fda8356d33f9e0f7731d697cd401e700634a591f8b3f
+simd secp: built
+simd sha2: built
+simd ctl: built
+check: jasminc-check-770dacd2f sha256 ee7dc22f993bc4a00faff7bcf72f32b0f73278b017873a54439371cac36d231c
+check secp: built
+check ctl: built
+3ad711d4a0ec393f837c33465388b8c6d11955867305757138c13039e6988dbc  check/ctl.clear-regs-fence.s
+1dd327054b1d324f4f4d376ada41594cb8491307acfaf37e356cc99bac7da897  check/ctl.clear-regs.s
+b76cbf10fa33a0aa2302638cb258431b03e87383d6772cf13dede443604d3678  check/ctl.none.s
+4edc55d1c8516775555c78da28f74b60230e3f277509f86049996f5062cd99ea  check/secp.clear-regs-fence.s
+75ff41f5007e33cd6a95e06b8c7cb9c6c6fd80e23a48692c96fccceaf7dc16f0  check/secp.clear-regs.s
+d1a2025b878288a59082c6e21d5cdf2c4c4f83ccb9a79e4c797ae62eceda7ae8  check/secp.none.s
+35357433fdf21cbce23d13d4c5a2294455e3922ec5daba14ac2fdf6896c54e53  simd/ctl.clear-regs-fence.s
+a7c19cf23269e19d7a42e3c273523ec8107cda95eeb9e59ff04b9ee8ce42792f  simd/ctl.clear-regs.s
+d0328b458bca6e89544313c589d6a3067b02bbc9baf4c31b3913e18cde16f018  simd/ctl.none.s
+f01aeed5dcae56b8feb56805be6a7cbf19601cb48c22159902c5a7f0be926c03  simd/secp.clear-regs-fence.s
+399ffe124aba06c3f94b185696037629e61940728888e079fea94cf18a8e08ce  simd/secp.clear-regs.s
+7e1be78219f030553dc120f9b0e9dc788d1cf9bc6522cdb9e6e396aae51448d2  simd/secp.none.s
+510236dcd2ca0955d7e89f142e67661b83fe0a451a40d966733062bf3c8f0f2f  simd/sha2.clear-regs-fence.s
+295621e3b3d073cbc21dca586c3eb0a391fbfd79d94fcd59ff478444aedb4c71  simd/sha2.clear-regs.s
+318d986563e0c7857a44c344825563036c8d3e5d53ac03d5950dd51a05f497eb  simd/sha2.none.s

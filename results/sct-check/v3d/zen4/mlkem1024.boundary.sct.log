@@ -1,0 +1,3944 @@
+/* Security types:
+nomodmsf __shuffle8 : #poly = { n = ?9, s = ?8} *
+                                         #poly = { n = ?11, s = ?10} ->
+                   #poly = { n = ?5, s = ?4} * #poly = { n = ?7, s = ?6}
+                   output corruption: #public
+ constraints:
+?11 <= ?7 ?5, ?10 <= ?6 ?4, ?9 <= ?7 ?5, ?8 <= ?6 ?4, 
+
+nomodmsf __shuffle4 : #poly = { n = ?27, s = ?26} *
+                      #poly = { n = ?29, s = ?28} ->
+#poly = { n = ?23, s = ?22} * #poly = { n = ?25, s = ?24}
+output corruption: #public
+ constraints:
+?29 <= ?25 ?23, ?28 <= ?24 ?22, ?27 <= ?25 ?23, ?26 <= ?24 ?22, 
+
+nomodmsf __shuffle2 : #poly = { n = ?41, s = ?40} *
+                      #poly = { n = ?43, s = ?42} ->
+#poly = { n = ?37, s = ?36} * #poly = { n = ?39, s = ?38}
+output corruption: #public
+ constraints:
+?43 <= ?39 ?37, ?42 <= ?38 ?36, ?41 <= ?39 ?37, ?40 <= ?38 ?36, 
+
+nomodmsf __shuffle1 : #poly = { n = ?65, s = ?64} *
+                      #poly = { n = ?67, s = ?66} ->
+#poly = { n = ?61, s = ?60} * #poly = { n = ?63, s = ?62}
+output corruption: #public
+ constraints:
+?67 <= ?63 ?61, ?66 <= ?62 ?60, ?65 <= ?63 ?61, ?64 <= ?62 ?60, 
+
+nomodmsf __nttunpack128 : #poly = { n = ?103, s = ?102} *
+                          #poly = { n = ?105, s = ?104} *
+                          #poly = { n = ?107, s = ?106} *
+                          #poly = { n = ?109, s = ?108} *
+                          #poly = { n = ?111, s = ?110} *
+                          #poly = { n = ?113, s = ?112} *
+                          #poly = { n = ?115, s = ?114} *
+                          #poly = { n = ?117, s = ?116} ->
+#poly = { n = ?87, s = ?86} * #poly = { n = ?89, s = ?88} *
+#poly = { n = ?91, s = ?90} * #poly = { n = ?93, s = ?92} *
+#poly = { n = ?95, s = ?94} * #poly = { n = ?97, s = ?96} *
+#poly = { n = ?99, s = ?98} * #poly = { n = ?101, s = ?100}
+output corruption: #public
+ constraints:
+?117 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?116 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?115 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?114 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?113 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?112 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?111 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?110 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?109 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?108 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?107 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?106 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?105 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?104 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96,
+?103 <= ?95 ?93 ?91 ?89 ?87 ?101 ?99 ?97,
+?102 <= ?94 ?92 ?90 ?88 ?86 ?100 ?98 ?96, 
+
+nomodmsf _nttunpack : #[ptr = public, val = { n = ?509, s = secret}] ->
+#[ptr = public, val = { n = ?509, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __csubq : #poly = { n = ?957, s = ?956} *
+                   #poly = { n = ?957, s = ?956} ->
+#poly = { n = ?957, s = ?956}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __red16x : #poly = { n = ?975, s = ?974} *
+                    #poly = { n = ?975, s = ?974} *
+                    #poly = { n = ?975, s = ?974} ->
+#poly = { n = ?975, s = ?974}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __fqmulprecomp16x : #poly = { n = ?995, s = ?994} *
+                             #poly = { n = ?995, s = ?994} *
+                             #poly = { n = ?995, s = ?994} *
+                             #poly = { n = ?995, s = ?994} ->
+#poly = { n = ?995, s = ?994}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __fqmulx16 : #poly = { n = ?1015, s = ?1014} *
+                      #poly = { n = ?1015, s = ?1014} *
+                      #poly = { n = ?1015, s = ?1014} *
+                      #poly = { n = ?1015, s = ?1014} ->
+#poly = { n = ?1015, s = ?1014}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __HAS_FEATURE : #public * #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+modmsf __SHLQ : #poly = { n = ?1049, s = ?1048} * #public ->
+#poly = { n = ?1049, s = ?1048}
+output corruption: #public
+ constraints:
+
+
+modmsf __SHLDQ : #poly = { n = ?1065, s = ?1064} * #public ->
+#poly = { n = ?1065, s = ?1064}
+output corruption: #public
+ constraints:
+
+
+modmsf __SHLQ_256 : #poly = { n = ?1079, s = ?1078} * #public ->
+#poly = { n = ?1079, s = ?1078}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __KECCAK_F : #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+nomodmsf __KECCAK_Fx4 : #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+nomodmsf keccakf1600_index : #public * #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+modmsf keccakf1600_rho_offsets : #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+modmsf keccakf1600_rhotates : #public * #public ->
+#public
+output corruption: #public
+ constraints:
+
+
+modmsf __andn_u64_ref : #poly = { n = ?1169, s = ?1168} *
+                        #poly = { n = ?1169, s = ?1168} ->
+#poly = { n = ?1169, s = ?1168}
+output corruption: #public
+ constraints:
+
+
+modmsf __rol_u64_ref : #poly = { n = ?1195, s = ?1194} * #public ->
+#poly = { n = ?1195, s = ?1194}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __theta_sum_ref : #[ptr = public, val = secret] ->
+#secret
+output corruption: #public
+ constraints:
+
+
+modmsf __theta_rol_ref : #secret ->
+#secret
+output corruption: #public
+ constraints:
+
+
+modmsf __rol_sum_ref : #[ptr = public, val = secret] * #secret * #public ->
+#secret
+output corruption: #public
+ constraints:
+
+
+modmsf __set_row_ref : #[ptr = public, val = { n = ?1401, s = ?1400}] *
+                       #poly = { n = ?1401, s = ?1404} * #public ->
+#[ptr = public, val = { n = ?1401, s = ?1400}]
+output corruption: #poly = { n = public, s = ?1404}
+ constraints:
+?1404 <= ?1400, 
+
+modmsf _pround_ref : #[ptr = public, val = secret] *
+                     #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __keccakf1600_ref : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_ref : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_ref_ : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __pround_basic_inlined : #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __not_lane_basic : #[ptr = public, val = { n = ?2324, s = secret}] *
+                            #public ->
+#[ptr = public, val = { n = ?2324, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __complement_lanes_basic : #[ptr = public, val = { n = ?2348, s = secret}] ->
+#[ptr = public, val = { n = ?2348, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __keccakf1600_basic : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_basic : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_basic_ : #[ptr = public, val = secret] ->
+#[ptr = public, val = transient]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf keccakf1600_opt_loop_body : #public *
+                                     #poly = { n = ?2540, s = secret} *
+                                     #poly = { n = ?2542, s = secret} *
+                                     #poly = { n = ?2544, s = secret} *
+                                     #poly = { n = ?2546, s = secret} *
+                                     #poly = { n = ?2548, s = secret} *
+                                     #poly = { n = ?2550, s = secret} *
+                                     #poly = { n = ?2552, s = secret} *
+                                     #poly = { n = ?2554, s = secret} *
+                                     #poly = { n = ?2556, s = secret} *
+                                     #[ptr = public, val = { n = ?2558, s = secret}] *
+                                     #poly = { n = ?2562, s = secret} ->
+#public * #poly = { n = ?2514, s = secret} *
+#poly = { n = ?2516, s = secret} * #poly = { n = ?2518, s = secret} *
+#poly = { n = ?2520, s = secret} * #poly = { n = ?2522, s = secret} *
+#poly = { n = ?2524, s = secret} * #poly = { n = ?2526, s = secret} *
+#poly = { n = ?2528, s = secret} * #poly = { n = ?2530, s = secret} *
+#[ptr = public, val = { n = ?2532, s = secret}] *
+#poly = { n = ?2536, s = secret}
+output corruption: #public
+ constraints:
+?2558 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2556 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2554 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2552 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2550 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2548 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2546 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2544 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2542 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2540 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528,
+?2562 <= ?2526 ?2524 ?2522 ?2520 ?2518 ?2516 ?2514 ?2536 ?2532 ?2530 ?2528, 
+
+nomodmsf read_regs_opt : #[ptr = public, val = { n = ?3560, s = ?3559}] ->
+#poly = { n = ?3560, s = ?3559} * #poly = { n = ?3560, s = ?3559} *
+#poly = { n = ?3560, s = ?3559} * #poly = { n = ?3560, s = ?3559} *
+#poly = { n = ?3560, s = ?3559} * #poly = { n = ?3560, s = ?3559} *
+#poly = { n = ?3560, s = ?3559} * #poly = { n = ?3560, s = ?3559} *
+#poly = { n = ?3560, s = ?3559}
+output corruption: #public
+ constraints:
+
+
+nomodmsf store_regs_opt : #[ptr = public, val = { n = ?3588, s = ?3587}] *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} *
+                          #poly = { n = ?3588, s = ?3587} ->
+#[ptr = public, val = { n = ?3588, s = ?3587}]
+output corruption: #public
+ constraints:
+
+
+modmsf __keccakf1600_opt : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+modmsf _keccakf1600_opt : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __keccakf1600_pround_avx2 : #poly = { n = ?3768, s = ?3767} ->
+#poly = { n = ?3768, s = ?3767}
+output corruption: #public
+ constraints:
+
+
+modmsf __keccakf1600_avx2 : #poly = { n = ?4352, s = secret} ->
+#poly = { n = ?4352, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf _keccakf1600_avx2 : #poly = { n = ?4400, s = secret} ->
+#poly = { n = ?4400, s = secret}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __stavx2_pack : #[ptr = public, val = secret] ->
+#secret
+output corruption: #public
+ constraints:
+
+
+nomodmsf __stavx2_unpack : #[ptr = public, val = { n = ?4545, s = ?4540}] *
+                           #poly = { n = ?4545, s = ?4544} ->
+#[ptr = public, val = { n = ?4545, s = ?4540}]
+output corruption: #poly = { n = public, s = ?4544}
+ constraints:
+?4544 <= ?4540, 
+
+modmsf _keccakf1600_st25_avx2 : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600 : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_ : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __state_init : #[ptr = public, val = { n = ?4795, s = ?4794}] ->
+#[ptr = public, val = { n = ?4795, s = ?4794}]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __addratebit : #[ptr = public, val = { n = ?4865, s = secret}] *
+                        #public ->
+#[ptr = public, val = { n = ?4865, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __m_ilen_read_upto8_at : #public * #public * #public * #public *
+                                #public ->
+#public * #public * #public * #public * #secret
+output corruption: #public
+ constraints:
+
+
+modmsf __m_ilen_read_upto16_at : #public * #public * #public * #public *
+                                 #public ->
+#public * #public * #public * #public * #secret
+output corruption: #public
+ constraints:
+
+
+modmsf __m_ilen_read_upto32_at : #public * #public * #public * #public *
+                                 #public ->
+#public * #public * #public * #public * #secret
+output corruption: #public
+ constraints:
+
+
+modmsf __m_ilen_read_bcast_upto8_at : #public * #public * #public * #public *
+                                      #public ->
+#public * #public * #public * #public * #secret
+output corruption: #public
+ constraints:
+
+
+modmsf __m_ilen_write_upto8 : #public * #public *
+                              #poly = { n = secret, s = ?5524} ->
+#public * #public
+output corruption: #poly = { n = public, s = ?5524}
+ constraints:
+
+
+modmsf __m_ilen_write_upto16 : #public * #public *
+                               #poly = { n = secret, s = ?5620} ->
+#public * #public
+output corruption: #poly = { n = public, s = ?5620}
+ constraints:
+
+
+modmsf __m_ilen_write_upto32 : #public * #public *
+                               #poly = { n = secret, s = ?5683} ->
+#public * #public
+output corruption: #poly = { n = public, s = ?5683}
+ constraints:
+
+
+modmsf __m_rlen_read_upto8 : #public * #public ->
+#public * #secret
+output corruption: #public
+ constraints:
+
+
+modmsf __m_rlen_write_upto8 : #public * #poly = { n = secret, s = ?5854} *
+                              #public ->
+#public
+output corruption: #poly = { n = public, s = ?5854}
+ constraints:
+
+
+modmsf __u64_to_u256 : #poly = { n = ?5959, s = ?5958} * #public ->
+#poly = { n = ?5959, s = ?5958}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __state_init_avx2 :  ->
+#secret
+output corruption: #public
+ constraints:
+
+
+nomodmsf __perm_reg3456_avx2 : #poly = { n = ?6011, s = ?6010} *
+                               #poly = { n = ?6013, s = ?6012} *
+                               #poly = { n = ?6015, s = ?6014} *
+                               #poly = { n = ?6017, s = ?6016} ->
+#poly = { n = ?6003, s = ?6002} * #poly = { n = ?6005, s = ?6004} *
+#poly = { n = ?6007, s = ?6006} * #poly = { n = ?6009, s = ?6008}
+output corruption: #public
+ constraints:
+?6015 <= ?6009 ?6007 ?6005 ?6003, ?6014 <= ?6008 ?6006 ?6004 ?6002,
+?6013 <= ?6009 ?6007 ?6005 ?6003, ?6012 <= ?6008 ?6006 ?6004 ?6002,
+?6011 <= ?6009 ?6007 ?6005 ?6003, ?6010 <= ?6008 ?6006 ?6004 ?6002,
+?6017 <= ?6009 ?6007 ?6005 ?6003, ?6016 <= ?6008 ?6006 ?6004 ?6002, 
+
+nomodmsf __unperm_reg3456_avx2 : #poly = { n = ?6061, s = ?6060} *
+                                 #poly = { n = ?6063, s = ?6062} *
+                                 #poly = { n = ?6065, s = ?6064} *
+                                 #poly = { n = ?6067, s = ?6066} ->
+#poly = { n = ?6053, s = ?6052} * #poly = { n = ?6055, s = ?6054} *
+#poly = { n = ?6057, s = ?6056} * #poly = { n = ?6059, s = ?6058}
+output corruption: #public
+ constraints:
+?6067 <= ?6059 ?6057 ?6055 ?6053, ?6066 <= ?6058 ?6056 ?6054 ?6052,
+?6065 <= ?6059 ?6057 ?6055 ?6053, ?6064 <= ?6058 ?6056 ?6054 ?6052,
+?6063 <= ?6059 ?6057 ?6055 ?6053, ?6062 <= ?6058 ?6056 ?6054 ?6052,
+?6061 <= ?6059 ?6057 ?6055 ?6053, ?6060 <= ?6058 ?6056 ?6054 ?6052, 
+
+nomodmsf __addstate_r3456_avx2 : #poly = { n = ?6113, s = ?6112} *
+                                 #poly = { n = ?6113, s = ?6112} *
+                                 #poly = { n = ?6113, s = ?6112} *
+                                 #poly = { n = ?6113, s = ?6112} *
+                                 #poly = { n = ?6113, s = ?6112} ->
+#poly = { n = ?6113, s = ?6112}
+output corruption: #public
+ constraints:
+
+
+modmsf __stavx2_pos_avx2 : #public ->
+#public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf __addratebit_avx2 : #poly = { n = ?6217, s = ?6216} * #public ->
+#poly = { n = ?6217, s = ?6216}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __u256x4_4u64x4 : #poly = { n = ?6277, s = ?6276} *
+                           #poly = { n = ?6279, s = ?6278} *
+                           #poly = { n = ?6281, s = ?6280} *
+                           #poly = { n = ?6283, s = ?6282} ->
+#poly = { n = ?6269, s = ?6268} * #poly = { n = ?6271, s = ?6270} *
+#poly = { n = ?6273, s = ?6272} * #poly = { n = ?6275, s = ?6274}
+output corruption: #public
+ constraints:
+?6283 <= ?6271 ?6269 ?6275 ?6273, ?6282 <= ?6270 ?6268 ?6274 ?6272,
+?6281 <= ?6271 ?6269 ?6275 ?6273, ?6280 <= ?6270 ?6268 ?6274 ?6272,
+?6279 <= ?6271 ?6269 ?6275 ?6273, ?6278 <= ?6270 ?6268 ?6274 ?6272,
+?6277 <= ?6271 ?6269 ?6275 ?6273, ?6276 <= ?6270 ?6268 ?6274 ?6272, 
+
+nomodmsf __st4x_pack : #[ptr = public, val = { n = ?6315, s = secret}] *
+                       #[ptr = public, val = { n = ?6315, s = secret}] *
+                       #[ptr = public, val = { n = ?6315, s = secret}] *
+                       #[ptr = public, val = { n = ?6315, s = secret}] *
+                       #[ptr = public, val = { n = ?6315, s = secret}] ->
+#[ptr = public, val = { n = ?6315, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __4u64x4_u256x4 : #poly = { n = ?6619, s = ?6618} *
+                           #poly = { n = ?6621, s = ?6620} *
+                           #poly = { n = ?6623, s = ?6622} *
+                           #poly = { n = ?6625, s = ?6624} ->
+#poly = { n = ?6611, s = ?6610} * #poly = { n = ?6613, s = ?6612} *
+#poly = { n = ?6615, s = ?6614} * #poly = { n = ?6617, s = ?6616}
+output corruption: #public
+ constraints:
+?6623 <= ?6617 ?6615 ?6613 ?6611, ?6622 <= ?6616 ?6614 ?6612 ?6610,
+?6621 <= ?6617 ?6615 ?6613 ?6611, ?6620 <= ?6616 ?6614 ?6612 ?6610,
+?6619 <= ?6617 ?6615 ?6613 ?6611, ?6618 <= ?6616 ?6614 ?6612 ?6610,
+?6625 <= ?6617 ?6615 ?6613 ?6611, ?6624 <= ?6616 ?6614 ?6612 ?6610, 
+
+nomodmsf __st4x_unpack : #[ptr = public, val = { n = ?6669, s = secret}] *
+                         #[ptr = public, val = { n = ?6673, s = secret}] *
+                         #[ptr = public, val = { n = ?6677, s = secret}] *
+                         #[ptr = public, val = { n = ?6681, s = secret}] *
+                         #[ptr = public, val = { n = ?6685, s = secret}] ->
+#[ptr = public, val = { n = ?6669, s = secret}] *
+#[ptr = public, val = { n = ?6673, s = secret}] *
+#[ptr = public, val = { n = ?6677, s = secret}] *
+#[ptr = public, val = { n = ?6681, s = secret}]
+output corruption: #transient
+ constraints:
+?6685 <= ?6681 ?6677 ?6673 ?6669, 
+
+nomodmsf _keccakf1600_4x_pround_ref : #[ptr = public, val = secret] *
+                                      #[ptr = public, val = secret] *
+                                      #secret * #secret ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+modmsf __keccakf1600_avx2x4_ref : #[ptr = public, val = { n = ?8359, s = ?8358}] ->
+#[ptr = public, val = { n = ?8359, s = ?8358}]
+output corruption: #public
+ constraints:
+
+
+modmsf _keccakf1600_avx2x4_ref : #[ptr = public, val = { n = ?8477, s = ?8476}] ->
+#[ptr = public, val = { n = ?8477, s = ?8476}]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __rol_4u64_rho56 : #poly = { n = ?8491, s = ?8490} ->
+#poly = { n = ?8491, s = ?8490}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __rol_4u64_rho8 : #poly = { n = ?8501, s = ?8500} ->
+#poly = { n = ?8501, s = ?8500}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __rol_4u64 : #poly = { n = ?8511, s = ?8510} * #public ->
+#poly = { n = ?8511, s = ?8510}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __prepare_theta : #[ptr = public, val = { n = ?8537, s = ?8536}] ->
+#poly = { n = ?8537, s = ?8536} * #poly = { n = ?8537, s = ?8536} *
+#poly = { n = ?8537, s = ?8536} * #poly = { n = ?8537, s = ?8536} *
+#poly = { n = ?8537, s = ?8536}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __first : #poly = { n = ?8643, s = ?8642} *
+                   #poly = { n = ?8645, s = ?8644} *
+                   #poly = { n = ?8647, s = ?8646} *
+                   #poly = { n = ?8649, s = ?8648} *
+                   #poly = { n = ?8651, s = ?8650} ->
+#poly = { n = ?8633, s = ?8632} * #poly = { n = ?8635, s = ?8634} *
+#poly = { n = ?8637, s = ?8636} * #poly = { n = ?8639, s = ?8638} *
+#poly = { n = ?8641, s = ?8640}
+output corruption: #public
+ constraints:
+?8651 <= ?8639 ?8633, ?8650 <= ?8638 ?8632, ?8649 <= ?8637 ?8641,
+?8648 <= ?8636 ?8640, ?8647 <= ?8639 ?8635, ?8646 <= ?8638 ?8634,
+?8645 <= ?8637 ?8633, ?8644 <= ?8636 ?8632, ?8643 <= ?8635 ?8641,
+?8642 <= ?8634 ?8640, 
+
+nomodmsf __second_even : #[ptr = public, val = { n = ?8755, s = ?8754}] *
+                         #[ptr = public, val = { n = ?8759, s = ?8758}] *
+                         #poly = { n = ?8763, s = ?8762} * #secret *
+                         #secret * #secret * #secret * #secret *
+                         #poly = { n = ?8775, s = ?8774} *
+                         #poly = { n = ?8777, s = ?8776} *
+                         #poly = { n = ?8779, s = ?8778} *
+                         #poly = { n = ?8781, s = ?8780} *
+                         #poly = { n = ?8783, s = ?8782} ->
+#[ptr = public, val = { n = ?8737, s = ?8736}] *
+#[ptr = public, val = { n = ?8759, s = ?8758}] *
+#poly = { n = ?8745, s = ?8744} * #poly = { n = ?8747, s = ?8746} *
+#poly = { n = ?8749, s = ?8748} * #poly = { n = ?8751, s = ?8750} *
+#poly = { n = ?8753, s = ?8752}
+output corruption: #public
+ constraints:
+?8763 <= ?8759 ?8745, ?8762 <= ?8758 ?8744,
+?8755 <= ?8759 ?8753 ?8751 ?8749 ?8747 ?8745 ?8737,
+?8754 <= ?8758 ?8752 ?8750 ?8748 ?8746 ?8744 ?8736,
+?8783 <= ?8759 ?8753 ?8751 ?8749 ?8737,
+?8782 <= ?8758 ?8752 ?8750 ?8748 ?8736,
+?8781 <= ?8759 ?8753 ?8751 ?8749 ?8747 ?8737,
+?8780 <= ?8758 ?8752 ?8750 ?8748 ?8746 ?8736,
+?8779 <= ?8759 ?8753 ?8751 ?8749 ?8747 ?8745 ?8737,
+?8778 <= ?8758 ?8752 ?8750 ?8748 ?8746 ?8744 ?8736,
+?8777 <= ?8759 ?8753 ?8751 ?8749 ?8747 ?8745 ?8737,
+?8776 <= ?8758 ?8752 ?8750 ?8748 ?8746 ?8744 ?8736,
+?8775 <= ?8759 ?8753 ?8751 ?8749 ?8747 ?8745 ?8737,
+?8774 <= ?8758 ?8752 ?8750 ?8748 ?8746 ?8744 ?8736, 
+
+nomodmsf __third_even : #[ptr = public, val = { n = ?8957, s = ?8956}] *
+                        #[ptr = public, val = { n = ?8961, s = ?8960}] *
+                        #poly = { n = ?8965, s = ?8964} *
+                        #poly = { n = ?8967, s = ?8966} *
+                        #poly = { n = ?8969, s = ?8968} *
+                        #poly = { n = ?8971, s = ?8970} *
+                        #poly = { n = ?8973, s = ?8972} *
+                        #poly = { n = ?8975, s = ?8974} *
+                        #poly = { n = ?8977, s = ?8976} *
+                        #poly = { n = ?8979, s = ?8978} *
+                        #poly = { n = ?8981, s = ?8980} *
+                        #poly = { n = ?8983, s = ?8982} ->
+#[ptr = public, val = { n = ?8939, s = ?8938}] *
+#[ptr = public, val = { n = ?8961, s = ?8960}] *
+#poly = { n = ?8965, s = ?8964} * #poly = { n = ?8967, s = ?8966} *
+#poly = { n = ?8969, s = ?8968} * #poly = { n = ?8971, s = ?8970} *
+#poly = { n = ?8973, s = ?8972}
+output corruption: #public
+ constraints:
+?8957 <= ?8973 ?8971 ?8939 ?8969 ?8967 ?8965 ?8961,
+?8956 <= ?8972 ?8970 ?8938 ?8968 ?8966 ?8964 ?8960,
+?8983 <= ?8973 ?8971 ?8939 ?8969 ?8967 ?8965 ?8961,
+?8982 <= ?8972 ?8970 ?8938 ?8968 ?8966 ?8964 ?8960,
+?8981 <= ?8973 ?8971 ?8939 ?8969 ?8967 ?8965 ?8961,
+?8980 <= ?8972 ?8970 ?8938 ?8968 ?8966 ?8964 ?8960,
+?8979 <= ?8973 ?8971 ?8939 ?8969 ?8961,
+?8978 <= ?8972 ?8970 ?8938 ?8968 ?8960,
+?8977 <= ?8973 ?8971 ?8939 ?8969 ?8967 ?8961,
+?8976 <= ?8972 ?8970 ?8938 ?8968 ?8966 ?8960,
+?8975 <= ?8973 ?8971 ?8939 ?8969 ?8967 ?8965 ?8961,
+?8974 <= ?8972 ?8970 ?8938 ?8968 ?8966 ?8964 ?8960, 
+
+nomodmsf __fourth_even : #[ptr = public, val = { n = ?9225, s = ?9224}] *
+                         #[ptr = public, val = { n = ?9229, s = ?9228}] *
+                         #poly = { n = ?9233, s = ?9232} *
+                         #poly = { n = ?9235, s = ?9234} *
+                         #poly = { n = ?9237, s = ?9236} *
+                         #poly = { n = ?9239, s = ?9238} *
+                         #poly = { n = ?9241, s = ?9240} *
+                         #poly = { n = ?9243, s = ?9242} *
+                         #poly = { n = ?9245, s = ?9244} *
+                         #poly = { n = ?9247, s = ?9246} *
+                         #poly = { n = ?9249, s = ?9248} *
+                         #poly = { n = ?9251, s = ?9250} ->
+#[ptr = public, val = { n = ?9207, s = ?9206}] *
+#[ptr = public, val = { n = ?9229, s = ?9228}] *
+#poly = { n = ?9233, s = ?9232} * #poly = { n = ?9235, s = ?9234} *
+#poly = { n = ?9237, s = ?9236} * #poly = { n = ?9239, s = ?9238} *
+#poly = { n = ?9241, s = ?9240}
+output corruption: #public
+ constraints:
+?9247 <= ?9241 ?9207 ?9239 ?9237 ?9235 ?9233 ?9229,
+?9246 <= ?9240 ?9206 ?9238 ?9236 ?9234 ?9232 ?9228,
+?9245 <= ?9241 ?9207 ?9239 ?9237 ?9235 ?9233 ?9229,
+?9244 <= ?9240 ?9206 ?9238 ?9236 ?9234 ?9232 ?9228,
+?9243 <= ?9241 ?9207 ?9239 ?9237 ?9229,
+?9242 <= ?9240 ?9206 ?9238 ?9236 ?9228,
+?9225 <= ?9241 ?9207 ?9239 ?9237 ?9235 ?9233 ?9229,
+?9224 <= ?9240 ?9206 ?9238 ?9236 ?9234 ?9232 ?9228,
+?9251 <= ?9241 ?9207 ?9239 ?9237 ?9235 ?9229,
+?9250 <= ?9240 ?9206 ?9238 ?9236 ?9234 ?9228,
+?9249 <= ?9241 ?9207 ?9239 ?9237 ?9235 ?9233 ?9229,
+?9248 <= ?9240 ?9206 ?9238 ?9236 ?9234 ?9232 ?9228, 
+
+nomodmsf __fifth_even : #[ptr = public, val = { n = ?9493, s = ?9492}] *
+                        #[ptr = public, val = { n = ?9497, s = ?9496}] *
+                        #poly = { n = ?9501, s = ?9500} *
+                        #poly = { n = ?9503, s = ?9502} *
+                        #poly = { n = ?9505, s = ?9504} *
+                        #poly = { n = ?9507, s = ?9506} *
+                        #poly = { n = ?9509, s = ?9508} *
+                        #poly = { n = ?9511, s = ?9510} *
+                        #poly = { n = ?9513, s = ?9512} *
+                        #poly = { n = ?9515, s = ?9514} *
+                        #poly = { n = ?9517, s = ?9516} *
+                        #poly = { n = ?9519, s = ?9518} ->
+#[ptr = public, val = { n = ?9475, s = ?9474}] *
+#[ptr = public, val = { n = ?9497, s = ?9496}] *
+#poly = { n = ?9501, s = ?9500} * #poly = { n = ?9503, s = ?9502} *
+#poly = { n = ?9505, s = ?9504} * #poly = { n = ?9507, s = ?9506} *
+#poly = { n = ?9509, s = ?9508}
+output corruption: #public
+ constraints:
+?9493 <= ?9503 ?9501 ?9497 ?9509 ?9507 ?9475 ?9505,
+?9492 <= ?9502 ?9500 ?9496 ?9508 ?9506 ?9474 ?9504,
+?9519 <= ?9503 ?9501 ?9497 ?9509 ?9507 ?9475 ?9505,
+?9518 <= ?9502 ?9500 ?9496 ?9508 ?9506 ?9474 ?9504,
+?9517 <= ?9497 ?9509 ?9507 ?9475 ?9505,
+?9516 <= ?9496 ?9508 ?9506 ?9474 ?9504,
+?9515 <= ?9503 ?9497 ?9509 ?9507 ?9475 ?9505,
+?9514 <= ?9502 ?9496 ?9508 ?9506 ?9474 ?9504,
+?9513 <= ?9503 ?9501 ?9497 ?9509 ?9507 ?9475 ?9505,
+?9512 <= ?9502 ?9500 ?9496 ?9508 ?9506 ?9474 ?9504,
+?9511 <= ?9503 ?9501 ?9497 ?9509 ?9507 ?9475 ?9505,
+?9510 <= ?9502 ?9500 ?9496 ?9508 ?9506 ?9474 ?9504, 
+
+nomodmsf __sixth_even : #[ptr = public, val = { n = ?9761, s = ?9760}] *
+                        #[ptr = public, val = { n = ?9765, s = ?9764}] *
+                        #poly = { n = ?9769, s = ?9768} *
+                        #poly = { n = ?9771, s = ?9770} *
+                        #poly = { n = ?9773, s = ?9772} *
+                        #poly = { n = ?9775, s = ?9774} *
+                        #poly = { n = ?9777, s = ?9776} *
+                        #poly = { n = ?9779, s = ?9778} *
+                        #poly = { n = ?9781, s = ?9780} *
+                        #poly = { n = ?9783, s = ?9782} *
+                        #poly = { n = ?9785, s = ?9784} *
+                        #poly = { n = ?9787, s = ?9786} ->
+#[ptr = public, val = { n = ?9743, s = ?9742}] *
+#[ptr = public, val = { n = ?9765, s = ?9764}] *
+#poly = { n = ?9769, s = ?9768} * #poly = { n = ?9771, s = ?9770} *
+#poly = { n = ?9773, s = ?9772} * #poly = { n = ?9775, s = ?9774} *
+#poly = { n = ?9777, s = ?9776}
+output corruption: #public
+ constraints:
+?9787 <= ?9777 ?9775 ?9743 ?9773 ?9771 ?9769 ?9765,
+?9786 <= ?9776 ?9774 ?9742 ?9772 ?9770 ?9768 ?9764,
+?9785 <= ?9777 ?9775 ?9743 ?9773 ?9771 ?9769 ?9765,
+?9784 <= ?9776 ?9774 ?9742 ?9772 ?9770 ?9768 ?9764,
+?9783 <= ?9777 ?9775 ?9743 ?9773 ?9771 ?9769 ?9765,
+?9782 <= ?9776 ?9774 ?9742 ?9772 ?9770 ?9768 ?9764,
+?9781 <= ?9777 ?9775 ?9743 ?9773 ?9765,
+?9780 <= ?9776 ?9774 ?9742 ?9772 ?9764,
+?9779 <= ?9777 ?9775 ?9743 ?9773 ?9771 ?9765,
+?9778 <= ?9776 ?9774 ?9742 ?9772 ?9770 ?9764,
+?9761 <= ?9777 ?9775 ?9743 ?9773 ?9771 ?9769 ?9765,
+?9760 <= ?9776 ?9774 ?9742 ?9772 ?9770 ?9768 ?9764, 
+
+nomodmsf __second_odd : #[ptr = public, val = { n = ?10029, s = ?10028}] *
+                        #[ptr = public, val = { n = ?10033, s = ?10032}] *
+                        #poly = { n = ?10037, s = ?10036} * #secret *
+                        #secret * #secret * #secret * #secret *
+                        #poly = { n = ?10049, s = ?10048} *
+                        #poly = { n = ?10051, s = ?10050} *
+                        #poly = { n = ?10053, s = ?10052} *
+                        #poly = { n = ?10055, s = ?10054} *
+                        #poly = { n = ?10057, s = ?10056} ->
+#[ptr = public, val = { n = ?10011, s = ?10010}] *
+#[ptr = public, val = { n = ?10033, s = ?10032}] *
+#poly = { n = ?10019, s = ?10018} * #poly = { n = ?10021, s = ?10020} *
+#poly = { n = ?10023, s = ?10022} * #poly = { n = ?10025, s = ?10024} *
+#poly = { n = ?10027, s = ?10026}
+output corruption: #public
+ constraints:
+?10037 <= ?10033 ?10019, ?10036 <= ?10032 ?10018,
+?10029 <= ?10011 ?10033 ?10027 ?10025 ?10023 ?10021 ?10019,
+?10028 <= ?10010 ?10032 ?10026 ?10024 ?10022 ?10020 ?10018,
+?10057 <= ?10011 ?10033 ?10027 ?10025 ?10023,
+?10056 <= ?10010 ?10032 ?10026 ?10024 ?10022,
+?10055 <= ?10011 ?10033 ?10027 ?10025 ?10023 ?10021,
+?10054 <= ?10010 ?10032 ?10026 ?10024 ?10022 ?10020,
+?10053 <= ?10011 ?10033 ?10027 ?10025 ?10023 ?10021 ?10019,
+?10052 <= ?10010 ?10032 ?10026 ?10024 ?10022 ?10020 ?10018,
+?10051 <= ?10011 ?10033 ?10027 ?10025 ?10023 ?10021 ?10019,
+?10050 <= ?10010 ?10032 ?10026 ?10024 ?10022 ?10020 ?10018,
+?10049 <= ?10011 ?10033 ?10027 ?10025 ?10023 ?10021 ?10019,
+?10048 <= ?10010 ?10032 ?10026 ?10024 ?10022 ?10020 ?10018, 
+
+nomodmsf __third_odd : #[ptr = public, val = { n = ?10231, s = ?10230}] *
+                       #[ptr = public, val = { n = ?10235, s = ?10234}] *
+                       #poly = { n = ?10239, s = ?10238} *
+                       #poly = { n = ?10241, s = ?10240} *
+                       #poly = { n = ?10243, s = ?10242} *
+                       #poly = { n = ?10245, s = ?10244} *
+                       #poly = { n = ?10247, s = ?10246} *
+                       #poly = { n = ?10249, s = ?10248} *
+                       #poly = { n = ?10251, s = ?10250} *
+                       #poly = { n = ?10253, s = ?10252} *
+                       #poly = { n = ?10255, s = ?10254} *
+                       #poly = { n = ?10257, s = ?10256} ->
+#[ptr = public, val = { n = ?10213, s = ?10212}] *
+#[ptr = public, val = { n = ?10235, s = ?10234}] *
+#poly = { n = ?10239, s = ?10238} * #poly = { n = ?10241, s = ?10240} *
+#poly = { n = ?10243, s = ?10242} * #poly = { n = ?10245, s = ?10244} *
+#poly = { n = ?10247, s = ?10246}
+output corruption: #public
+ constraints:
+?10231 <= ?10239 ?10235 ?10247 ?10245 ?10213 ?10243 ?10241,
+?10230 <= ?10238 ?10234 ?10246 ?10244 ?10212 ?10242 ?10240,
+?10257 <= ?10239 ?10235 ?10247 ?10245 ?10213 ?10243 ?10241,
+?10256 <= ?10238 ?10234 ?10246 ?10244 ?10212 ?10242 ?10240,
+?10255 <= ?10239 ?10235 ?10247 ?10245 ?10213 ?10243 ?10241,
+?10254 <= ?10238 ?10234 ?10246 ?10244 ?10212 ?10242 ?10240,
+?10253 <= ?10235 ?10247 ?10245 ?10213 ?10243,
+?10252 <= ?10234 ?10246 ?10244 ?10212 ?10242,
+?10251 <= ?10235 ?10247 ?10245 ?10213 ?10243 ?10241,
+?10250 <= ?10234 ?10246 ?10244 ?10212 ?10242 ?10240,
+?10249 <= ?10239 ?10235 ?10247 ?10245 ?10213 ?10243 ?10241,
+?10248 <= ?10238 ?10234 ?10246 ?10244 ?10212 ?10242 ?10240, 
+
+nomodmsf __fourth_odd : #[ptr = public, val = { n = ?10499, s = ?10498}] *
+                        #[ptr = public, val = { n = ?10503, s = ?10502}] *
+                        #poly = { n = ?10507, s = ?10506} *
+                        #poly = { n = ?10509, s = ?10508} *
+                        #poly = { n = ?10511, s = ?10510} *
+                        #poly = { n = ?10513, s = ?10512} *
+                        #poly = { n = ?10515, s = ?10514} *
+                        #poly = { n = ?10517, s = ?10516} *
+                        #poly = { n = ?10519, s = ?10518} *
+                        #poly = { n = ?10521, s = ?10520} *
+                        #poly = { n = ?10523, s = ?10522} *
+                        #poly = { n = ?10525, s = ?10524} ->
+#[ptr = public, val = { n = ?10481, s = ?10480}] *
+#[ptr = public, val = { n = ?10503, s = ?10502}] *
+#poly = { n = ?10507, s = ?10506} * #poly = { n = ?10509, s = ?10508} *
+#poly = { n = ?10511, s = ?10510} * #poly = { n = ?10513, s = ?10512} *
+#poly = { n = ?10515, s = ?10514}
+output corruption: #public
+ constraints:
+?10525 <= ?10515 ?10513 ?10481 ?10511 ?10509 ?10503,
+?10524 <= ?10514 ?10512 ?10480 ?10510 ?10508 ?10502,
+?10523 <= ?10515 ?10513 ?10481 ?10511 ?10509 ?10507 ?10503,
+?10522 <= ?10514 ?10512 ?10480 ?10510 ?10508 ?10506 ?10502,
+?10521 <= ?10515 ?10513 ?10481 ?10511 ?10509 ?10507 ?10503,
+?10520 <= ?10514 ?10512 ?10480 ?10510 ?10508 ?10506 ?10502,
+?10519 <= ?10515 ?10513 ?10481 ?10511 ?10509 ?10507 ?10503,
+?10518 <= ?10514 ?10512 ?10480 ?10510 ?10508 ?10506 ?10502,
+?10517 <= ?10515 ?10513 ?10481 ?10511 ?10503,
+?10516 <= ?10514 ?10512 ?10480 ?10510 ?10502,
+?10499 <= ?10515 ?10513 ?10481 ?10511 ?10509 ?10507 ?10503,
+?10498 <= ?10514 ?10512 ?10480 ?10510 ?10508 ?10506 ?10502, 
+
+nomodmsf __fifth_odd : #[ptr = public, val = { n = ?10767, s = ?10766}] *
+                       #[ptr = public, val = { n = ?10771, s = ?10770}] *
+                       #poly = { n = ?10775, s = ?10774} *
+                       #poly = { n = ?10777, s = ?10776} *
+                       #poly = { n = ?10779, s = ?10778} *
+                       #poly = { n = ?10781, s = ?10780} *
+                       #poly = { n = ?10783, s = ?10782} *
+                       #poly = { n = ?10785, s = ?10784} *
+                       #poly = { n = ?10787, s = ?10786} *
+                       #poly = { n = ?10789, s = ?10788} *
+                       #poly = { n = ?10791, s = ?10790} *
+                       #poly = { n = ?10793, s = ?10792} ->
+#[ptr = public, val = { n = ?10749, s = ?10748}] *
+#[ptr = public, val = { n = ?10771, s = ?10770}] *
+#poly = { n = ?10775, s = ?10774} * #poly = { n = ?10777, s = ?10776} *
+#poly = { n = ?10779, s = ?10778} * #poly = { n = ?10781, s = ?10780} *
+#poly = { n = ?10783, s = ?10782}
+output corruption: #public
+ constraints:
+?10767 <= ?10783 ?10749 ?10781 ?10779 ?10777 ?10775 ?10771,
+?10766 <= ?10782 ?10748 ?10780 ?10778 ?10776 ?10774 ?10770,
+?10793 <= ?10783 ?10749 ?10781 ?10779 ?10777 ?10775 ?10771,
+?10792 <= ?10782 ?10748 ?10780 ?10778 ?10776 ?10774 ?10770,
+?10791 <= ?10783 ?10749 ?10781 ?10779 ?10771,
+?10790 <= ?10782 ?10748 ?10780 ?10778 ?10770,
+?10789 <= ?10783 ?10749 ?10781 ?10779 ?10777 ?10771,
+?10788 <= ?10782 ?10748 ?10780 ?10778 ?10776 ?10770,
+?10787 <= ?10783 ?10749 ?10781 ?10779 ?10777 ?10775 ?10771,
+?10786 <= ?10782 ?10748 ?10780 ?10778 ?10776 ?10774 ?10770,
+?10785 <= ?10783 ?10749 ?10781 ?10779 ?10777 ?10775 ?10771,
+?10784 <= ?10782 ?10748 ?10780 ?10778 ?10776 ?10774 ?10770, 
+
+nomodmsf __sixth_odd : #[ptr = public, val = { n = ?11035, s = ?11034}] *
+                       #[ptr = public, val = { n = ?11039, s = ?11038}] *
+                       #poly = { n = ?11043, s = ?11042} *
+                       #poly = { n = ?11045, s = ?11044} *
+                       #poly = { n = ?11047, s = ?11046} *
+                       #poly = { n = ?11049, s = ?11048} *
+                       #poly = { n = ?11051, s = ?11050} *
+                       #poly = { n = ?11053, s = ?11052} *
+                       #poly = { n = ?11055, s = ?11054} *
+                       #poly = { n = ?11057, s = ?11056} *
+                       #poly = { n = ?11059, s = ?11058} *
+                       #poly = { n = ?11061, s = ?11060} ->
+#[ptr = public, val = { n = ?11017, s = ?11016}] *
+#[ptr = public, val = { n = ?11039, s = ?11038}] *
+#poly = { n = ?11043, s = ?11042} * #poly = { n = ?11045, s = ?11044} *
+#poly = { n = ?11047, s = ?11046} * #poly = { n = ?11049, s = ?11048} *
+#poly = { n = ?11051, s = ?11050}
+output corruption: #public
+ constraints:
+?11035 <= ?11039 ?11051 ?11049 ?11017 ?11047 ?11045 ?11043,
+?11034 <= ?11038 ?11050 ?11048 ?11016 ?11046 ?11044 ?11042,
+?11061 <= ?11039 ?11051 ?11049 ?11017 ?11047 ?11045 ?11043,
+?11060 <= ?11038 ?11050 ?11048 ?11016 ?11046 ?11044 ?11042,
+?11059 <= ?11039 ?11051 ?11049 ?11017 ?11047 ?11045 ?11043,
+?11058 <= ?11038 ?11050 ?11048 ?11016 ?11046 ?11044 ?11042,
+?11057 <= ?11039 ?11051 ?11049 ?11017 ?11047 ?11045 ?11043,
+?11056 <= ?11038 ?11050 ?11048 ?11016 ?11046 ?11044 ?11042,
+?11055 <= ?11039 ?11051 ?11049 ?11017 ?11047,
+?11054 <= ?11038 ?11050 ?11048 ?11016 ?11046,
+?11053 <= ?11039 ?11051 ?11049 ?11017 ?11047 ?11045,
+?11052 <= ?11038 ?11050 ?11048 ?11016 ?11046 ?11044, 
+
+nomodmsf __second_last : #[ptr = public, val = { n = ?11293, s = ?11292}] *
+                         #[ptr = public, val = { n = ?11297, s = ?11296}] *
+                         #poly = { n = ?11297, s = ?11296} *
+                         #poly = { n = ?11303, s = ?11302} *
+                         #poly = { n = ?11305, s = ?11304} *
+                         #poly = { n = ?11307, s = ?11306} *
+                         #poly = { n = ?11309, s = ?11308} *
+                         #poly = { n = ?11311, s = ?11310} ->
+#[ptr = public, val = { n = ?11285, s = ?11284}] *
+#[ptr = public, val = { n = ?11297, s = ?11296}]
+output corruption: #public
+ constraints:
+?11293 <= ?11285 ?11297, ?11292 <= ?11284 ?11296, ?11311 <= ?11285 ?11297,
+?11310 <= ?11284 ?11296, ?11309 <= ?11285 ?11297, ?11308 <= ?11284 ?11296,
+?11307 <= ?11285 ?11297, ?11306 <= ?11284 ?11296, ?11305 <= ?11285 ?11297,
+?11304 <= ?11284 ?11296, ?11303 <= ?11285 ?11297, ?11302 <= ?11284 ?11296, 
+
+nomodmsf __third_last : #[ptr = public, val = { n = ?11469, s = ?11468}] *
+                        #[ptr = public, val = { n = ?11473, s = ?11472}] *
+                        #poly = { n = ?11477, s = ?11476} *
+                        #poly = { n = ?11479, s = ?11478} *
+                        #poly = { n = ?11481, s = ?11480} *
+                        #poly = { n = ?11483, s = ?11482} *
+                        #poly = { n = ?11485, s = ?11484} ->
+#[ptr = public, val = { n = ?11461, s = ?11460}] *
+#[ptr = public, val = { n = ?11473, s = ?11472}]
+output corruption: #public
+ constraints:
+?11485 <= ?11473 ?11461, ?11484 <= ?11472 ?11460, ?11483 <= ?11473 ?11461,
+?11482 <= ?11472 ?11460, ?11481 <= ?11473 ?11461, ?11480 <= ?11472 ?11460,
+?11479 <= ?11473 ?11461, ?11478 <= ?11472 ?11460, ?11477 <= ?11473 ?11461,
+?11476 <= ?11472 ?11460, ?11469 <= ?11473 ?11461, ?11468 <= ?11472 ?11460, 
+
+nomodmsf __fourth_last : #[ptr = public, val = { n = ?11657, s = ?11656}] *
+                         #[ptr = public, val = { n = ?11661, s = ?11660}] *
+                         #poly = { n = ?11665, s = ?11664} *
+                         #poly = { n = ?11667, s = ?11666} *
+                         #poly = { n = ?11669, s = ?11668} *
+                         #poly = { n = ?11671, s = ?11670} *
+                         #poly = { n = ?11673, s = ?11672} ->
+#[ptr = public, val = { n = ?11649, s = ?11648}] *
+#[ptr = public, val = { n = ?11661, s = ?11660}]
+output corruption: #public
+ constraints:
+?11673 <= ?11661 ?11649, ?11672 <= ?11660 ?11648, ?11671 <= ?11661 ?11649,
+?11670 <= ?11660 ?11648, ?11669 <= ?11661 ?11649, ?11668 <= ?11660 ?11648,
+?11667 <= ?11661 ?11649, ?11666 <= ?11660 ?11648, ?11665 <= ?11661 ?11649,
+?11664 <= ?11660 ?11648, ?11657 <= ?11661 ?11649, ?11656 <= ?11660 ?11648, 
+
+nomodmsf __fifth_last : #[ptr = public, val = { n = ?11845, s = ?11844}] *
+                        #[ptr = public, val = { n = ?11849, s = ?11848}] *
+                        #poly = { n = ?11853, s = ?11852} *
+                        #poly = { n = ?11855, s = ?11854} *
+                        #poly = { n = ?11857, s = ?11856} *
+                        #poly = { n = ?11859, s = ?11858} *
+                        #poly = { n = ?11861, s = ?11860} ->
+#[ptr = public, val = { n = ?11837, s = ?11836}] *
+#[ptr = public, val = { n = ?11849, s = ?11848}]
+output corruption: #public
+ constraints:
+?11861 <= ?11837 ?11849, ?11860 <= ?11836 ?11848, ?11859 <= ?11837 ?11849,
+?11858 <= ?11836 ?11848, ?11857 <= ?11837 ?11849, ?11856 <= ?11836 ?11848,
+?11855 <= ?11837 ?11849, ?11854 <= ?11836 ?11848, ?11853 <= ?11837 ?11849,
+?11852 <= ?11836 ?11848, ?11845 <= ?11837 ?11849, ?11844 <= ?11836 ?11848, 
+
+nomodmsf __sixth_last : #[ptr = public, val = { n = ?12033, s = ?12032}] *
+                        #[ptr = public, val = { n = ?12037, s = ?12036}] *
+                        #poly = { n = ?12041, s = ?12040} *
+                        #poly = { n = ?12043, s = ?12042} *
+                        #poly = { n = ?12045, s = ?12044} *
+                        #poly = { n = ?12047, s = ?12046} *
+                        #poly = { n = ?12049, s = ?12048} ->
+#[ptr = public, val = { n = ?12025, s = ?12024}] *
+#[ptr = public, val = { n = ?12037, s = ?12036}]
+output corruption: #public
+ constraints:
+?12049 <= ?12025 ?12037, ?12048 <= ?12024 ?12036, ?12047 <= ?12025 ?12037,
+?12046 <= ?12024 ?12036, ?12045 <= ?12025 ?12037, ?12044 <= ?12024 ?12036,
+?12043 <= ?12025 ?12037, ?12042 <= ?12024 ?12036, ?12041 <= ?12025 ?12037,
+?12040 <= ?12024 ?12036, ?12033 <= ?12025 ?12037, ?12032 <= ?12024 ?12036, 
+
+nomodmsf _theta_rho_pi_chi_iota_prepare_theta_even : #[ptr = public, val = { n = ?12231, s = ?12230}] *
+                                                     #[ptr = public, val = { n = ?12235, s = ?12234}] *
+                                                     #poly = { n = ?12239, s = ?12238} *
+                                                     #poly = { n = ?12241, s = ?12240} *
+                                                     #poly = { n = ?12243, s = ?12242} *
+                                                     #poly = { n = ?12245, s = ?12244} *
+                                                     #poly = { n = ?12247, s = ?12246} *
+                                                     #poly = { n = ?12249, s = ?12248} ->
+#[ptr = public, val = { n = ?12213, s = ?12212}] *
+#[ptr = public, val = { n = ?12235, s = ?12234}] *
+#poly = { n = ?12221, s = ?12220} * #poly = { n = ?12223, s = ?12222} *
+#poly = { n = ?12225, s = ?12224} * #poly = { n = ?12227, s = ?12226} *
+#poly = { n = ?12229, s = ?12228}
+output corruption: #public
+ constraints:
+?12249 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12248 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224,
+?12247 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12246 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224,
+?12245 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12244 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224,
+?12243 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12242 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224,
+?12241 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12240 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224,
+?12239 <= ?12221 ?12235, ?12238 <= ?12220 ?12234,
+?12231 <= ?12223 ?12221 ?12213 ?12235 ?12229 ?12227 ?12225,
+?12230 <= ?12222 ?12220 ?12212 ?12234 ?12228 ?12226 ?12224, 
+
+nomodmsf _theta_rho_pi_chi_iota_prepare_theta_odd : #[ptr = public, val = { n = ?12585, s = ?12584}] *
+                                                    #[ptr = public, val = { n = ?12589, s = ?12588}] *
+                                                    #poly = { n = ?12593, s = ?12592} *
+                                                    #poly = { n = ?12595, s = ?12594} *
+                                                    #poly = { n = ?12597, s = ?12596} *
+                                                    #poly = { n = ?12599, s = ?12598} *
+                                                    #poly = { n = ?12601, s = ?12600} *
+                                                    #poly = { n = ?12603, s = ?12602} ->
+#[ptr = public, val = { n = ?12567, s = ?12566}] *
+#[ptr = public, val = { n = ?12589, s = ?12588}] *
+#poly = { n = ?12575, s = ?12574} * #poly = { n = ?12577, s = ?12576} *
+#poly = { n = ?12579, s = ?12578} * #poly = { n = ?12581, s = ?12580} *
+#poly = { n = ?12583, s = ?12582}
+output corruption: #public
+ constraints:
+?12603 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12602 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576,
+?12601 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12600 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576,
+?12599 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12598 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576,
+?12597 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12596 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576,
+?12595 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12594 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576,
+?12593 <= ?12575 ?12589, ?12592 <= ?12574 ?12588,
+?12585 <= ?12575 ?12567 ?12589 ?12583 ?12581 ?12579 ?12577,
+?12584 <= ?12574 ?12566 ?12588 ?12582 ?12580 ?12578 ?12576, 
+
+nomodmsf __theta_rho_pi_chi_iota : #[ptr = public, val = { n = ?12929, s = ?12928}] *
+                                   #[ptr = public, val = { n = ?12933, s = ?12932}] *
+                                   #poly = { n = ?12933, s = ?12932} *
+                                   #poly = { n = ?12939, s = ?12938} *
+                                   #poly = { n = ?12941, s = ?12940} *
+                                   #poly = { n = ?12943, s = ?12942} *
+                                   #poly = { n = ?12945, s = ?12944} *
+                                   #poly = { n = ?12947, s = ?12946} ->
+#[ptr = public, val = { n = ?12921, s = ?12920}] *
+#[ptr = public, val = { n = ?12933, s = ?12932}]
+output corruption: #public
+ constraints:
+?12947 <= ?12921 ?12933, ?12946 <= ?12920 ?12932, ?12945 <= ?12921 ?12933,
+?12944 <= ?12920 ?12932, ?12943 <= ?12921 ?12933, ?12942 <= ?12920 ?12932,
+?12941 <= ?12921 ?12933, ?12940 <= ?12920 ?12932, ?12939 <= ?12921 ?12933,
+?12938 <= ?12920 ?12932, ?12929 <= ?12921 ?12933, ?12928 <= ?12920 ?12932, 
+
+nomodmsf __keccakf1600_avx2x4_alt : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+nomodmsf _keccakf1600_avx2x4_alt : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __f1600_loopbody_native : #[ptr = public, val = { n = ?14503, s = secret}] *
+                                   #[ptr = public, val = { n = ?14507, s = secret}] *
+                                   #[ptr = public, val = { n = ?14511, s = secret}] *
+                                   #[ptr = public, val = { n = ?14515, s = secret}] *
+                                   #public *
+                                   #poly = { n = ?14521, s = secret} *
+                                   #poly = { n = ?14523, s = secret} *
+                                   #poly = { n = ?14525, s = secret} *
+                                   #poly = { n = ?14527, s = secret} *
+                                   #poly = { n = ?14529, s = secret} *
+                                   #poly = { n = ?14531, s = secret} *
+                                   #poly = { n = ?14533, s = secret} *
+                                   #poly = { n = ?14535, s = secret} *
+                                   #poly = { n = ?14537, s = secret} ->
+#[ptr = public, val = { n = ?14481, s = secret}] *
+#poly = { n = ?14485, s = secret} * #poly = { n = ?14487, s = secret} *
+#poly = { n = ?14489, s = secret} * #poly = { n = ?14491, s = secret} *
+#poly = { n = ?14493, s = secret} * #poly = { n = ?14495, s = secret} *
+#poly = { n = ?14497, s = secret} * #poly = { n = ?14499, s = secret} *
+#poly = { n = ?14501, s = secret}
+output corruption: #transient
+ constraints:
+?14527 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14525 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14523 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14521 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14515 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14511 <= ?14495 ?14481,
+?14507 <= ?14495 ?14493 ?14491 ?14489 ?14481 ?14501 ?14499 ?14497,
+?14537 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14535 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14503 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14533 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14531 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+?14529 <= ?14495 ?14493 ?14491 ?14489 ?14487 ?14485 ?14481 ?14501 ?14499
+          ?14497,
+
+
+nomodmsf __regs_fetch : #[ptr = public, val = { n = ?16965, s = ?16964}] ->
+#poly = { n = ?16965, s = ?16964} * #poly = { n = ?16965, s = ?16964} *
+#poly = { n = ?16965, s = ?16964} * #poly = { n = ?16965, s = ?16964} *
+#poly = { n = ?16965, s = ?16964} * #poly = { n = ?16965, s = ?16964} *
+#poly = { n = ?16965, s = ?16964} * #poly = { n = ?16965, s = ?16964} *
+#poly = { n = ?16965, s = ?16964}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __regs_unfetch : #[ptr = public, val = { n = ?16993, s = ?16992}] *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} *
+                          #poly = { n = ?16993, s = ?16992} ->
+#[ptr = public, val = { n = ?16993, s = ?16992}]
+output corruption: #public
+ constraints:
+
+
+modmsf __keccakf1600_avx2x4_nat : #[ptr = public, val = { n = ?17039, s = secret}] ->
+#[ptr = public, val = { n = ?17039, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_avx2x4_nat : #[ptr = public, val = { n = ?17190, s = secret}] ->
+#[ptr = public, val = { n = ?17190, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_avx2x4 : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _keccakf1600_avx2x4_ : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __state_init_avx2x4 : #[ptr = public, val = { n = ?17257, s = ?17256}] ->
+#[ptr = public, val = { n = ?17257, s = ?17256}]
+output corruption: #public
+ constraints:
+
+
+nomodmsf __addratebit_avx2x4 : #[ptr = public, val = { n = ?17301, s = secret}] *
+                               #public ->
+#[ptr = public, val = { n = ?17301, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __addstate_m : #[ptr = public, val = secret] * #public * #public *
+                      #public * #public ->
+#[ptr = public, val = secret] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __absorb_m : #[ptr = public, val = secret] * #public * #public *
+                    #public * #public * #public ->
+#[ptr = public, val = secret] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __dumpstate_m : #public * #public * #[ptr = public, val = secret] ->
+#public
+output corruption: #transient
+ constraints:
+
+
+modmsf __squeeze_m : #[ptr = public, val = secret] * #public * #public *
+                     #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __addstate_m_avx2 : #secret * #public * #public * #public * #public ->
+#secret * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf __absorb_m_avx2 : #secret * #public * #public * #public * #public *
+                         #public ->
+#secret * #public
+output corruption: #public
+ constraints:
+
+
+modmsf __dumpstate_m_avx2 : #public * #public *
+                            #poly = { n = secret, s = ?18537} ->
+#public
+output corruption: #poly = { n = public, s = ?18537}
+ constraints:
+
+
+modmsf __squeeze_m_avx2 : #poly = { n = ?18815, s = secret} * #public *
+                          #public * #public ->
+#poly = { n = ?18815, s = secret}
+output corruption: #transient
+ constraints:
+
+
+modmsf __addstate_m_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                   #public * #public * #public ->
+#[ptr = public, val = secret] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __absorb_m_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                 #public * #public * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __addstate_m_avx2x4 : #[ptr = public, val = secret] * #public *
+                             #public * #public * #public * #public *
+                             #public * #public ->
+#[ptr = public, val = secret] * #public * #public * #public * #public *
+#public
+output corruption: #transient
+ constraints:
+
+
+modmsf __absorb_m_avx2x4 : #[ptr = public, val = secret] * #public *
+                           #public * #public * #public * #public * #public *
+                           #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __dumpstate_m_avx2x4 : #public * #public * #public * #public *
+                              #public * #[ptr = public, val = secret] ->
+#public * #public * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __squeeze_m_avx2x4 : #[ptr = public, val = secret] * #public *
+                            #public * #public * #public * #public * #public ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?20928, s = secret}] *
+                                    #public * #public * #public * #public *
+                                    #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?20928, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?21276, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?21276, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?21431, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?21431, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?21562, s = secret}] *
+                                          #public * #public * #public *
+                                          #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?21562, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?21666, s = ?21665}] *
+                                  #public * #public * #public *
+                                  #poly = { n = ?21666, s = ?21671} ->
+#[ptr = public, val = { n = ?21666, s = ?21665}] * #public * #public
+output corruption: #poly = { n = public, s = ?21671}
+ constraints:
+?21671 <= ?21665, 
+
+modmsf A1::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?21828, s = ?21821}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?21828, s = ?21827} ->
+#[ptr = public, val = { n = ?21828, s = ?21821}] * #public * #public
+output corruption: #poly = { n = public, s = ?21827}
+ constraints:
+?21827 <= ?21821, 
+
+modmsf A1::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?21927, s = ?21926}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?21927, s = ?21932} ->
+#[ptr = public, val = { n = ?21927, s = ?21926}] * #public * #public
+output corruption: #poly = { n = public, s = ?21932}
+ constraints:
+?21932 <= ?21926, 
+
+modmsf A1::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?22032, s = secret}] *
+                                 #public * #public ->
+#public * #poly = { n = ?22032, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?22157, s = ?22156}] *
+                                  #public *
+                                  #poly = { n = ?22157, s = ?22162} * #public ->
+#[ptr = public, val = { n = ?22157, s = ?22156}] * #public
+output corruption: #poly = { n = public, s = ?22162}
+ constraints:
+?22162 <= ?22156, 
+
+modmsf A1::__addstate : #[ptr = public, val = { n = ?22311, s = secret}] *
+                        #public *
+                        #[ptr = public, val = { n = ?22311, s = secret}] *
+                        #public * #public * #public ->
+#[ptr = public, val = { n = ?22311, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__absorb : #[ptr = public, val = secret] * #public *
+                      #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__dumpstate : #[ptr = public, val = { n = ?22986, s = secret}] *
+                         #public * #public *
+                         #[ptr = public, val = { n = ?22986, s = secret}] ->
+#[ptr = public, val = { n = ?22986, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__squeeze : #[ptr = public, val = secret] *
+                       #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__addstate_avx2 : #poly = { n = ?23368, s = secret} * #public *
+                             #[ptr = public, val = { n = ?23368, s = secret}] *
+                             #public * #public * #public ->
+#poly = { n = ?23368, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__absorb_avx2 : #poly = { n = ?23718, s = secret} * #public *
+                           #[ptr = public, val = { n = ?23718, s = secret}] *
+                           #public * #public ->
+#poly = { n = ?23718, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A1::__dumpstate_avx2 : #[ptr = public, val = { n = ?23892, s = ?23891}] *
+                              #public * #public *
+                              #poly = { n = ?23892, s = ?23897} ->
+#[ptr = public, val = { n = ?23892, s = ?23891}] * #public
+output corruption: #poly = { n = public, s = ?23897}
+ constraints:
+?23897 <= ?23891, 
+
+modmsf A1::__squeeze_avx2 : #poly = { n = ?24307, s = secret} *
+                            #[ptr = public, val = { n = ?24309, s = secret}] *
+                            #public ->
+#poly = { n = ?24307, s = secret} *
+#[ptr = public, val = { n = ?24309, s = secret}]
+output corruption: #transient
+ constraints:
+?24307 <= ?24309, 
+
+modmsf A1::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?24417, s = secret}] *
+                                     #public *
+                                     #[ptr = public, val = { n = ?24417, s = secret}] *
+                                     #public * #public * #public ->
+#[ptr = public, val = { n = ?24417, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                   #[ptr = public, val = secret] * #public *
+                                   #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__addstate_avx2x4 : #[ptr = public, val = { n = ?24866, s = secret}] *
+                               #public *
+                               #[ptr = public, val = { n = ?24866, s = secret}] *
+                               #[ptr = public, val = { n = ?24866, s = secret}] *
+                               #[ptr = public, val = { n = ?24866, s = secret}] *
+                               #[ptr = public, val = { n = ?24866, s = secret}] *
+                               #public * #public * #public ->
+#[ptr = public, val = { n = ?24866, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] * #public *
+                             #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A1::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?26105, s = secret}] *
+                                #[ptr = public, val = { n = ?26109, s = secret}] *
+                                #[ptr = public, val = { n = ?26113, s = secret}] *
+                                #[ptr = public, val = { n = ?26117, s = secret}] *
+                                #public * #public *
+                                #[ptr = public, val = { n = ?26123, s = secret}] ->
+#[ptr = public, val = { n = ?26105, s = secret}] *
+#[ptr = public, val = { n = ?26109, s = secret}] *
+#[ptr = public, val = { n = ?26113, s = secret}] *
+#[ptr = public, val = { n = ?26117, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?26123 <= ?26109 ?26105 ?26117 ?26113, 
+
+modmsf A1::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?27075, s = secret}] *
+                                    #public * #public * #public * #public *
+                                    #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?27075, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?27423, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?27423, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?27578, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?27578, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?27709, s = secret}] *
+                                          #public * #public * #public *
+                                          #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?27709, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?27813, s = ?27812}] *
+                                  #public * #public * #public *
+                                  #poly = { n = ?27813, s = ?27818} ->
+#[ptr = public, val = { n = ?27813, s = ?27812}] * #public * #public
+output corruption: #poly = { n = public, s = ?27818}
+ constraints:
+?27818 <= ?27812, 
+
+modmsf A2::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?27969, s = ?27968}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?27969, s = ?27974} ->
+#[ptr = public, val = { n = ?27969, s = ?27968}] * #public * #public
+output corruption: #poly = { n = public, s = ?27974}
+ constraints:
+?27974 <= ?27968, 
+
+modmsf A2::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?28074, s = ?28073}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?28074, s = ?28079} ->
+#[ptr = public, val = { n = ?28074, s = ?28073}] * #public * #public
+output corruption: #poly = { n = public, s = ?28079}
+ constraints:
+?28079 <= ?28073, 
+
+modmsf A2::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?28179, s = secret}] *
+                                 #public * #public ->
+#public * #poly = { n = ?28179, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?28304, s = ?28303}] *
+                                  #public *
+                                  #poly = { n = ?28304, s = ?28309} * #public ->
+#[ptr = public, val = { n = ?28304, s = ?28303}] * #public
+output corruption: #poly = { n = public, s = ?28309}
+ constraints:
+?28309 <= ?28303, 
+
+modmsf A2::__addstate : #[ptr = public, val = { n = ?28458, s = secret}] *
+                        #public *
+                        #[ptr = public, val = { n = ?28458, s = secret}] *
+                        #public * #public * #public ->
+#[ptr = public, val = { n = ?28458, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__absorb : #[ptr = public, val = secret] * #public *
+                      #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__dumpstate : #[ptr = public, val = { n = ?29133, s = secret}] *
+                         #public * #public *
+                         #[ptr = public, val = { n = ?29133, s = secret}] ->
+#[ptr = public, val = { n = ?29133, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__squeeze : #[ptr = public, val = secret] *
+                       #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__addstate_avx2 : #poly = { n = ?29515, s = secret} * #public *
+                             #[ptr = public, val = { n = ?29515, s = secret}] *
+                             #public * #public * #public ->
+#poly = { n = ?29515, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__absorb_avx2 : #poly = { n = ?29865, s = secret} * #public *
+                           #[ptr = public, val = { n = ?29865, s = secret}] *
+                           #public * #public ->
+#poly = { n = ?29865, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A2::__dumpstate_avx2 : #[ptr = public, val = { n = ?30039, s = ?30038}] *
+                              #public * #public *
+                              #poly = { n = ?30039, s = ?30044} ->
+#[ptr = public, val = { n = ?30039, s = ?30038}] * #public
+output corruption: #poly = { n = public, s = ?30044}
+ constraints:
+?30044 <= ?30038, 
+
+modmsf A2::__squeeze_avx2 : #poly = { n = ?30454, s = secret} *
+                            #[ptr = public, val = { n = ?30456, s = secret}] *
+                            #public ->
+#poly = { n = ?30454, s = secret} *
+#[ptr = public, val = { n = ?30456, s = secret}]
+output corruption: #transient
+ constraints:
+?30454 <= ?30456, 
+
+modmsf A2::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?30564, s = secret}] *
+                                     #public *
+                                     #[ptr = public, val = { n = ?30564, s = secret}] *
+                                     #public * #public * #public ->
+#[ptr = public, val = { n = ?30564, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                   #[ptr = public, val = secret] * #public *
+                                   #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__addstate_avx2x4 : #[ptr = public, val = { n = ?31009, s = secret}] *
+                               #public *
+                               #[ptr = public, val = { n = ?31009, s = secret}] *
+                               #[ptr = public, val = { n = ?31009, s = secret}] *
+                               #[ptr = public, val = { n = ?31009, s = secret}] *
+                               #[ptr = public, val = { n = ?31009, s = secret}] *
+                               #public * #public * #public ->
+#[ptr = public, val = { n = ?31009, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] * #public *
+                             #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A2::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?32252, s = secret}] *
+                                #[ptr = public, val = { n = ?32256, s = secret}] *
+                                #[ptr = public, val = { n = ?32260, s = secret}] *
+                                #[ptr = public, val = { n = ?32264, s = secret}] *
+                                #public * #public *
+                                #[ptr = public, val = { n = ?32270, s = secret}] ->
+#[ptr = public, val = { n = ?32252, s = secret}] *
+#[ptr = public, val = { n = ?32256, s = secret}] *
+#[ptr = public, val = { n = ?32260, s = secret}] *
+#[ptr = public, val = { n = ?32264, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?32270 <= ?32252 ?32264 ?32260 ?32256, 
+
+modmsf A2::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?33222, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?33222, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?33570, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?33570, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?33725, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?33725, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?33856, s = secret}] *
+                                           #public * #public * #public *
+                                           #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?33856, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?33960, s = ?33959}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?33960, s = ?33965} ->
+#[ptr = public, val = { n = ?33960, s = ?33959}] * #public * #public
+output corruption: #poly = { n = public, s = ?33965}
+ constraints:
+?33965 <= ?33959, 
+
+modmsf A32::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?34116, s = ?34115}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?34116, s = ?34121} ->
+#[ptr = public, val = { n = ?34116, s = ?34115}] * #public * #public
+output corruption: #poly = { n = public, s = ?34121}
+ constraints:
+?34121 <= ?34115, 
+
+modmsf A32::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?34221, s = ?34220}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?34221, s = ?34226} ->
+#[ptr = public, val = { n = ?34221, s = ?34220}] * #public * #public
+output corruption: #poly = { n = public, s = ?34226}
+ constraints:
+?34226 <= ?34220, 
+
+modmsf A32::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?34326, s = secret}] *
+                                  #public * #public ->
+#public * #poly = { n = ?34326, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?34451, s = ?34450}] *
+                                   #public *
+                                   #poly = { n = ?34451, s = ?34456} *
+                                   #public ->
+#[ptr = public, val = { n = ?34451, s = ?34450}] * #public
+output corruption: #poly = { n = public, s = ?34456}
+ constraints:
+?34456 <= ?34450, 
+
+modmsf A32::__addstate : #[ptr = public, val = { n = ?34605, s = secret}] *
+                         #public *
+                         #[ptr = public, val = { n = ?34605, s = secret}] *
+                         #public * #public * #public ->
+#[ptr = public, val = { n = ?34605, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__absorb : #[ptr = public, val = secret] * #public *
+                       #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__dumpstate : #[ptr = public, val = { n = ?35280, s = secret}] *
+                          #public * #public *
+                          #[ptr = public, val = { n = ?35280, s = secret}] ->
+#[ptr = public, val = { n = ?35280, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__squeeze : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__addstate_avx2 : #poly = { n = ?35662, s = secret} * #public *
+                              #[ptr = public, val = { n = ?35662, s = secret}] *
+                              #public * #public * #public ->
+#poly = { n = ?35662, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__absorb_avx2 : #poly = { n = ?36012, s = secret} * #public *
+                            #[ptr = public, val = { n = ?36012, s = secret}] *
+                            #public * #public ->
+#poly = { n = ?36012, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A32::__dumpstate_avx2 : #[ptr = public, val = { n = ?36192, s = ?36185}] *
+                               #public * #public *
+                               #poly = { n = ?36192, s = ?36191} ->
+#[ptr = public, val = { n = ?36192, s = ?36185}] * #public
+output corruption: #poly = { n = public, s = ?36191}
+ constraints:
+?36191 <= ?36185, 
+
+modmsf A32::__squeeze_avx2 : #poly = { n = ?36601, s = secret} *
+                             #[ptr = public, val = { n = ?36603, s = secret}] *
+                             #public ->
+#poly = { n = ?36601, s = secret} *
+#[ptr = public, val = { n = ?36603, s = secret}]
+output corruption: #transient
+ constraints:
+?36601 <= ?36603, 
+
+modmsf A32::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?36711, s = secret}] *
+                                      #public *
+                                      #[ptr = public, val = { n = ?36711, s = secret}] *
+                                      #public * #public * #public ->
+#[ptr = public, val = { n = ?36711, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                    #[ptr = public, val = secret] * #public *
+                                    #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__addstate_avx2x4 : #[ptr = public, val = { n = ?37152, s = secret}] *
+                                #public *
+                                #[ptr = public, val = { n = ?37152, s = secret}] *
+                                #[ptr = public, val = { n = ?37152, s = secret}] *
+                                #[ptr = public, val = { n = ?37152, s = secret}] *
+                                #[ptr = public, val = { n = ?37152, s = secret}] *
+                                #public * #public * #public ->
+#[ptr = public, val = { n = ?37152, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] * #public *
+                              #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A32::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?38399, s = secret}] *
+                                 #[ptr = public, val = { n = ?38403, s = secret}] *
+                                 #[ptr = public, val = { n = ?38407, s = secret}] *
+                                 #[ptr = public, val = { n = ?38411, s = secret}] *
+                                 #public * #public *
+                                 #[ptr = public, val = { n = ?38417, s = secret}] ->
+#[ptr = public, val = { n = ?38399, s = secret}] *
+#[ptr = public, val = { n = ?38403, s = secret}] *
+#[ptr = public, val = { n = ?38407, s = secret}] *
+#[ptr = public, val = { n = ?38411, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?38417 <= ?38399 ?38411 ?38407 ?38403, 
+
+modmsf A32::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?39369, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?39369, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?39717, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?39717, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?39872, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?39872, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?40003, s = secret}] *
+                                           #public * #public * #public *
+                                           #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?40003, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?40107, s = ?40106}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?40107, s = ?40112} ->
+#[ptr = public, val = { n = ?40107, s = ?40106}] * #public * #public
+output corruption: #poly = { n = public, s = ?40112}
+ constraints:
+?40112 <= ?40106, 
+
+modmsf A33::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?40263, s = ?40262}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?40263, s = ?40268} ->
+#[ptr = public, val = { n = ?40263, s = ?40262}] * #public * #public
+output corruption: #poly = { n = public, s = ?40268}
+ constraints:
+?40268 <= ?40262, 
+
+modmsf A33::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?40368, s = ?40367}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?40368, s = ?40373} ->
+#[ptr = public, val = { n = ?40368, s = ?40367}] * #public * #public
+output corruption: #poly = { n = public, s = ?40373}
+ constraints:
+?40373 <= ?40367, 
+
+modmsf A33::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?40473, s = secret}] *
+                                  #public * #public ->
+#public * #poly = { n = ?40473, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?40598, s = ?40597}] *
+                                   #public *
+                                   #poly = { n = ?40598, s = ?40603} *
+                                   #public ->
+#[ptr = public, val = { n = ?40598, s = ?40597}] * #public
+output corruption: #poly = { n = public, s = ?40603}
+ constraints:
+?40603 <= ?40597, 
+
+modmsf A33::__addstate : #[ptr = public, val = { n = ?40752, s = secret}] *
+                         #public *
+                         #[ptr = public, val = { n = ?40752, s = secret}] *
+                         #public * #public * #public ->
+#[ptr = public, val = { n = ?40752, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__absorb : #[ptr = public, val = secret] * #public *
+                       #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__dumpstate : #[ptr = public, val = { n = ?41427, s = secret}] *
+                          #public * #public *
+                          #[ptr = public, val = { n = ?41427, s = secret}] ->
+#[ptr = public, val = { n = ?41427, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__squeeze : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__addstate_avx2 : #poly = { n = ?41809, s = secret} * #public *
+                              #[ptr = public, val = { n = ?41809, s = secret}] *
+                              #public * #public * #public ->
+#poly = { n = ?41809, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__absorb_avx2 : #poly = { n = ?42159, s = secret} * #public *
+                            #[ptr = public, val = { n = ?42159, s = secret}] *
+                            #public * #public ->
+#poly = { n = ?42159, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A33::__dumpstate_avx2 : #[ptr = public, val = { n = ?42339, s = ?42332}] *
+                               #public * #public *
+                               #poly = { n = ?42339, s = ?42338} ->
+#[ptr = public, val = { n = ?42339, s = ?42332}] * #public
+output corruption: #poly = { n = public, s = ?42338}
+ constraints:
+?42338 <= ?42332, 
+
+modmsf A33::__squeeze_avx2 : #poly = { n = ?42748, s = secret} *
+                             #[ptr = public, val = { n = ?42750, s = secret}] *
+                             #public ->
+#poly = { n = ?42748, s = secret} *
+#[ptr = public, val = { n = ?42750, s = secret}]
+output corruption: #transient
+ constraints:
+?42748 <= ?42750, 
+
+modmsf A33::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?42858, s = secret}] *
+                                      #public *
+                                      #[ptr = public, val = { n = ?42858, s = secret}] *
+                                      #public * #public * #public ->
+#[ptr = public, val = { n = ?42858, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                    #[ptr = public, val = secret] * #public *
+                                    #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__addstate_avx2x4 : #[ptr = public, val = { n = ?43299, s = secret}] *
+                                #public *
+                                #[ptr = public, val = { n = ?43299, s = secret}] *
+                                #[ptr = public, val = { n = ?43299, s = secret}] *
+                                #[ptr = public, val = { n = ?43299, s = secret}] *
+                                #[ptr = public, val = { n = ?43299, s = secret}] *
+                                #public * #public * #public ->
+#[ptr = public, val = { n = ?43299, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] * #public *
+                              #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A33::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?44546, s = secret}] *
+                                 #[ptr = public, val = { n = ?44550, s = secret}] *
+                                 #[ptr = public, val = { n = ?44554, s = secret}] *
+                                 #[ptr = public, val = { n = ?44558, s = secret}] *
+                                 #public * #public *
+                                 #[ptr = public, val = { n = ?44564, s = secret}] ->
+#[ptr = public, val = { n = ?44546, s = secret}] *
+#[ptr = public, val = { n = ?44550, s = secret}] *
+#[ptr = public, val = { n = ?44554, s = secret}] *
+#[ptr = public, val = { n = ?44558, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?44564 <= ?44558 ?44554 ?44550 ?44546, 
+
+modmsf A33::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A64::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?45516, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?45516, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?45864, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?45864, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?46019, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?46019, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?46150, s = secret}] *
+                                           #public * #public * #public *
+                                           #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?46150, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?46254, s = ?46253}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?46254, s = ?46259} ->
+#[ptr = public, val = { n = ?46254, s = ?46253}] * #public * #public
+output corruption: #poly = { n = public, s = ?46259}
+ constraints:
+?46259 <= ?46253, 
+
+modmsf A64::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?46410, s = ?46409}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?46410, s = ?46415} ->
+#[ptr = public, val = { n = ?46410, s = ?46409}] * #public * #public
+output corruption: #poly = { n = public, s = ?46415}
+ constraints:
+?46415 <= ?46409, 
+
+modmsf A64::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?46515, s = ?46514}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?46515, s = ?46520} ->
+#[ptr = public, val = { n = ?46515, s = ?46514}] * #public * #public
+output corruption: #poly = { n = public, s = ?46520}
+ constraints:
+?46520 <= ?46514, 
+
+modmsf A64::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?46620, s = secret}] *
+                                  #public * #public ->
+#public * #poly = { n = ?46620, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?46745, s = ?46744}] *
+                                   #public *
+                                   #poly = { n = ?46745, s = ?46750} *
+                                   #public ->
+#[ptr = public, val = { n = ?46745, s = ?46744}] * #public
+output corruption: #poly = { n = public, s = ?46750}
+ constraints:
+?46750 <= ?46744, 
+
+modmsf A64::__addstate : #[ptr = public, val = { n = ?46899, s = secret}] *
+                         #public *
+                         #[ptr = public, val = { n = ?46899, s = secret}] *
+                         #public * #public * #public ->
+#[ptr = public, val = { n = ?46899, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A64::__absorb : #[ptr = public, val = secret] * #public *
+                       #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A64::__dumpstate : #[ptr = public, val = { n = ?47574, s = secret}] *
+                          #public * #public *
+                          #[ptr = public, val = { n = ?47574, s = secret}] ->
+#[ptr = public, val = { n = ?47574, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A64::__squeeze : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A64::__addstate_avx2 : #poly = { n = ?47956, s = secret} * #public *
+                              #[ptr = public, val = { n = ?47956, s = secret}] *
+                              #public * #public * #public ->
+#poly = { n = ?47956, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__absorb_avx2 : #poly = { n = ?48306, s = secret} * #public *
+                            #[ptr = public, val = { n = ?48306, s = secret}] *
+                            #public * #public ->
+#poly = { n = ?48306, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A64::__dumpstate_avx2 : #[ptr = public, val = { n = ?48480, s = ?48479}] *
+                               #public * #public *
+                               #poly = { n = ?48480, s = ?48485} ->
+#[ptr = public, val = { n = ?48480, s = ?48479}] * #public
+output corruption: #poly = { n = public, s = ?48485}
+ constraints:
+?48485 <= ?48479, 
+
+modmsf A64::__squeeze_avx2 : #poly = { n = ?48895, s = secret} *
+                             #[ptr = public, val = { n = ?48897, s = secret}] *
+                             #public ->
+#poly = { n = ?48895, s = secret} *
+#[ptr = public, val = { n = ?48897, s = secret}]
+output corruption: #transient
+ constraints:
+?48895 <= ?48897, 
+
+modmsf A128::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?49001, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?49001, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?49349, s = secret}] *
+                                       #public * #public * #public *
+                                       #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?49349, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?49504, s = secret}] *
+                                       #public * #public * #public *
+                                       #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?49504, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?49635, s = secret}] *
+                                            #public * #public * #public *
+                                            #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?49635, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?49739, s = ?49738}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?49739, s = ?49744} ->
+#[ptr = public, val = { n = ?49739, s = ?49738}] * #public * #public
+output corruption: #poly = { n = public, s = ?49744}
+ constraints:
+?49744 <= ?49738, 
+
+modmsf A128::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?49895, s = ?49894}] *
+                                     #public * #public * #public *
+                                     #poly = { n = ?49895, s = ?49900} ->
+#[ptr = public, val = { n = ?49895, s = ?49894}] * #public * #public
+output corruption: #poly = { n = public, s = ?49900}
+ constraints:
+?49900 <= ?49894, 
+
+modmsf A128::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?50000, s = ?49999}] *
+                                     #public * #public * #public *
+                                     #poly = { n = ?50000, s = ?50005} ->
+#[ptr = public, val = { n = ?50000, s = ?49999}] * #public * #public
+output corruption: #poly = { n = public, s = ?50005}
+ constraints:
+?50005 <= ?49999, 
+
+modmsf A128::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?50105, s = secret}] *
+                                   #public * #public ->
+#public * #poly = { n = ?50105, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?50230, s = ?50229}] *
+                                    #public *
+                                    #poly = { n = ?50230, s = ?50235} *
+                                    #public ->
+#[ptr = public, val = { n = ?50230, s = ?50229}] * #public
+output corruption: #poly = { n = public, s = ?50235}
+ constraints:
+?50235 <= ?50229, 
+
+modmsf A128::__addstate : #[ptr = public, val = { n = ?50384, s = secret}] *
+                          #public *
+                          #[ptr = public, val = { n = ?50384, s = secret}] *
+                          #public * #public * #public ->
+#[ptr = public, val = { n = ?50384, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__absorb : #[ptr = public, val = secret] * #public *
+                        #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__dumpstate : #[ptr = public, val = { n = ?51059, s = secret}] *
+                           #public * #public *
+                           #[ptr = public, val = { n = ?51059, s = secret}] ->
+#[ptr = public, val = { n = ?51059, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__squeeze : #[ptr = public, val = secret] *
+                         #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__addstate_avx2 : #poly = { n = ?51441, s = secret} * #public *
+                               #[ptr = public, val = { n = ?51441, s = secret}] *
+                               #public * #public * #public ->
+#poly = { n = ?51441, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__absorb_avx2 : #poly = { n = ?51791, s = secret} * #public *
+                             #[ptr = public, val = { n = ?51791, s = secret}] *
+                             #public * #public ->
+#poly = { n = ?51791, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf A128::__dumpstate_avx2 : #[ptr = public, val = { n = ?51971, s = ?51964}] *
+                                #public * #public *
+                                #poly = { n = ?51971, s = ?51970} ->
+#[ptr = public, val = { n = ?51971, s = ?51964}] * #public
+output corruption: #poly = { n = public, s = ?51970}
+ constraints:
+?51970 <= ?51964, 
+
+modmsf A128::__squeeze_avx2 : #poly = { n = ?52380, s = secret} *
+                              #[ptr = public, val = { n = ?52382, s = secret}] *
+                              #public ->
+#poly = { n = ?52380, s = secret} *
+#[ptr = public, val = { n = ?52382, s = secret}]
+output corruption: #transient
+ constraints:
+?52380 <= ?52382, 
+
+modmsf A128::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?52490, s = secret}] *
+                                       #public *
+                                       #[ptr = public, val = { n = ?52490, s = secret}] *
+                                       #public * #public * #public ->
+#[ptr = public, val = { n = ?52490, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] *
+                                     #public *
+                                     #[ptr = public, val = secret] *
+                                     #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__addstate_avx2x4 : #[ptr = public, val = { n = ?52931, s = secret}] *
+                                 #public *
+                                 #[ptr = public, val = { n = ?52931, s = secret}] *
+                                 #[ptr = public, val = { n = ?52931, s = secret}] *
+                                 #[ptr = public, val = { n = ?52931, s = secret}] *
+                                 #[ptr = public, val = { n = ?52931, s = secret}] *
+                                 #public * #public * #public ->
+#[ptr = public, val = { n = ?52931, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] * #public *
+                               #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf A128::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?54178, s = secret}] *
+                                  #[ptr = public, val = { n = ?54182, s = secret}] *
+                                  #[ptr = public, val = { n = ?54186, s = secret}] *
+                                  #[ptr = public, val = { n = ?54190, s = secret}] *
+                                  #public * #public *
+                                  #[ptr = public, val = { n = ?54196, s = secret}] ->
+#[ptr = public, val = { n = ?54178, s = secret}] *
+#[ptr = public, val = { n = ?54182, s = secret}] *
+#[ptr = public, val = { n = ?54186, s = secret}] *
+#[ptr = public, val = { n = ?54190, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?54196 <= ?54190 ?54186 ?54182 ?54178, 
+
+modmsf A128::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?55148, s = secret}] *
+                                         #public * #public * #public *
+                                         #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?55148, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?55496, s = secret}] *
+                                          #public * #public * #public *
+                                          #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?55496, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?55651, s = secret}] *
+                                          #public * #public * #public *
+                                          #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?55651, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?55782, s = secret}] *
+                                               #public * #public * #public *
+                                               #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?55782, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?55886, s = ?55885}] *
+                                       #public * #public * #public *
+                                       #poly = { n = ?55886, s = ?55891} ->
+#[ptr = public, val = { n = ?55886, s = ?55885}] * #public * #public
+output corruption: #poly = { n = public, s = ?55891}
+ constraints:
+?55891 <= ?55885, 
+
+modmsf ABUFLEN::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?56042, s = ?56041}] *
+                                        #public * #public * #public *
+                                        #poly = { n = ?56042, s = ?56047} ->
+#[ptr = public, val = { n = ?56042, s = ?56041}] * #public * #public
+output corruption: #poly = { n = public, s = ?56047}
+ constraints:
+?56047 <= ?56041, 
+
+modmsf ABUFLEN::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?56147, s = ?56146}] *
+                                        #public * #public * #public *
+                                        #poly = { n = ?56147, s = ?56152} ->
+#[ptr = public, val = { n = ?56147, s = ?56146}] * #public * #public
+output corruption: #poly = { n = public, s = ?56152}
+ constraints:
+?56152 <= ?56146, 
+
+modmsf ABUFLEN::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?56252, s = secret}] *
+                                      #public * #public ->
+#public * #poly = { n = ?56252, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?56377, s = ?56376}] *
+                                       #public *
+                                       #poly = { n = ?56377, s = ?56382} *
+                                       #public ->
+#[ptr = public, val = { n = ?56377, s = ?56376}] * #public
+output corruption: #poly = { n = public, s = ?56382}
+ constraints:
+?56382 <= ?56376, 
+
+modmsf ABUFLEN::__addstate : #[ptr = public, val = { n = ?56531, s = secret}] *
+                             #public *
+                             #[ptr = public, val = { n = ?56531, s = secret}] *
+                             #public * #public * #public ->
+#[ptr = public, val = { n = ?56531, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__absorb : #[ptr = public, val = secret] * #public *
+                           #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__dumpstate : #[ptr = public, val = { n = ?57206, s = secret}] *
+                              #public * #public *
+                              #[ptr = public, val = { n = ?57206, s = secret}] ->
+#[ptr = public, val = { n = ?57206, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__squeeze : #[ptr = public, val = secret] *
+                            #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__addstate_avx2 : #poly = { n = ?57588, s = secret} *
+                                  #public *
+                                  #[ptr = public, val = { n = ?57588, s = secret}] *
+                                  #public * #public * #public ->
+#poly = { n = ?57588, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__absorb_avx2 : #poly = { n = ?57938, s = secret} * #public *
+                                #[ptr = public, val = { n = ?57938, s = secret}] *
+                                #public * #public ->
+#poly = { n = ?57938, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf ABUFLEN::__dumpstate_avx2 : #[ptr = public, val = { n = ?58112, s = ?58111}] *
+                                   #public * #public *
+                                   #poly = { n = ?58112, s = ?58117} ->
+#[ptr = public, val = { n = ?58112, s = ?58111}] * #public
+output corruption: #poly = { n = public, s = ?58117}
+ constraints:
+?58117 <= ?58111, 
+
+modmsf ABUFLEN::__squeeze_avx2 : #poly = { n = ?58527, s = secret} *
+                                 #[ptr = public, val = { n = ?58529, s = secret}] *
+                                 #public ->
+#poly = { n = ?58527, s = secret} *
+#[ptr = public, val = { n = ?58529, s = secret}]
+output corruption: #transient
+ constraints:
+?58527 <= ?58529, 
+
+modmsf ABUFLEN::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?58637, s = secret}] *
+                                          #public *
+                                          #[ptr = public, val = { n = ?58637, s = secret}] *
+                                          #public * #public * #public ->
+#[ptr = public, val = { n = ?58637, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] *
+                                        #public *
+                                        #[ptr = public, val = secret] *
+                                        #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__addstate_avx2x4 : #[ptr = public, val = { n = ?59074, s = secret}] *
+                                    #public *
+                                    #[ptr = public, val = { n = ?59074, s = secret}] *
+                                    #[ptr = public, val = { n = ?59074, s = secret}] *
+                                    #[ptr = public, val = { n = ?59074, s = secret}] *
+                                    #[ptr = public, val = { n = ?59074, s = secret}] *
+                                    #public * #public * #public ->
+#[ptr = public, val = { n = ?59074, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] * #public *
+                                  #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf ABUFLEN::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?60325, s = secret}] *
+                                     #[ptr = public, val = { n = ?60329, s = secret}] *
+                                     #[ptr = public, val = { n = ?60333, s = secret}] *
+                                     #[ptr = public, val = { n = ?60337, s = secret}] *
+                                     #public * #public *
+                                     #[ptr = public, val = { n = ?60343, s = secret}] ->
+#[ptr = public, val = { n = ?60325, s = secret}] *
+#[ptr = public, val = { n = ?60329, s = secret}] *
+#[ptr = public, val = { n = ?60333, s = secret}] *
+#[ptr = public, val = { n = ?60337, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?60343 <= ?60337 ?60333 ?60329 ?60325, 
+
+modmsf ABUFLEN::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _sha3_512A_A33 : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _sha3_512A_A64 : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake256_A128__A32_A1 : #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake256x4_A128__A32_A1 : #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake128_absorb_A32_A2 : #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake128x4_absorb_A32_A2 : #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake128_squeeze3blocks : #[ptr = public, val = secret] *
+                                  #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake128_next_state : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake128x4_squeeze3blocks : #[ptr = public, val = secret] *
+                                    #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?62391, s = secret}] *
+                                     #public * #public * #public * #public *
+                                     #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?62391, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?62739, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?62739, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?62894, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?62894, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?63025, s = secret}] *
+                                           #public * #public * #public *
+                                           #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?63025, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?63129, s = ?63128}] *
+                                   #public * #public * #public *
+                                   #poly = { n = ?63129, s = ?63134} ->
+#[ptr = public, val = { n = ?63129, s = ?63128}] * #public * #public
+output corruption: #poly = { n = public, s = ?63134}
+ constraints:
+?63134 <= ?63128, 
+
+modmsf APK::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?63285, s = ?63284}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?63285, s = ?63290} ->
+#[ptr = public, val = { n = ?63285, s = ?63284}] * #public * #public
+output corruption: #poly = { n = public, s = ?63290}
+ constraints:
+?63290 <= ?63284, 
+
+modmsf APK::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?63396, s = ?63389}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?63396, s = ?63395} ->
+#[ptr = public, val = { n = ?63396, s = ?63389}] * #public * #public
+output corruption: #poly = { n = public, s = ?63395}
+ constraints:
+?63395 <= ?63389, 
+
+modmsf APK::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?63495, s = secret}] *
+                                  #public * #public ->
+#public * #poly = { n = ?63495, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?63620, s = ?63619}] *
+                                   #public *
+                                   #poly = { n = ?63620, s = ?63625} *
+                                   #public ->
+#[ptr = public, val = { n = ?63620, s = ?63619}] * #public
+output corruption: #poly = { n = public, s = ?63625}
+ constraints:
+?63625 <= ?63619, 
+
+modmsf APK::__addstate : #[ptr = public, val = { n = ?63778, s = secret}] *
+                         #public *
+                         #[ptr = public, val = { n = ?63778, s = secret}] *
+                         #public * #public * #public ->
+#[ptr = public, val = { n = ?63778, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__absorb : #[ptr = public, val = secret] * #public *
+                       #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__dumpstate : #[ptr = public, val = { n = ?64453, s = secret}] *
+                          #public * #public *
+                          #[ptr = public, val = { n = ?64453, s = secret}] ->
+#[ptr = public, val = { n = ?64453, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__squeeze : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__addstate_avx2 : #poly = { n = ?64847, s = secret} * #public *
+                              #[ptr = public, val = { n = ?64847, s = secret}] *
+                              #public * #public * #public ->
+#poly = { n = ?64847, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__absorb_avx2 : #poly = { n = ?65197, s = secret} * #public *
+                            #[ptr = public, val = { n = ?65197, s = secret}] *
+                            #public * #public ->
+#poly = { n = ?65197, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf APK::__dumpstate_avx2 : #[ptr = public, val = { n = ?65381, s = ?65374}] *
+                               #public * #public *
+                               #poly = { n = ?65381, s = ?65380} ->
+#[ptr = public, val = { n = ?65381, s = ?65374}] * #public
+output corruption: #poly = { n = public, s = ?65380}
+ constraints:
+?65380 <= ?65374, 
+
+modmsf APK::__squeeze_avx2 : #poly = { n = ?65790, s = secret} *
+                             #[ptr = public, val = { n = ?65792, s = secret}] *
+                             #public ->
+#poly = { n = ?65790, s = secret} *
+#[ptr = public, val = { n = ?65792, s = secret}]
+output corruption: #transient
+ constraints:
+?65790 <= ?65792, 
+
+modmsf APK::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?65904, s = secret}] *
+                                      #public *
+                                      #[ptr = public, val = { n = ?65904, s = secret}] *
+                                      #public * #public * #public ->
+#[ptr = public, val = { n = ?65904, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] * #public *
+                                    #[ptr = public, val = secret] * #public *
+                                    #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__addstate_avx2x4 : #[ptr = public, val = { n = ?66341, s = secret}] *
+                                #public *
+                                #[ptr = public, val = { n = ?66341, s = secret}] *
+                                #[ptr = public, val = { n = ?66341, s = secret}] *
+                                #[ptr = public, val = { n = ?66341, s = secret}] *
+                                #[ptr = public, val = { n = ?66341, s = secret}] *
+                                #public * #public * #public ->
+#[ptr = public, val = { n = ?66341, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] *
+                              #[ptr = public, val = secret] * #public *
+                              #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf APK::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?67600, s = secret}] *
+                                 #[ptr = public, val = { n = ?67604, s = secret}] *
+                                 #[ptr = public, val = { n = ?67608, s = secret}] *
+                                 #[ptr = public, val = { n = ?67612, s = secret}] *
+                                 #public * #public *
+                                 #[ptr = public, val = { n = ?67618, s = secret}] ->
+#[ptr = public, val = { n = ?67600, s = secret}] *
+#[ptr = public, val = { n = ?67604, s = secret}] *
+#[ptr = public, val = { n = ?67608, s = secret}] *
+#[ptr = public, val = { n = ?67612, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?67618 <= ?67612 ?67608 ?67604 ?67600, 
+
+modmsf APK::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?68574, s = secret}] *
+                                       #public * #public * #public *
+                                       #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?68574, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?68922, s = secret}] *
+                                        #public * #public * #public *
+                                        #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?68922, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?69077, s = secret}] *
+                                        #public * #public * #public *
+                                        #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?69077, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?69208, s = secret}] *
+                                             #public * #public * #public *
+                                             #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?69208, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?69312, s = ?69311}] *
+                                     #public * #public * #public *
+                                     #poly = { n = ?69312, s = ?69317} ->
+#[ptr = public, val = { n = ?69312, s = ?69311}] * #public * #public
+output corruption: #poly = { n = public, s = ?69317}
+ constraints:
+?69317 <= ?69311, 
+
+modmsf AETA1::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?69474, s = ?69467}] *
+                                      #public * #public * #public *
+                                      #poly = { n = ?69474, s = ?69473} ->
+#[ptr = public, val = { n = ?69474, s = ?69467}] * #public * #public
+output corruption: #poly = { n = public, s = ?69473}
+ constraints:
+?69473 <= ?69467, 
+
+modmsf AETA1::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?69573, s = ?69572}] *
+                                      #public * #public * #public *
+                                      #poly = { n = ?69573, s = ?69578} ->
+#[ptr = public, val = { n = ?69573, s = ?69572}] * #public * #public
+output corruption: #poly = { n = public, s = ?69578}
+ constraints:
+?69578 <= ?69572, 
+
+modmsf AETA1::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?69678, s = secret}] *
+                                    #public * #public ->
+#public * #poly = { n = ?69678, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?69803, s = ?69802}] *
+                                     #public *
+                                     #poly = { n = ?69803, s = ?69808} *
+                                     #public ->
+#[ptr = public, val = { n = ?69803, s = ?69802}] * #public
+output corruption: #poly = { n = public, s = ?69808}
+ constraints:
+?69808 <= ?69802, 
+
+modmsf AETA1::__addstate : #[ptr = public, val = { n = ?69957, s = secret}] *
+                           #public *
+                           #[ptr = public, val = { n = ?69957, s = secret}] *
+                           #public * #public * #public ->
+#[ptr = public, val = { n = ?69957, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__absorb : #[ptr = public, val = secret] * #public *
+                         #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__dumpstate : #[ptr = public, val = { n = ?70642, s = secret}] *
+                            #public * #public *
+                            #[ptr = public, val = { n = ?70642, s = secret}] ->
+#[ptr = public, val = { n = ?70642, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__squeeze : #[ptr = public, val = secret] *
+                          #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__addstate_avx2 : #poly = { n = ?71054, s = secret} * #public *
+                                #[ptr = public, val = { n = ?71054, s = secret}] *
+                                #public * #public * #public ->
+#poly = { n = ?71054, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__absorb_avx2 : #poly = { n = ?71404, s = secret} * #public *
+                              #[ptr = public, val = { n = ?71404, s = secret}] *
+                              #public * #public ->
+#poly = { n = ?71404, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf AETA1::__dumpstate_avx2 : #[ptr = public, val = { n = ?71588, s = ?71587}] *
+                                 #public * #public *
+                                 #poly = { n = ?71588, s = ?71593} ->
+#[ptr = public, val = { n = ?71588, s = ?71587}] * #public
+output corruption: #poly = { n = public, s = ?71593}
+ constraints:
+?71593 <= ?71587, 
+
+modmsf AETA1::__squeeze_avx2 : #poly = { n = ?72003, s = secret} *
+                               #[ptr = public, val = { n = ?72005, s = secret}] *
+                               #public ->
+#poly = { n = ?72003, s = secret} *
+#[ptr = public, val = { n = ?72005, s = secret}]
+output corruption: #transient
+ constraints:
+?72003 <= ?72005, 
+
+modmsf AETA1::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?72123, s = secret}] *
+                                        #public *
+                                        #[ptr = public, val = { n = ?72123, s = secret}] *
+                                        #public * #public * #public ->
+#[ptr = public, val = { n = ?72123, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] *
+                                      #public *
+                                      #[ptr = public, val = secret] *
+                                      #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__addstate_avx2x4 : #[ptr = public, val = { n = ?72578, s = secret}] *
+                                  #public *
+                                  #[ptr = public, val = { n = ?72578, s = secret}] *
+                                  #[ptr = public, val = { n = ?72578, s = secret}] *
+                                  #[ptr = public, val = { n = ?72578, s = secret}] *
+                                  #[ptr = public, val = { n = ?72578, s = secret}] *
+                                  #public * #public * #public ->
+#[ptr = public, val = { n = ?72578, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] * #public *
+                                #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AETA1::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?73831, s = secret}] *
+                                   #[ptr = public, val = { n = ?73835, s = secret}] *
+                                   #[ptr = public, val = { n = ?73839, s = secret}] *
+                                   #[ptr = public, val = { n = ?73843, s = secret}] *
+                                   #public * #public *
+                                   #[ptr = public, val = { n = ?73849, s = secret}] ->
+#[ptr = public, val = { n = ?73831, s = secret}] *
+#[ptr = public, val = { n = ?73835, s = secret}] *
+#[ptr = public, val = { n = ?73839, s = secret}] *
+#[ptr = public, val = { n = ?73843, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?73849 <= ?73843 ?73839 ?73835 ?73831, 
+
+modmsf AETA1::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] *
+                                 #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__a_ilen_read_upto8_at : #[ptr = public, val = { n = ?74811, s = secret}] *
+                                      #public * #public * #public * #public *
+                                      #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?74811, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__a_ilen_read_upto16_at : #[ptr = public, val = { n = ?75159, s = secret}] *
+                                       #public * #public * #public *
+                                       #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?75159, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__a_ilen_read_upto32_at : #[ptr = public, val = { n = ?75314, s = secret}] *
+                                       #public * #public * #public *
+                                       #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?75314, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__a_ilen_read_bcast_upto8_at : #[ptr = public, val = { n = ?75445, s = secret}] *
+                                            #public * #public * #public *
+                                            #public * #public * #public ->
+#public * #public * #public * #public * #poly = { n = ?75445, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__a_ilen_write_upto8 : #[ptr = public, val = { n = ?75555, s = ?75548}] *
+                                    #public * #public * #public *
+                                    #poly = { n = ?75555, s = ?75554} ->
+#[ptr = public, val = { n = ?75555, s = ?75548}] * #public * #public
+output corruption: #poly = { n = public, s = ?75554}
+ constraints:
+?75554 <= ?75548, 
+
+modmsf AZCT::__a_ilen_write_upto16 : #[ptr = public, val = { n = ?75705, s = ?75704}] *
+                                     #public * #public * #public *
+                                     #poly = { n = ?75705, s = ?75710} ->
+#[ptr = public, val = { n = ?75705, s = ?75704}] * #public * #public
+output corruption: #poly = { n = public, s = ?75710}
+ constraints:
+?75710 <= ?75704, 
+
+modmsf AZCT::__a_ilen_write_upto32 : #[ptr = public, val = { n = ?75810, s = ?75809}] *
+                                     #public * #public * #public *
+                                     #poly = { n = ?75810, s = ?75815} ->
+#[ptr = public, val = { n = ?75810, s = ?75809}] * #public * #public
+output corruption: #poly = { n = public, s = ?75815}
+ constraints:
+?75815 <= ?75809, 
+
+modmsf AZCT::__a_rlen_read_upto8 : #[ptr = public, val = { n = ?75915, s = secret}] *
+                                   #public * #public ->
+#public * #poly = { n = ?75915, s = secret}
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__a_rlen_write_upto8 : #[ptr = public, val = { n = ?76040, s = ?76039}] *
+                                    #public *
+                                    #poly = { n = ?76040, s = ?76045} *
+                                    #public ->
+#[ptr = public, val = { n = ?76040, s = ?76039}] * #public
+output corruption: #poly = { n = public, s = ?76045}
+ constraints:
+?76045 <= ?76039, 
+
+modmsf AZCT::__addstate : #[ptr = public, val = { n = ?76194, s = secret}] *
+                          #public *
+                          #[ptr = public, val = { n = ?76194, s = secret}] *
+                          #public * #public * #public ->
+#[ptr = public, val = { n = ?76194, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__absorb : #[ptr = public, val = secret] * #public *
+                        #[ptr = public, val = secret] * #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__dumpstate : #[ptr = public, val = { n = ?76883, s = secret}] *
+                           #public * #public *
+                           #[ptr = public, val = { n = ?76883, s = secret}] ->
+#[ptr = public, val = { n = ?76883, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__squeeze : #[ptr = public, val = secret] *
+                         #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__addstate_avx2 : #poly = { n = ?77307, s = secret} * #public *
+                               #[ptr = public, val = { n = ?77307, s = secret}] *
+                               #public * #public * #public ->
+#poly = { n = ?77307, s = secret} * #public * #public
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__absorb_avx2 : #poly = { n = ?77657, s = secret} * #public *
+                             #[ptr = public, val = { n = ?77657, s = secret}] *
+                             #public * #public ->
+#poly = { n = ?77657, s = secret} * #public
+output corruption: #public
+ constraints:
+
+
+modmsf AZCT::__dumpstate_avx2 : #[ptr = public, val = { n = ?77845, s = ?77844}] *
+                                #public * #public *
+                                #poly = { n = ?77845, s = ?77850} ->
+#[ptr = public, val = { n = ?77845, s = ?77844}] * #public
+output corruption: #poly = { n = public, s = ?77850}
+ constraints:
+?77850 <= ?77844, 
+
+modmsf AZCT::__squeeze_avx2 : #poly = { n = ?78260, s = secret} *
+                              #[ptr = public, val = { n = ?78262, s = secret}] *
+                              #public ->
+#poly = { n = ?78260, s = secret} *
+#[ptr = public, val = { n = ?78262, s = secret}]
+output corruption: #transient
+ constraints:
+?78260 <= ?78262, 
+
+modmsf AZCT::__addstate_bcast_avx2x4 : #[ptr = public, val = { n = ?78384, s = secret}] *
+                                       #public *
+                                       #[ptr = public, val = { n = ?78384, s = secret}] *
+                                       #public * #public * #public ->
+#[ptr = public, val = { n = ?78384, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__absorb_bcast_avx2x4 : #[ptr = public, val = secret] *
+                                     #public *
+                                     #[ptr = public, val = secret] *
+                                     #public * #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__addstate_avx2x4 : #[ptr = public, val = { n = ?78831, s = secret}] *
+                                 #public *
+                                 #[ptr = public, val = { n = ?78831, s = secret}] *
+                                 #[ptr = public, val = { n = ?78831, s = secret}] *
+                                 #[ptr = public, val = { n = ?78831, s = secret}] *
+                                 #[ptr = public, val = { n = ?78831, s = secret}] *
+                                 #public * #public * #public ->
+#[ptr = public, val = { n = ?78831, s = secret}] * #public * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__absorb_avx2x4 : #[ptr = public, val = secret] * #public *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] * #public *
+                               #public ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf AZCT::__dumpstate_avx2x4 : #[ptr = public, val = { n = ?80100, s = secret}] *
+                                  #[ptr = public, val = { n = ?80104, s = secret}] *
+                                  #[ptr = public, val = { n = ?80108, s = secret}] *
+                                  #[ptr = public, val = { n = ?80112, s = secret}] *
+                                  #public * #public *
+                                  #[ptr = public, val = { n = ?80118, s = secret}] ->
+#[ptr = public, val = { n = ?80100, s = secret}] *
+#[ptr = public, val = { n = ?80104, s = secret}] *
+#[ptr = public, val = { n = ?80108, s = secret}] *
+#[ptr = public, val = { n = ?80112, s = secret}] * #public
+output corruption: #transient
+ constraints:
+?80118 <= ?80112 ?80108 ?80104 ?80100, 
+
+modmsf AZCT::__squeeze_avx2x4 : #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] *
+                                #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _sha3_256A_APK : #[ptr = public, val = secret] *
+                        #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake256_A32__AZCT : #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _shake256x4_AETA1__A32_A1 : #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] *
+                                   #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _poly_add2 : #[ptr = public, val = { n = ?81402, s = secret}] *
+                      #[ptr = public, val = { n = ?81402, s = secret}] ->
+#[ptr = public, val = { n = ?81402, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _poly_csubq : #[ptr = public, val = { n = ?81450, s = secret}] ->
+#[ptr = public, val = { n = ?81450, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __basemul16x : #poly = { n = ?81498, s = ?81497} *
+                      #poly = { n = ?81500, s = ?81499} *
+                      #poly = { n = ?81502, s = ?81501} *
+                      #poly = { n = ?81504, s = ?81503} *
+                      #poly = { n = ?81506, s = ?81505} *
+                      #poly = { n = ?81506, s = ?81505} *
+                      #poly = { n = ?81510, s = ?81509} *
+                      #poly = { n = ?81512, s = ?81511} * #public ->
+#poly = { n = ?81506, s = ?81505} * #poly = { n = ?81496, s = ?81495}
+output corruption: #public
+ constraints:
+?81503 <= ?81495 ?81505, ?81502 <= ?81496 ?81506, ?81501 <= ?81495 ?81505,
+?81500 <= ?81496 ?81506, ?81499 <= ?81495 ?81505, ?81498 <= ?81496 ?81506,
+?81497 <= ?81495 ?81505, ?81512 <= ?81496 ?81506, ?81511 <= ?81495 ?81505,
+?81510 <= ?81496 ?81506, ?81509 <= ?81495 ?81505, ?81504 <= ?81496 ?81506, 
+
+modmsf __poly_basemul_body : #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] *
+                             #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_basemul : #[ptr = public, val = secret] *
+                       #[ptr = public, val = secret] *
+                       #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_basemul_acc : #[ptr = public, val = secret] *
+                           #[ptr = public, val = secret] *
+                           #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_basemul_acc_red : #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _i_poly_frombytes : #[ptr = public, val = { n = ?81990, s = secret}] *
+                             #[ptr = public, val = { n = ?81990, s = secret}] ->
+#[ptr = public, val = { n = ?81990, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _poly_frommont : #[ptr = public, val = { n = ?82712, s = secret}] ->
+#[ptr = public, val = { n = ?82712, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _i_poly_frommsg : #[ptr = public, val = { n = ?82774, s = ?82773}] *
+                           #[ptr = public, val = { n = ?82774, s = ?82777}] ->
+#[ptr = public, val = { n = ?82774, s = ?82773}]
+output corruption: #poly = { n = public, s = ?82777}
+ constraints:
+?82777 <= ?82773, 
+
+nomodmsf __cbd2 : #[ptr = public, val = { n = ?82982, s = secret}] *
+                  #[ptr = public, val = { n = ?82982, s = secret}] ->
+#[ptr = public, val = { n = ?82982, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __cbd3 : #[ptr = public, val = { n = ?83200, s = secret}] *
+                  #[ptr = public, val = { n = ?83200, s = secret}] ->
+#[ptr = public, val = { n = ?83200, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __poly_cbd_eta1 : #[ptr = public, val = { n = ?83396, s = secret}] *
+                         #[ptr = public, val = { n = ?83396, s = secret}] ->
+#[ptr = public, val = { n = ?83396, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_getnoise_eta2 : #[ptr = transient, val = secret] *
+                             #[ptr = public, val = secret] * #secret ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_getnoise_eta1_4x : #[ptr = transient, val = secret] *
+                                #[ptr = transient, val = secret] *
+                                #[ptr = transient, val = secret] *
+                                #[ptr = transient, val = secret] *
+                                #[ptr = public, val = secret] * #secret ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _poly_getnoise_eta1122_4x : #[ptr = transient, val = secret] *
+                                   #[ptr = transient, val = secret] *
+                                   #[ptr = transient, val = secret] *
+                                   #[ptr = transient, val = secret] *
+                                   #[ptr = public, val = secret] * #secret ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] *
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __invntt___butterfly64x : #poly = { n = ?83926, s = ?83925} *
+                                   #poly = { n = ?83928, s = ?83927} *
+                                   #poly = { n = ?83930, s = ?83929} *
+                                   #poly = { n = ?83932, s = ?83931} *
+                                   #poly = { n = ?83934, s = ?83933} *
+                                   #poly = { n = ?83936, s = ?83935} *
+                                   #poly = { n = ?83938, s = ?83937} *
+                                   #poly = { n = ?83940, s = ?83939} *
+                                   #poly = { n = ?83942, s = ?83941} *
+                                   #poly = { n = ?83944, s = ?83943} *
+                                   #poly = { n = ?83946, s = ?83945} *
+                                   #poly = { n = ?83948, s = ?83947} *
+                                   #poly = { n = ?83950, s = ?83949} ->
+#poly = { n = ?83910, s = ?83909} * #poly = { n = ?83912, s = ?83911} *
+#poly = { n = ?83914, s = ?83913} * #poly = { n = ?83916, s = ?83915} *
+#poly = { n = ?83918, s = ?83917} * #poly = { n = ?83920, s = ?83919} *
+#poly = { n = ?83922, s = ?83921} * #poly = { n = ?83924, s = ?83923}
+output corruption: #public
+ constraints:
+?83935 <= ?83919 ?83911, ?83934 <= ?83918 ?83910, ?83933 <= ?83917 ?83909,
+?83932 <= ?83924 ?83916, ?83931 <= ?83923 ?83915, ?83930 <= ?83922 ?83914,
+?83929 <= ?83921 ?83913, ?83928 <= ?83920 ?83912, ?83927 <= ?83919 ?83911,
+?83926 <= ?83918 ?83910, ?83925 <= ?83917 ?83909,
+?83950 <= ?83924 ?83922 ?83920 ?83918, ?83949 <= ?83923 ?83921 ?83919 ?83917,
+?83948 <= ?83924 ?83922, ?83947 <= ?83923 ?83921, ?83946 <= ?83920 ?83918,
+?83945 <= ?83919 ?83917, ?83944 <= ?83924 ?83922, ?83943 <= ?83923 ?83921,
+?83942 <= ?83920 ?83918, ?83941 <= ?83919 ?83917, ?83940 <= ?83924 ?83916,
+?83939 <= ?83923 ?83915, ?83938 <= ?83922 ?83914, ?83937 <= ?83921 ?83913,
+?83936 <= ?83920 ?83912, 
+
+modmsf _poly_invntt : #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __butterfly64x : #poly = { n = ?86248, s = ?86247} *
+                          #poly = { n = ?86250, s = ?86249} *
+                          #poly = { n = ?86252, s = ?86251} *
+                          #poly = { n = ?86254, s = ?86253} *
+                          #poly = { n = ?86256, s = ?86255} *
+                          #poly = { n = ?86258, s = ?86257} *
+                          #poly = { n = ?86260, s = ?86259} *
+                          #poly = { n = ?86262, s = ?86261} *
+                          #poly = { n = ?86264, s = ?86263} *
+                          #poly = { n = ?86266, s = ?86265} *
+                          #poly = { n = ?86268, s = ?86267} *
+                          #poly = { n = ?86270, s = ?86269} *
+                          #poly = { n = ?86272, s = ?86271} ->
+#poly = { n = ?86232, s = ?86231} * #poly = { n = ?86234, s = ?86233} *
+#poly = { n = ?86236, s = ?86235} * #poly = { n = ?86238, s = ?86237} *
+#poly = { n = ?86240, s = ?86239} * #poly = { n = ?86242, s = ?86241} *
+#poly = { n = ?86244, s = ?86243} * #poly = { n = ?86246, s = ?86245}
+output corruption: #public
+ constraints:
+?86271 <= ?86239 ?86237 ?86235 ?86233 ?86231 ?86245 ?86243 ?86241,
+?86270 <= ?86238 ?86236 ?86246 ?86244, ?86269 <= ?86237 ?86235 ?86245 ?86243,
+?86268 <= ?86234 ?86232 ?86242 ?86240, ?86267 <= ?86239 ?86233 ?86231 ?86241,
+?86266 <= ?86238 ?86236 ?86246 ?86244, ?86265 <= ?86237 ?86235 ?86245 ?86243,
+?86264 <= ?86234 ?86232 ?86242 ?86240, ?86263 <= ?86239 ?86233 ?86231 ?86241,
+?86262 <= ?86238 ?86246, ?86261 <= ?86237 ?86245, ?86260 <= ?86236 ?86244,
+?86259 <= ?86235 ?86243, ?86258 <= ?86234 ?86242, ?86257 <= ?86233 ?86241,
+?86256 <= ?86232 ?86240, ?86255 <= ?86239 ?86231, ?86254 <= ?86238 ?86246,
+?86253 <= ?86237 ?86245, ?86252 <= ?86236 ?86244, ?86251 <= ?86235 ?86243,
+?86250 <= ?86234 ?86242, ?86249 <= ?86233 ?86241, ?86248 <= ?86232 ?86240,
+?86247 <= ?86239 ?86231,
+?86272 <= ?86238 ?86236 ?86234 ?86232 ?86246 ?86244 ?86242 ?86240, 
+
+modmsf _poly_ntt : #[ptr = public, val = { n = ?86336, s = secret}] ->
+#[ptr = public, val = { n = ?86336, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __poly_reduce : #[ptr = public, val = { n = ?88462, s = secret}] ->
+#[ptr = public, val = { n = ?88462, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _poly_sub : #[ptr = public, val = { n = ?88518, s = secret}] *
+                     #[ptr = public, val = { n = ?88518, s = secret}] *
+                     #[ptr = public, val = { n = ?88518, s = secret}] ->
+#[ptr = public, val = { n = ?88518, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _i_poly_tobytes : #[ptr = public, val = { n = ?88582, s = secret}] *
+                           #[ptr = public, val = { n = ?88586, s = secret}] ->
+#[ptr = public, val = { n = ?88582, s = secret}] *
+#[ptr = public, val = { n = ?88586, s = secret}]
+output corruption: #transient
+ constraints:
+?88586 <= ?88582, 
+
+nomodmsf _i_poly_tomsg : #[ptr = public, val = { n = ?89211, s = secret}] *
+                         #[ptr = public, val = { n = ?89215, s = secret}] ->
+#[ptr = public, val = { n = ?89211, s = secret}] *
+#[ptr = public, val = { n = ?89215, s = secret}]
+output corruption: #transient
+ constraints:
+?89215 <= ?89211, 
+
+nomodmsf __polyvec_add2 : #poly = { n = ?89308, s = secret} *
+                          #poly = { n = ?89308, s = secret} ->
+#poly = { n = ?89308, s = secret}
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __polyvec_csubq : #poly = { n = ?89335, s = secret} ->
+#poly = { n = ?89335, s = secret}
+output corruption: #transient
+ constraints:
+
+
+modmsf __polyvec_invntt : #secret ->
+#secret
+output corruption: #transient
+ constraints:
+
+
+modmsf __polyvec_ntt : #poly = { n = ?89372, s = secret} ->
+#poly = { n = ?89372, s = secret}
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __polyvec_reduce : #poly = { n = ?89391, s = secret} ->
+#poly = { n = ?89391, s = secret}
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_frombytes : #[ptr = public, val = secret] ->
+#secret
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_tobytes : #[ptr = public, val = { n = ?89443, s = secret}] *
+                               #poly = { n = ?89443, s = secret} ->
+#[ptr = public, val = { n = ?89443, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __polyvec_pointwise_acc : #secret * #secret * #secret * #public ->
+#secret
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _i_poly_compress_dv4 : #[ptr = public, val = { n = ?89557, s = secret}] *
+                                #[ptr = public, val = { n = ?89561, s = secret}] ->
+#[ptr = public, val = { n = ?89557, s = secret}] *
+#[ptr = public, val = { n = ?89561, s = secret}]
+output corruption: #transient
+ constraints:
+?89561 <= ?89557, 
+
+nomodmsf _i_poly_decompress_dv4 : #[ptr = public, val = { n = ?89696, s = secret}] *
+                                  #[ptr = public, val = { n = ?89696, s = secret}] ->
+#[ptr = public, val = { n = ?89696, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf _i_poly_compress_dv5 : #[ptr = public, val = { n = ?89782, s = secret}] *
+                                #[ptr = public, val = { n = ?89786, s = secret}] ->
+#[ptr = public, val = { n = ?89782, s = secret}] *
+#[ptr = public, val = { n = ?89786, s = secret}]
+output corruption: #transient
+ constraints:
+?89786 <= ?89782, 
+
+nomodmsf _i_poly_decompress_dv5 : #[ptr = public, val = { n = ?89947, s = secret}] *
+                                  #[ptr = public, val = { n = ?89947, s = secret}] ->
+#[ptr = public, val = { n = ?89947, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_decompress_du10 : #[ptr = public, val = { n = ?90035, s = secret}] *
+                                       #[ptr = public, val = { n = ?90035, s = secret}] ->
+#[ptr = public, val = { n = ?90035, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_compress_du10 : #[ptr = public, val = { n = ?90145, s = secret}] *
+                                     #poly = { n = ?90145, s = secret} ->
+#[ptr = public, val = { n = ?90145, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_decompress_du11 : #[ptr = public, val = { n = ?90322, s = secret}] *
+                                       #[ptr = public, val = { n = ?90322, s = secret}] ->
+#[ptr = public, val = { n = ?90322, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __i_polyvec_compress_du11 : #[ptr = public, val = { n = ?90452, s = secret}] *
+                                     #poly = { n = ?90452, s = secret} ->
+#[ptr = public, val = { n = ?90452, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf _i_poly_compress : #[ptr = public, val = { n = ?90641, s = secret}] *
+                          #[ptr = public, val = { n = ?90645, s = secret}] ->
+#[ptr = public, val = { n = ?90641, s = secret}] *
+#[ptr = public, val = { n = ?90645, s = secret}]
+output corruption: #transient
+ constraints:
+?90645 <= ?90641, 
+
+modmsf _i_poly_decompress : #[ptr = public, val = { n = ?90679, s = secret}] *
+                            #[ptr = public, val = { n = ?90679, s = secret}] ->
+#[ptr = public, val = { n = ?90679, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __i_polyvec_compress : #[ptr = public, val = { n = ?90714, s = secret}] *
+                              #poly = { n = ?90714, s = secret} ->
+#[ptr = public, val = { n = ?90714, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+modmsf __i_polyvec_decompress : #[ptr = public, val = { n = ?90743, s = secret}] *
+                                #[ptr = public, val = { n = ?90743, s = secret}] ->
+#[ptr = public, val = { n = ?90743, s = secret}]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __gen_matrix_buf_rejection_filter48 : #[ptr = public, val = { n = ?90786, s = secret}] *
+                                               #public *
+                                               #[ptr = public, val = { n = ?90786, s = secret}] *
+                                               #public *
+                                               #poly = { n = ?90786, s = secret} *
+                                               #poly = { n = ?90786, s = secret} *
+                                               #secret *
+                                               #[ptr = public, val = { n = ?90786, s = secret}] *
+                                               #poly = { n = ?90786, s = secret} *
+                                               #msf ->
+#[ptr = public, val = { n = ?90786, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __gen_matrix_buf_rejection_filter24 : #[ptr = public, val = { n = ?91048, s = secret}] *
+                                               #public *
+                                               #[ptr = public, val = { n = ?91048, s = secret}] *
+                                               #public *
+                                               #poly = { n = ?91048, s = secret} *
+                                               #poly = { n = ?91048, s = secret} *
+                                               #secret *
+                                               #[ptr = public, val = { n = ?91048, s = secret}] *
+                                               #poly = { n = ?91048, s = secret} *
+                                               #msf ->
+#[ptr = public, val = { n = ?91048, s = secret}] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf _gen_matrix_buf_rejection : #[ptr = public, val = { n = ?91200, s = secret}] *
+                                   #public *
+                                   #[ptr = public, val = { n = ?91200, s = secret}] *
+                                   #public * #msf ->
+#[ptr = public, val = { n = ?91200, s = secret}] * #public * #msf
+output corruption: #transient
+ constraints:
+
+
+nomodmsf gen_matrix_get_indexes : #public * #public ->
+#transient
+output corruption: #public
+ constraints:
+
+
+modmsf __gen_matrix_fill_polynomial : #[ptr = transient, val = secret] *
+                                      #[ptr = public, val = secret] * #msf ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #msf
+output corruption: #transient
+ constraints:
+
+
+modmsf _gen_matrix_sample_four_polynomials : #[ptr = transient, val = secret] *
+                                             #[ptr = transient, val = secret] *
+                                             #[ptr = public, val = secret] *
+                                             #public * #public ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __gen_matrix_sample_one_polynomial : #[ptr = transient, val = secret] *
+                                            #[ptr = transient, val = secret] *
+                                            #[ptr = public, val = secret] *
+                                            #secret ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf _gen_matrix_avx2 : #[ptr = public, val = secret] *
+                          #[ptr = public, val = secret] * #public ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __indcpa_keypair : #[ptr = transient, val = secret] *
+                          #[ptr = transient, val = secret] *
+                          #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __indcpa_enc : #[ptr = transient, val = secret] *
+                      #[ptr = public, val = secret] *
+                      #[ptr = public, val = secret] *
+                      #[ptr = transient, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __indcpa_dec : #[ptr = public, val = secret] *
+                      #[ptr = public, val = secret] *
+                      #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+nomodmsf __verify : #[ptr = public, val = { n = ?93408, s = secret}] *
+                    #[ptr = public, val = { n = ?93408, s = secret}] ->
+#poly = { n = ?93408, s = secret}
+output corruption: #public
+ constraints:
+
+
+nomodmsf __cmov : #[ptr = public, val = { n = ?93474, s = ?93473}] *
+                  #[ptr = public, val = { n = ?93474, s = ?93473}] *
+                  #poly = { n = ?93474, s = ?93473} ->
+#[ptr = public, val = { n = ?93474, s = ?93473}]
+output corruption: #public
+ constraints:
+
+
+modmsf __crypto_kem_keypair_jazz : #[ptr = transient, val = secret] *
+                                   #[ptr = transient, val = secret] *
+                                   #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_enc_jazz : #[ptr = transient, val = secret] *
+                               #[ptr = transient, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_dec_jazz : #[ptr = transient, val = secret] *
+                               #[ptr = public, val = secret] *
+                               #[ptr = public, val = secret] ->
+#[ptr = public, val = secret]
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_check_pk_jazz : #[ptr = public, val = secret] ->
+#public
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_check_sk_jazz : #[ptr = public, val = secret] ->
+#public
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_encaps_derand_jazz : #[ptr = transient, val = secret] *
+                                         #[ptr = transient, val = secret] *
+                                         #[ptr = public, val = secret] *
+                                         #[ptr = transient, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf __crypto_kem_decaps_jazz : #[ptr = transient, val = secret] *
+                                  #[ptr = transient, val = secret] *
+                                  #[ptr = public, val = secret] ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf jade_kem_mlkem_mlkem1024_amd64_avx2_keypair_derand : #[ptr = transient, val = secret] *
+                                                            #[ptr = transient, val = secret] *
+                                                            #[ptr = transient, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand : #[ptr = transient, val = secret] *
+                                                        #[ptr = transient, val = secret] *
+                                                        #[ptr = transient, val = secret] *
+                                                        #[ptr = transient, val = secret] ->
+#[ptr = public, val = secret] * #[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf jade_kem_mlkem_mlkem1024_amd64_avx2_dec : #[ptr = transient, val = secret] *
+                                                 #[ptr = transient, val = secret] *
+                                                 #[ptr = transient, val = secret] ->
+#[ptr = public, val = secret] * #public
+output corruption: #transient
+ constraints:
+
+
+modmsf jade_kem_mlkem_mlkem1024_amd64_avx2_check_pk : #[ptr = transient, val = secret] ->
+#public
+output corruption: #transient
+ constraints:
+
+
+modmsf jade_kem_mlkem_mlkem1024_amd64_avx2_check_sk : #[ptr = transient, val = secret] ->
+#public
+output corruption: #transient
+ constraints:
+
+*/

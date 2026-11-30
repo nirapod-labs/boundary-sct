@@ -1,0 +1,1526 @@
+### mlkem768 crf16: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 16 mlkem/avx2/sct/768/jmlkem.jazz
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk PASS (depth 2, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk PASS (depth 2, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec PASS (depth 5, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand PASS (depth 5, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand PASS (depth 5, cap 16)
+  exit 0, 2.29 s, PASS 5, FAIL 0
+SUMMARY	mlkem768	crf16	0	5	0	2.29
+### mlkem768 crf8: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 8 mlkem/avx2/sct/768/jmlkem.jazz
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk PASS (depth 2, cap 8)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk PASS (depth 2, cap 8)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec PASS (depth 5, cap 8)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand PASS (depth 5, cap 8)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand PASS (depth 5, cap 8)
+  exit 0, 2.32 s, PASS 5, FAIL 0, assembly identical to crf16
+SUMMARY	mlkem768	crf8	0	5	0	2.32
+### mlkem768 crf4: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 4 mlkem/avx2/sct/768/jmlkem.jazz
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk PASS (depth 2, cap 4)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk PASS (depth 2, cap 4)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+  exit 1, 2.15 s, PASS 2, FAIL 3, assembly identical to crf16
+SUMMARY	mlkem768	crf4	1	2	3	2.15
+### mlkem768 crf: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence mlkem/avx2/sct/768/jmlkem.jazz
+  exit 0, 2.42 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	mlkem768	crf	0	0	0	2.42
+### mlkem768 cr16: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs -check-boundary 16 mlkem/avx2/sct/768/jmlkem.jazz
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+  exit 1, 2.34 s, PASS 0, FAIL 5, assembly DIFFERS from crf16
+SUMMARY	mlkem768	cr16	1	0	5	2.34
+### mlkem768 none16: jasminc -arch=x86-64 -system linux -call-conv linux -check-boundary 16 mlkem/avx2/sct/768/jmlkem.jazz
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_sk PASS (depth 2, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_check_pk PASS (depth 2, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_dec PASS (depth 5, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand PASS (depth 5, cap 16)
+check-boundary: jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand PASS (depth 5, cap 16)
+  exit 0, 3.49 s, PASS 5, FAIL 0, assembly DIFFERS from crf16
+SUMMARY	mlkem768	none16	0	5	0	3.49
+### depth cross-check mlkem768 (calldepth.py on the crf16 assembly)
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_sk                  checker 2  calldepth 2  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_check_pk                  checker 2  calldepth 2  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_dec                       checker 5  calldepth 5  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand                checker 5  calldepth 5  same
+  jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand            checker 5  calldepth 5  same
+  exports 5, depth mismatches 0
+
+### mldsa65 crf16: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 16 mldsa/avx2/sct/65/mldsa.jazz
+check-boundary: ml_dsa_65_verify PASS (depth 4, cap 16)
+check-boundary: ml_dsa_65_sign PASS (depth 4, cap 16)
+check-boundary: ml_dsa_65_keygen PASS (depth 3, cap 16)
+  exit 0, 6.01 s, PASS 3, FAIL 0
+SUMMARY	mldsa65	crf16	0	3	0	6.01
+### mldsa65 crf8: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 8 mldsa/avx2/sct/65/mldsa.jazz
+check-boundary: ml_dsa_65_verify PASS (depth 4, cap 8)
+check-boundary: ml_dsa_65_sign PASS (depth 4, cap 8)
+check-boundary: ml_dsa_65_keygen PASS (depth 3, cap 8)
+  exit 0, 5.47 s, PASS 3, FAIL 0, assembly identical to crf16
+SUMMARY	mldsa65	crf8	0	3	0	5.47
+### mldsa65 crf4: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 4 mldsa/avx2/sct/65/mldsa.jazz
+check-boundary: ml_dsa_65_verify PASS (depth 4, cap 4)
+check-boundary: ml_dsa_65_sign PASS (depth 4, cap 4)
+check-boundary: ml_dsa_65_keygen PASS (depth 3, cap 4)
+  exit 0, 5.40 s, PASS 3, FAIL 0, assembly identical to crf16
+SUMMARY	mldsa65	crf4	0	3	0	5.40
+### mldsa65 crf: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs-fence mldsa/avx2/sct/65/mldsa.jazz
+  exit 0, 4.40 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	mldsa65	crf	0	0	0	4.40
+### mldsa65 cr16: jasminc -arch=x86-64 -system linux -call-conv linux -clear-regs -check-boundary 16 mldsa/avx2/sct/65/mldsa.jazz
+check-boundary: ml_dsa_65_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: ml_dsa_65_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: ml_dsa_65_keygen FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+  exit 1, 4.67 s, PASS 0, FAIL 3, assembly DIFFERS from crf16
+SUMMARY	mldsa65	cr16	1	0	3	4.67
+### mldsa65 none16: jasminc -arch=x86-64 -system linux -call-conv linux -check-boundary 16 mldsa/avx2/sct/65/mldsa.jazz
+check-boundary: ml_dsa_65_verify PASS (depth 4, cap 16)
+check-boundary: ml_dsa_65_sign PASS (depth 4, cap 16)
+check-boundary: ml_dsa_65_keygen PASS (depth 3, cap 16)
+  exit 0, 5.31 s, PASS 3, FAIL 0, assembly DIFFERS from crf16
+SUMMARY	mldsa65	none16	0	3	0	5.31
+### depth cross-check mldsa65 (calldepth.py on the crf16 assembly)
+  ml_dsa_65_verify                                             checker 4  calldepth 4  same
+  ml_dsa_65_sign                                               checker 4  calldepth 4  same
+  ml_dsa_65_keygen                                             checker 3  calldepth 3  same
+  exports 3, depth mismatches 0
+
+### secp256k1-x86_64 crf16: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 16)
+check-boundary: jz_keypair_create PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 16)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 16)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 16)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 16)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 16)
+check-boundary: jz_scalar_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 16)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 16)
+  exit 0, 9.28 s, PASS 19, FAIL 0
+SUMMARY	secp256k1-x86_64	crf16	0	19	0	9.28
+### secp256k1-x86_64 crf8: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 8 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 8)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 8)
+check-boundary: jz_keypair_create PASS (depth 3, cap 8)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 8)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 8)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 8)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 8)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 8)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 8)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 8)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 8)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 8)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 8)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 8)
+check-boundary: jz_scalar_check PASS (depth 0, cap 8)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 8)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 8)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 8)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 8)
+  exit 0, 9.26 s, PASS 19, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-x86_64	crf8	0	19	0	9.26
+### secp256k1-x86_64 crf4: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 4 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 4)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 4)
+check-boundary: jz_keypair_create PASS (depth 3, cap 4)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 4)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 4)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 4)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 4)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 4)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 4)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 4)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 4)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 4)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 4)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 4)
+check-boundary: jz_scalar_check PASS (depth 0, cap 4)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 4)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 4)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 4)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 4)
+  exit 0, 9.24 s, PASS 19, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-x86_64	crf4	0	19	0	9.24
+### secp256k1-x86_64 crf: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence $SECP/src/jasmin/secp256k1.jazz
+  exit 0, 7.61 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-x86_64	crf	0	0	0	7.61
+### secp256k1-x86_64 cr16: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_keypair_sec FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_keypair_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_combine_get FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_combine_add FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_tweak_mul FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_seckey_tweak_mul FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_seckey_tweak_add FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_seckey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_ecdsa_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_ecdsa_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_sig_normalize FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_scalar_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_decompress FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_pubkey_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: jz_seckey_verify FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+  exit 1, 7.99 s, PASS 0, FAIL 19, assembly DIFFERS from crf16
+SUMMARY	secp256k1-x86_64	cr16	1	0	19	7.99
+### secp256k1-x86_64 none16: jasminc -arch x86-64 -call-conv linux -system linux -I ARCH=$SECP/src/jasmin/x86_64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_keypair_sec FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RAX, 1
+check-boundary: jz_keypair_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_combine_get FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_combine_add FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_tweak_mul FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_seckey_tweak_mul FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_seckey_tweak_add FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_seckey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_ecdsa_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_ecdsa_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_sig_normalize FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_scalar_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RAX, R10
+check-boundary: jz_pubkey_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_decompress FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_pubkey_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: jz_seckey_verify FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+  exit 1, 7.80 s, PASS 0, FAIL 19, assembly DIFFERS from crf16
+SUMMARY	secp256k1-x86_64	none16	1	0	19	7.80
+### depth cross-check secp256k1-x86_64 (calldepth.py on the crf16 assembly)
+  jz_keypair_xonly_tweak_add                                   checker 4  calldepth 4  same
+  jz_keypair_sec                                               checker 0  calldepth 0  same
+  jz_keypair_create                                            checker 3  calldepth 3  same
+  jz_pubkey_combine_get                                        checker 3  calldepth 3  same
+  jz_pubkey_combine_add                                        checker 2  calldepth 2  same
+  jz_pubkey_tweak_mul                                          checker 4  calldepth 4  same
+  jz_pubkey_tweak_add                                          checker 4  calldepth 4  same
+  jz_pubkey_negate                                             checker 0  calldepth 0  same
+  jz_seckey_tweak_mul                                          checker 0  calldepth 0  same
+  jz_seckey_tweak_add                                          checker 0  calldepth 0  same
+  jz_seckey_negate                                             checker 0  calldepth 0  same
+  jz_ecdsa_verify                                              checker 4  calldepth 4  same
+  jz_ecdsa_sign                                                checker 4  calldepth 4  same
+  jz_sig_normalize                                             checker 1  calldepth 1  same
+  jz_scalar_check                                              checker 0  calldepth 0  same
+  jz_pubkey_check                                              checker 0  calldepth 0  same
+  jz_pubkey_decompress                                         checker 2  calldepth 2  same
+  jz_pubkey_create                                             checker 3  calldepth 3  same
+  jz_seckey_verify                                             checker 0  calldepth 0  same
+  exports 19, depth mismatches 0
+
+### sha2-x86_64-portable crf16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 16 build/checker/sha2-x86_64-portable.jazz
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 PASS (depth 4, cap 16)
+  exit 0, 14.82 s, PASS 42, FAIL 0
+SUMMARY	sha2-x86_64-portable	crf16	0	42	0	14.82
+### sha2-x86_64-portable crf8: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 8 build/checker/sha2-x86_64-portable.jazz
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 PASS (depth 4, cap 8)
+  exit 0, 14.89 s, PASS 42, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-portable	crf8	0	42	0	14.89
+### sha2-x86_64-portable crf4: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 4 build/checker/sha2-x86_64-portable.jazz
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 PASS (depth 4, cap 4)
+  exit 1, 13.69 s, PASS 34, FAIL 8, assembly identical to crf16
+SUMMARY	sha2-x86_64-portable	crf4	1	34	8	13.69
+### sha2-x86_64-portable crf: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence build/checker/sha2-x86_64-portable.jazz
+  exit 0, 9.02 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-portable	crf	0	0	0	9.02
+### sha2-x86_64-portable cr16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs -check-boundary 16 build/checker/sha2-x86_64-portable.jazz
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+  exit 1, 9.56 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-portable	cr16	1	0	42	9.56
+### sha2-x86_64-portable none16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -check-boundary 16 build/checker/sha2-x86_64-portable.jazz
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_x8 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_portable::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+  exit 1, 9.25 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-portable	none16	1	0	42	9.25
+### depth cross-check sha2-x86_64-portable (calldepth.py on the crf16 assembly)
+  nirapod_sha2_jz_x86_64_portable__sha512_x4_final             checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512_x4_update            checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__sha512_x4_init_from         checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_portable__sha512_x4_init              checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha512_x4                   checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__sha256_x8_final             checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha256_x8_update            checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__sha256_x8_init_from         checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_portable__sha256_x8_init              checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha256_x8                   checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha512_final           checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha512_update          checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha512_init            checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha256_final           checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha256_update          checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha256_init            checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha512                 checker 6  calldepth 6  same
+  nirapod_sha2_jz_x86_64_portable__hmac_sha256                 checker 6  calldepth 6  same
+  nirapod_sha2_jz_x86_64_portable__sha512_256_final            checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha512_256_update           checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512_256_init             checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha512_224_final            checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha512_224_update           checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512_224_init             checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha512_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha512_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha384_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha384_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha384_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha256_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha256_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha256_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha224_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_portable__sha224_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha224_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_portable__sha512_256                  checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512_224                  checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha512                      checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha384                      checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha256                      checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_portable__sha224                      checker 4  calldepth 4  same
+  exports 42, depth mismatches 0
+
+### sha2-x86_64-shani crf16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 16 build/checker/sha2-x86_64-shani.jazz
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_update PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_update PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8 PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_update PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_init PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_update PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_update PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256 PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224 PASS (depth 3, cap 16)
+  exit 0, 8.97 s, PASS 42, FAIL 0
+SUMMARY	sha2-x86_64-shani	crf16	0	42	0	8.97
+### sha2-x86_64-shani crf8: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 8 build/checker/sha2-x86_64-shani.jazz
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_update PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_update PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8 PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_update PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_init PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_update PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_update PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256 PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224 PASS (depth 3, cap 8)
+  exit 0, 8.85 s, PASS 42, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-shani	crf8	0	42	0	8.85
+### sha2-x86_64-shani crf4: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 4 build/checker/sha2-x86_64-shani.jazz
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_update PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8 PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_update PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_init PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_update PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_update PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256 PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224 PASS (depth 3, cap 4)
+  exit 1, 7.75 s, PASS 37, FAIL 5, assembly identical to crf16
+SUMMARY	sha2-x86_64-shani	crf4	1	37	5	7.75
+### sha2-x86_64-shani crf: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -clear-regs-fence build/checker/sha2-x86_64-shani.jazz
+  exit 0, 4.51 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-shani	crf	0	0	0	4.51
+### sha2-x86_64-shani cr16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -clear-regs -check-boundary 16 build/checker/sha2-x86_64-shani.jazz
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_init FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+  exit 1, 5.00 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-shani	cr16	1	0	42	5.00
+### sha2-x86_64-shani none16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/shani -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/shani -I Sha512KernelX=$SHA2/src -check-boundary 16 build/checker/sha2-x86_64-shani.jazz
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RDX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RDX
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_x8 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256_init FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::hmac_sha256 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_update FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha256 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_shani::sha224 FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+  exit 1, 4.84 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-shani	none16	1	0	42	4.84
+### depth cross-check sha2-x86_64-shani (calldepth.py on the crf16 assembly)
+  nirapod_sha2_jz_x86_64_shani__sha512_x4_final                checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512_x4_update               checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_shani__sha512_x4_init_from            checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_shani__sha512_x4_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha512_x4                      checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_shani__sha256_x8_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha256_x8_update               checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha256_x8_init_from            checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_shani__sha256_x8_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha256_x8                      checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha512_final              checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha512_update             checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha512_init               checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha256_final              checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha256_update             checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha256_init               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha512                    checker 6  calldepth 6  same
+  nirapod_sha2_jz_x86_64_shani__hmac_sha256                    checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_shani__sha512_256_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha512_256_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512_256_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha512_224_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha512_224_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512_224_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha512_final                   checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha512_update                  checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512_init                    checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha384_final                   checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha384_update                  checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha384_init                    checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha256_final                   checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha256_update                  checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha256_init                    checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha224_final                   checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha224_update                  checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha224_init                    checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_shani__sha512_256                     checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512_224                     checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha512                         checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha384                         checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_shani__sha256                         checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_shani__sha224                         checker 3  calldepth 3  same
+  exports 42, depth mismatches 0
+
+### sha2-x86_64-avx2 crf16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -clear-regs-fence -check-boundary 16 build/checker/sha2-x86_64-avx2.jazz
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224 PASS (depth 4, cap 16)
+  exit 0, 10.71 s, PASS 42, FAIL 0
+SUMMARY	sha2-x86_64-avx2	crf16	0	42	0	10.71
+### sha2-x86_64-avx2 crf8: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -clear-regs-fence -check-boundary 8 build/checker/sha2-x86_64-avx2.jazz
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224 PASS (depth 4, cap 8)
+  exit 0, 10.76 s, PASS 42, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-avx2	crf8	0	42	0	10.76
+### sha2-x86_64-avx2 crf4: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -clear-regs-fence -check-boundary 4 build/checker/sha2-x86_64-avx2.jazz
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224 PASS (depth 4, cap 4)
+  exit 1, 10.10 s, PASS 38, FAIL 4, assembly identical to crf16
+SUMMARY	sha2-x86_64-avx2	crf4	1	38	4	10.10
+### sha2-x86_64-avx2 crf: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -clear-regs-fence build/checker/sha2-x86_64-avx2.jazz
+  exit 0, 6.03 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-x86_64-avx2	crf	0	0	0	6.03
+### sha2-x86_64-avx2 cr16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -clear-regs -check-boundary 16 build/checker/sha2-x86_64-avx2.jazz
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: cmp RAX, RAX
+  exit 1, 6.57 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-avx2	cr16	1	0	42	6.57
+### sha2-x86_64-avx2 none16: jasminc -arch x86-64 -system linux -stack-zero loop -stack-zero-size u256 -I Hash=$SHA2/src -I HashWord=$SHA2/src/x86_64 -I Sha256Kernel=$SHA2/src/x86_64/avx2 -I Sha512Kernel=$SHA2/src/x86_64/avx2 -I Sha256KernelX=$SHA2/src/x86_64/avx2 -I Sha512KernelX=$SHA2/src/x86_64/avx2 -check-boundary 16 build/checker/sha2-x86_64-avx2.jazz
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_x4 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov <mem>, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_x8 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+check-boundary: nirapod_sha2_jz_x86_64_avx2::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+  exit 1, 6.41 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-x86_64-avx2	none16	1	0	42	6.41
+### depth cross-check sha2-x86_64-avx2 (calldepth.py on the crf16 assembly)
+  nirapod_sha2_jz_x86_64_avx2__sha512_x4_final                 checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_x4_update                checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_x4_init_from             checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_x4_init                  checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_x4                       checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_x8_final                 checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_x8_update                checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_x8_init_from             checker 1  calldepth 1  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_x8_init                  checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_x8                       checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha512_final               checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha512_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha512_init                checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha256_final               checker 2  calldepth 2  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha256_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha256_init                checker 5  calldepth 5  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha512                     checker 6  calldepth 6  same
+  nirapod_sha2_jz_x86_64_avx2__hmac_sha256                     checker 6  calldepth 6  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_256_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_256_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_256_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_224_final                checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_224_update               checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_224_init                 checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_final                    checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_update                   checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_init                     checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha384_final                    checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha384_update                   checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha384_init                     checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_final                    checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_update                   checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha256_init                     checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha224_final                    checker 3  calldepth 3  same
+  nirapod_sha2_jz_x86_64_avx2__sha224_update                   checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha224_init                     checker 0  calldepth 0  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_256                      checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512_224                      checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha512                          checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha384                          checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha256                          checker 4  calldepth 4  same
+  nirapod_sha2_jz_x86_64_avx2__sha224                          checker 4  calldepth 4  same
+  exports 42, depth mismatches 0
+
+### secp256k1-aarch64 crf16: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 16)
+check-boundary: jz_keypair_create PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 16)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 16)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 16)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 16)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 16)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 16)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 16)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 16)
+check-boundary: jz_scalar_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 16)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 16)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 16)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 16)
+  exit 0, 15.68 s, PASS 19, FAIL 0
+SUMMARY	secp256k1-aarch64	crf16	0	19	0	15.68
+### secp256k1-aarch64 crf8: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 8 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 8)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 8)
+check-boundary: jz_keypair_create PASS (depth 3, cap 8)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 8)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 8)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 8)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 8)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 8)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 8)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 8)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 8)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 8)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 8)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 8)
+check-boundary: jz_scalar_check PASS (depth 0, cap 8)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 8)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 8)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 8)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 8)
+  exit 0, 15.56 s, PASS 19, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-aarch64	crf8	0	19	0	15.56
+### secp256k1-aarch64 crf4: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence -check-boundary 4 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add PASS (depth 4, cap 4)
+check-boundary: jz_keypair_sec PASS (depth 0, cap 4)
+check-boundary: jz_keypair_create PASS (depth 3, cap 4)
+check-boundary: jz_pubkey_combine_get PASS (depth 3, cap 4)
+check-boundary: jz_pubkey_combine_add PASS (depth 2, cap 4)
+check-boundary: jz_pubkey_tweak_mul PASS (depth 4, cap 4)
+check-boundary: jz_pubkey_tweak_add PASS (depth 4, cap 4)
+check-boundary: jz_pubkey_negate PASS (depth 0, cap 4)
+check-boundary: jz_seckey_tweak_mul PASS (depth 0, cap 4)
+check-boundary: jz_seckey_tweak_add PASS (depth 0, cap 4)
+check-boundary: jz_seckey_negate PASS (depth 0, cap 4)
+check-boundary: jz_ecdsa_verify PASS (depth 4, cap 4)
+check-boundary: jz_ecdsa_sign PASS (depth 4, cap 4)
+check-boundary: jz_sig_normalize PASS (depth 1, cap 4)
+check-boundary: jz_scalar_check PASS (depth 0, cap 4)
+check-boundary: jz_pubkey_check PASS (depth 0, cap 4)
+check-boundary: jz_pubkey_decompress PASS (depth 2, cap 4)
+check-boundary: jz_pubkey_create PASS (depth 3, cap 4)
+check-boundary: jz_seckey_verify PASS (depth 0, cap 4)
+  exit 0, 15.59 s, PASS 19, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-aarch64	crf4	0	19	0	15.59
+### secp256k1-aarch64 crf: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs-fence $SECP/src/jasmin/secp256k1.jazz
+  exit 0, 12.52 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	secp256k1-aarch64	crf	0	0	0	12.52
+### secp256k1-aarch64 cr16: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -clear-regs -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_keypair_sec FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_keypair_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_combine_get FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_combine_add FAIL (depth 2, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_tweak_mul FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_seckey_tweak_mul FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_seckey_tweak_add FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_seckey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_ecdsa_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_ecdsa_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_sig_normalize FAIL (depth 1, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_scalar_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_decompress FAIL (depth 2, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_pubkey_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: jz_seckey_verify FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+  exit 1, 12.95 s, PASS 0, FAIL 19, assembly DIFFERS from crf16
+SUMMARY	secp256k1-aarch64	cr16	1	0	19	12.95
+### secp256k1-aarch64 none16: jasminc -arch armv8a -system macosx -I ARCH=$SECP/src/jasmin/aarch64 -I SECP=$SECP/src/jasmin -stack-zero loop -stack-zero-size u64 -check-boundary 16 $SECP/src/jasmin/secp256k1.jazz
+check-boundary: jz_keypair_xonly_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_keypair_sec FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOVZ x0, 1, 0
+check-boundary: jz_keypair_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_combine_get FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_combine_add FAIL (depth 2, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_tweak_mul FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_tweak_add FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_seckey_tweak_mul FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_seckey_tweak_add FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_seckey_negate FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV x0, x1
+check-boundary: jz_ecdsa_verify FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_ecdsa_sign FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_sig_normalize FAIL (depth 1, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_scalar_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: EOR x0, x0, 1
+check-boundary: jz_pubkey_check FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_decompress FAIL (depth 2, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_pubkey_create FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: jz_seckey_verify FAIL (depth 0, cap 16): the last instruction of the body is not a fence: EOR x0, x0, 1
+  exit 1, 12.78 s, PASS 0, FAIL 19, assembly DIFFERS from crf16
+SUMMARY	secp256k1-aarch64	none16	1	0	19	12.78
+### depth cross-check secp256k1-aarch64 (calldepth.py on the crf16 assembly)
+  jz_keypair_xonly_tweak_add                                   checker 4  calldepth 4  same
+  jz_keypair_sec                                               checker 0  calldepth 0  same
+  jz_keypair_create                                            checker 3  calldepth 3  same
+  jz_pubkey_combine_get                                        checker 3  calldepth 3  same
+  jz_pubkey_combine_add                                        checker 2  calldepth 2  same
+  jz_pubkey_tweak_mul                                          checker 4  calldepth 4  same
+  jz_pubkey_tweak_add                                          checker 4  calldepth 4  same
+  jz_pubkey_negate                                             checker 0  calldepth 0  same
+  jz_seckey_tweak_mul                                          checker 0  calldepth 0  same
+  jz_seckey_tweak_add                                          checker 0  calldepth 0  same
+  jz_seckey_negate                                             checker 0  calldepth 0  same
+  jz_ecdsa_verify                                              checker 4  calldepth 4  same
+  jz_ecdsa_sign                                                checker 4  calldepth 4  same
+  jz_sig_normalize                                             checker 1  calldepth 1  same
+  jz_scalar_check                                              checker 0  calldepth 0  same
+  jz_pubkey_check                                              checker 0  calldepth 0  same
+  jz_pubkey_decompress                                         checker 2  calldepth 2  same
+  jz_pubkey_create                                             checker 3  calldepth 3  same
+  jz_seckey_verify                                             checker 0  calldepth 0  same
+  exports 19, depth mismatches 0
+
+### sha2-aarch64-portable crf16: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 16 build/checker/sha2-aarch64-portable.jazz
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_update PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_final PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_update PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init_from PASS (depth 1, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8 PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_final PASS (depth 2, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_init PASS (depth 5, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256 PASS (depth 6, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_final PASS (depth 3, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_update PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_init PASS (depth 0, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256 PASS (depth 4, cap 16)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224 PASS (depth 4, cap 16)
+  exit 0, 10.08 s, PASS 42, FAIL 0
+SUMMARY	sha2-aarch64-portable	crf16	0	42	0	10.08
+### sha2-aarch64-portable crf8: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 8 build/checker/sha2-aarch64-portable.jazz
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_update PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_final PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_update PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init_from PASS (depth 1, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8 PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_final PASS (depth 2, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_init PASS (depth 5, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256 PASS (depth 6, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_final PASS (depth 3, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_update PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_init PASS (depth 0, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256 PASS (depth 4, cap 8)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224 PASS (depth 4, cap 8)
+  exit 0, 10.00 s, PASS 42, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-aarch64-portable	crf8	0	42	0	10.00
+### sha2-aarch64-portable crf4: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence -check-boundary 4 build/checker/sha2-aarch64-portable.jazz
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_final PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_update FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init_from PASS (depth 1, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8 FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_final PASS (depth 2, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_init FAIL (depth 5, cap 4): call depth 5 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256 FAIL (depth 6, cap 4): call depth 6 is above the cap 4
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_final PASS (depth 3, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_update PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_init PASS (depth 0, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256 PASS (depth 4, cap 4)
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224 PASS (depth 4, cap 4)
+  exit 1, 8.36 s, PASS 34, FAIL 8, assembly identical to crf16
+SUMMARY	sha2-aarch64-portable	crf4	1	34	8	8.36
+### sha2-aarch64-portable crf: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs-fence build/checker/sha2-aarch64-portable.jazz
+  exit 0, 3.72 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	sha2-aarch64-portable	crf	0	0	0	3.72
+### sha2-aarch64-portable cr16: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -clear-regs -check-boundary 16 build/checker/sha2-aarch64-portable.jazz
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: CMP x0, x0
+  exit 1, 4.30 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-aarch64-portable	cr16	1	0	42	4.30
+### sha2-aarch64-portable none16: jasminc -arch armv8a -system macosx -stack-zero loop -stack-zero-size u64 -I Hash=$SHA2/src -I HashWord=$SHA2/src/aarch64 -I Sha256Kernel=$SHA2/src -I Sha512Kernel=$SHA2/src -I Sha256KernelX=$SHA2/src -I Sha512KernelX=$SHA2/src -check-boundary 16 build/checker/sha2-aarch64-portable.jazz
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: MOV x0, x6
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: STR x1, <mem>
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_x4 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_final FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_update FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init_from FAIL (depth 1, cap 16): the last instruction of the body is not a fence: MOV x0, x6
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: STR x1, <mem>
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_x8 FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_final FAIL (depth 2, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256_init FAIL (depth 5, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha512 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::hmac_sha256 FAIL (depth 6, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_final FAIL (depth 3, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_update FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224_init FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512_224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha512 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha384 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha256 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+check-boundary: nirapod_sha2_jz_aarch64_portable::sha224 FAIL (depth 4, cap 16): the last instruction of the body is not a fence: MOV sp, x2
+  exit 1, 4.22 s, PASS 0, FAIL 42, assembly DIFFERS from crf16
+SUMMARY	sha2-aarch64-portable	none16	1	0	42	4.22
+### depth cross-check sha2-aarch64-portable (calldepth.py on the crf16 assembly)
+  nirapod_sha2_jz_aarch64_portable__sha512_x4_final            checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512_x4_update           checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__sha512_x4_init_from        checker 1  calldepth 1  same
+  nirapod_sha2_jz_aarch64_portable__sha512_x4_init             checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha512_x4                  checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__sha256_x8_final            checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha256_x8_update           checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__sha256_x8_init_from        checker 1  calldepth 1  same
+  nirapod_sha2_jz_aarch64_portable__sha256_x8_init             checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha256_x8                  checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha512_final          checker 2  calldepth 2  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha512_update         checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha512_init           checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha256_final          checker 2  calldepth 2  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha256_update         checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha256_init           checker 5  calldepth 5  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha512                checker 6  calldepth 6  same
+  nirapod_sha2_jz_aarch64_portable__hmac_sha256                checker 6  calldepth 6  same
+  nirapod_sha2_jz_aarch64_portable__sha512_256_final           checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha512_256_update          checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512_256_init            checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha512_224_final           checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha512_224_update          checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512_224_init            checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha512_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha512_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha384_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha384_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha384_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha256_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha256_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha256_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha224_final               checker 3  calldepth 3  same
+  nirapod_sha2_jz_aarch64_portable__sha224_update              checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha224_init                checker 0  calldepth 0  same
+  nirapod_sha2_jz_aarch64_portable__sha512_256                 checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512_224                 checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha512                     checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha384                     checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha256                     checker 4  calldepth 4  same
+  nirapod_sha2_jz_aarch64_portable__sha224                     checker 4  calldepth 4  same
+  exports 42, depth mismatches 0
+
+### control-x86_64 crf16: jasminc -arch x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 16)
+  exit 1, 0.01 s, PASS 1, FAIL 1
+SUMMARY	control-x86_64	crf16	1	1	1	0.01
+### control-x86_64 crf8: jasminc -arch x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 8 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 8): k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 8)
+  exit 1, 0.00 s, PASS 1, FAIL 1, assembly identical to crf16
+SUMMARY	control-x86_64	crf8	1	1	1	0.00
+### control-x86_64 crf4: jasminc -arch x86-64 -system linux -call-conv linux -clear-regs-fence -check-boundary 4 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 4): k, instruction 6: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 4)
+  exit 1, 0.00 s, PASS 1, FAIL 1, assembly identical to crf16
+SUMMARY	control-x86_64	crf4	1	1	1	0.00
+### control-x86_64 crf: jasminc -arch x86-64 -system linux -call-conv linux -clear-regs-fence checker/boundary-control.jazz
+  exit 0, 0.00 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	control-x86_64	crf	0	0	0	0.00
+### control-x86_64 cr16: jasminc -arch x86-64 -system linux -call-conv linux -clear-regs -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+check-boundary: f FAIL (depth 2, cap 16): the last instruction of the body is not a fence: cmp RCX, RCX
+  exit 1, 0.00 s, PASS 0, FAIL 2, assembly DIFFERS from crf16
+SUMMARY	control-x86_64	cr16	1	0	2	0.00
+### control-x86_64 none16: jasminc -arch x86-64 -system linux -call-conv linux -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): the last instruction of the body is not a fence: mov RSP, <mem>
+check-boundary: f FAIL (depth 2, cap 16): the last instruction of the body is not a fence: mov RSP, RSI
+  exit 1, 0.00 s, PASS 0, FAIL 2, assembly DIFFERS from crf16
+SUMMARY	control-x86_64	none16	1	0	2	0.00
+### depth cross-check control-x86_64 (calldepth.py on the crf16 assembly)
+  k                                                            checker 0  calldepth 1  DIFFERENT
+  f                                                            checker 2  calldepth 2  same
+  exports 2, depth mismatches 1
+
+### control-aarch64 crf16: jasminc -arch armv8a -system macosx -clear-regs-fence -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 16)
+  exit 1, 0.00 s, PASS 1, FAIL 1
+SUMMARY	control-aarch64	crf16	1	1	1	0.00
+### control-aarch64 crf8: jasminc -arch armv8a -system macosx -clear-regs-fence -check-boundary 8 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 8): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 8)
+  exit 1, 0.00 s, PASS 1, FAIL 1, assembly identical to crf16
+SUMMARY	control-aarch64	crf8	1	1	1	0.00
+### control-aarch64 crf4: jasminc -arch armv8a -system macosx -clear-regs-fence -check-boundary 4 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 4): k, instruction 7: SysCall randombytes: SysCall (rejected: the printers emit a call to external code)
+check-boundary: f PASS (depth 2, cap 4)
+  exit 1, 0.00 s, PASS 1, FAIL 1, assembly identical to crf16
+SUMMARY	control-aarch64	crf4	1	1	1	0.00
+### control-aarch64 crf: jasminc -arch armv8a -system macosx -clear-regs-fence checker/boundary-control.jazz
+  exit 0, 0.00 s, PASS 0, FAIL 0, assembly identical to crf16
+SUMMARY	control-aarch64	crf	0	0	0	0.00
+### control-aarch64 cr16: jasminc -arch armv8a -system macosx -clear-regs -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+check-boundary: f FAIL (depth 2, cap 16): the last instruction of the body is not a fence: CMP x1, x1
+  exit 1, 0.00 s, PASS 0, FAIL 2, assembly DIFFERS from crf16
+SUMMARY	control-aarch64	cr16	1	0	2	0.00
+### control-aarch64 none16: jasminc -arch armv8a -system macosx -check-boundary 16 checker/boundary-control.jazz
+check-boundary: k FAIL (depth 0, cap 16): the last instruction of the body is not a fence: MOV sp, x17
+check-boundary: f FAIL (depth 2, cap 16): the last instruction of the body is not a fence: MOV sp, x7
+  exit 1, 0.00 s, PASS 0, FAIL 2, assembly DIFFERS from crf16
+SUMMARY	control-aarch64	none16	1	0	2	0.00
+### depth cross-check control-aarch64 (calldepth.py on the crf16 assembly)
+  k                                                            checker 0  calldepth 1  DIFFERENT
+  f                                                            checker 2  calldepth 2  same
+  exports 2, depth mismatches 1
+
+### totals over the library targets, controls excluded
+  crf16   x86_64 PASS 153 FAIL 0; aarch64 PASS 61 FAIL 0; all PASS 214 FAIL 0
+  crf8    x86_64 PASS 153 FAIL 0; aarch64 PASS 61 FAIL 0; all PASS 214 FAIL 0
+  crf4    x86_64 PASS 133 FAIL 20; aarch64 PASS 53 FAIL 8; all PASS 186 FAIL 28
+  crf     x86_64 PASS 0 FAIL 0; aarch64 PASS 0 FAIL 0; all PASS 0 FAIL 0
+  cr16    x86_64 PASS 0 FAIL 153; aarch64 PASS 0 FAIL 61; all PASS 0 FAIL 214
+  none16  x86_64 PASS 8 FAIL 145; aarch64 PASS 0 FAIL 61; all PASS 8 FAIL 206
+  max depth 6; depth mismatches 0

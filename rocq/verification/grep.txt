@@ -1,0 +1,2 @@
+$ grep -nwE 'Admitted|admit|Axiom|Parameter|Abort' *.v
+exit 1 (1: no match)

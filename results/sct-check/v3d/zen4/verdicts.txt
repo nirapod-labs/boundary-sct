@@ -1,0 +1,45 @@
+control boundary neg-branch x86-64 ct exit=1 expect=reject OK
+control boundary neg-branch x86-64 sct exit=1 expect=reject OK
+control boundary neg-branch armv8a ct exit=1 expect=reject OK
+control boundary neg-branch armv8a sct exit=1 expect=reject OK
+control boundary neg-address x86-64 ct exit=1 expect=reject OK
+control boundary neg-address x86-64 sct exit=1 expect=reject OK
+control boundary neg-address armv8a ct exit=1 expect=reject OK
+control boundary neg-address armv8a sct exit=1 expect=reject OK
+control boundary neg-spectre x86-64 ct exit=0 expect=accept OK
+control boundary neg-spectre x86-64 sct exit=1 expect=reject OK
+control boundary neg-spectre armv8a ct exit=0 expect=accept OK
+control boundary neg-spectre armv8a sct exit=1 expect=reject OK
+control boundary pos-spectre x86-64 ct exit=0 expect=accept OK
+control boundary pos-spectre x86-64 sct exit=0 expect=accept OK
+control boundary pos-spectre armv8a ct exit=0 expect=accept OK
+control boundary pos-spectre armv8a sct exit=0 expect=accept OK
+control pin neg-branch x86-64 ct exit=1 expect=reject OK
+control pin neg-branch x86-64 sct exit=1 expect=reject OK
+control pin neg-branch armv8a ct exit=1 expect=reject OK
+control pin neg-branch armv8a sct exit=1 expect=reject OK
+control pin neg-address x86-64 ct exit=1 expect=reject OK
+control pin neg-address x86-64 sct exit=1 expect=reject OK
+control pin neg-address armv8a ct exit=1 expect=reject OK
+control pin neg-address armv8a sct exit=1 expect=reject OK
+control pin neg-spectre x86-64 ct exit=0 expect=accept OK
+control pin neg-spectre x86-64 sct exit=1 expect=reject OK
+control pin neg-spectre armv8a ct exit=0 expect=accept OK
+control pin neg-spectre armv8a sct exit=1 expect=reject OK
+control pin pos-spectre x86-64 ct exit=0 expect=accept OK
+control pin pos-spectre x86-64 sct exit=0 expect=accept OK
+control pin pos-spectre armv8a ct exit=0 expect=accept OK
+control pin pos-spectre armv8a sct exit=0 expect=accept OK
+mlkem512 boundary whole-file PASS typed=426
+mlkem1024 boundary whole-file PASS typed=426
+mldsa44 boundary whole-file PASS typed=457
+mldsa87 boundary whole-file PASS typed=457
+sha2-aarch64-sha2 pin whole-file PASS typed=145
+sha2-aarch64-sha2 boundary whole-file FAIL typed=0
+sha2-aarch64-scalar pin whole-file PASS typed=146
+sha2-aarch64-scalar boundary whole-file FAIL typed=0
+sha2-aarch64-portable pin whole-file PASS typed=148
+sha2-aarch64-portable pin exports-typed=42 of 42
+sha2-aarch64-scalar pin exports-typed=42 of 42
+sha2-aarch64-sha2 pin exports-typed=42 of 42
+done

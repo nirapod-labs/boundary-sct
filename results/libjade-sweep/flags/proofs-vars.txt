@@ -1,0 +1,2 @@
+KECCAK=-I Keccak=../src/fips202
+SRC=../src

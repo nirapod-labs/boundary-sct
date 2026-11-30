@@ -1,0 +1,14 @@
+// Export of rocq/InstanceX86Clear.v. s and the result are secret, p is
+// public. t holds s ^ p in rcx, and s stays live so that t does not take
+// rdi. With -clear-regs-fence rcx is cleared before the return
+// (thm6-clear.s), without clearing it still holds s ^ p
+// (thm6-clear-noclear.s).
+export fn g(reg u64 s, reg u64 p) -> reg u64 {
+  reg u64 t r;
+  r = s;
+  t = s;
+  t ^= p;
+  r ^= t;
+  r ^= s;
+  return r;
+}

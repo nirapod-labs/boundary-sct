@@ -1,0 +1,104 @@
+file	export	zeroization	size	bytes	last
+control.base.s	k	none	-	-	movq 8(%rsp), %rsp
+control.base.s	f	none	-	-	movq %rsi, %rsp
+mldsa44.base.s	ml_dsa_44_verify	loopSCT	u256	39648	lfence
+mldsa44.base.s	ml_dsa_44_sign	loopSCT	u256	81088	lfence
+mldsa44.base.s	ml_dsa_44_keygen	loopSCT	u256	34880	lfence
+mldsa65.base.s	ml_dsa_65_verify	loopSCT	u256	65280	lfence
+mldsa65.base.s	ml_dsa_65_sign	loopSCT	u256	118048	lfence
+mldsa65.base.s	ml_dsa_65_keygen	loopSCT	u256	62528	lfence
+mldsa87.base.s	ml_dsa_87_verify	loopSCT	u256	99264	lfence
+mldsa87.base.s	ml_dsa_87_sign	loopSCT	u256	170592	lfence
+mldsa87.base.s	ml_dsa_87_keygen	loopSCT	u256	96320	lfence
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_check_sk	loopSCT	u256	576	lfence
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_check_pk	loopSCT	u256	3648	lfence
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_dec	loopSCT	u256	25440	lfence
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_enc_derand	loopSCT	u256	23808	lfence
+mlkem1024.base.s	jade_kem_mlkem_mlkem1024_amd64_avx2_keypair_derand	loopSCT	u256	18720	lfence
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_check_sk	loopSCT	u256	576	lfence
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_check_pk	loopSCT	u256	1856	lfence
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_dec	loopSCT	u256	13600	lfence
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_enc_derand	loopSCT	u256	12800	lfence
+mlkem512.base.s	jade_kem_mlkem_mlkem512_amd64_avx2_keypair_derand	loopSCT	u256	9504	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_sk	loopSCT	u256	576	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_check_pk	loopSCT	u256	2752	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_dec	loopSCT	u256	19072	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand	loopSCT	u256	18016	lfence
+mlkem768.base.s	jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand	loopSCT	u256	13824	lfence
+proofs-fips202-extracted-toEC_keccak1600.base.s	squeeze_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	absorb_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	absorb_m_bcast_updstate_avx2x4	none	-	-	movq 32(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	finish_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	init_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	ststatus_updstate_avx2x4	none	-	-	movq %r8, %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	squeeze_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	absorb_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	finish_updstate	none	-	-	movq %r11, %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	init_updstate	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600.base.s	ststatus_updstate	none	-	-	movq %r11, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref.base.s	squeeze_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref.base.s	absorb_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref.base.s	finish_updstate	none	-	-	movq %r11, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref.base.s	init_updstate	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref.base.s	ststatus_updstate	none	-	-	movq %r11, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	squeeze_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	absorb_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	squeeze_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	absorb_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	finish_updstate	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	init_updstate	none	-	-	movq %r10, %rsp
+proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE.base.s	ststatus_updstate	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	squeeze_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	absorb_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	absorb_m_bcast_updstate_avx2x4	none	-	-	movq 32(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	finish_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	init_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	ststatus_updstate_avx2x4	none	-	-	movq %r8, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	squeeze_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	absorb_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	finish_updstate	none	-	-	movq %r11, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	init_updstate	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600.base.s	ststatus_updstate	none	-	-	movq %r11, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	squeeze_updstate_avx2x4	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_updstate_avx2x4	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_bcast_updstate_avx2x4	none	-	-	movq 32(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	squeeze_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	squeeze_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_m_updstate_avx2x4	none	-	-	movq 40(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_m_bcast_updstate_avx2x4	none	-	-	movq 24(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	finish_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	init_updstate_avx2x4	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	ststatus_updstate_avx2x4	none	-	-	movq %r9, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	squeeze_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	absorb_m_updstate	none	-	-	movq 48(%rsp), %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	finish_updstate	none	-	-	movq %r11, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	init_updstate	none	-	-	movq %r10, %rsp
+proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE.base.s	ststatus_updstate	none	-	-	movq %r9, %rsp
+src-fips202-avx2-common-keccak1600_avx2_test.base.s	_sha3_256A_A1184	none	-	-	movq %r10, %rsp
+src-fips202-avx2-test-keccakf1600_avx2.base.s	keccakf1600x1_avx2	none	-	-	movq %rsi, %rsp
+src-fips202-avx2-test-keccakf1600_avx2.base.s	keccakf1600_avx2	none	-	-	movq %rsi, %rsp
+src-fips202-avx2-test-keccakf1600_avx2x4.base.s	keccakf1600x4	none	-	-	movq %r10, %rsp
+src-fips202-avx2-test-keccakf1600_avx2x4_alt.base.s	keccakf1600x4_alt	none	-	-	movq %rsi, %rsp
+src-fips202-avx2-test-keccakf1600_avx2x4_nat.base.s	keccakf1600x4_nat	none	-	-	movq %r10, %rsp
+src-fips202-avx2-test-keccakf1600_avx2x4_ref.base.s	keccakf1600x4_ref	none	-	-	movq %r10, %rsp
+src-fips202-ref-common-keccak1600_ref_test.base.s	_sha3_256A_A1184	none	-	-	movq 256(%rsp), %rsp
+src-fips202-ref-common-keccakf1600_opt.base.s	keccakf1600_opt	none	-	-	movq 248(%rsp), %rsp
+src-fips202-ref-common-keccakf1600_pround_basic.base.s	pround_basic_inlined	none	-	-	movq 232(%rsp), %rsp
+src-fips202-ref-test-keccakf1600.base.s	keccakf1600	none	-	-	movq 48(%rsp), %rsp
+src-fips202-ref-test-keccakf1600_basic.base.s	keccakf1600_basic	none	-	-	movq 40(%rsp), %rsp
+src-fips202-ref-test-keccakf1600_opt.base.s	keccakf1600_opt	none	-	-	movq 48(%rsp), %rsp
+src-fips202-ref-test-keccakf1600_ref.base.s	keccakf1600_ref	none	-	-	movq 40(%rsp), %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake256x4_A128__A32_A1_avx2x4	none	-	-	movq 832(%rsp), %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake128x4_absorb_squeeze3blocks_avx2x4	none	-	-	movq 816(%rsp), %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake128x4_absorb_avx2x4	none	-	-	movq 832(%rsp), %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake256_A32__A1600_avx2	none	-	-	movq %r11, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake256_A32__A1120_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	sha3_256A_A1568_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	sha3_256A_A1184_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake128_next_state_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake128_absorb_squeeze3blocks_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake256x4_A128__A32_A1_avx2	none	-	-	movq 832(%rsp), %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	shake256_A128__A32_A1_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	sha3_512A_A64_avx2	none	-	-	movq %r10, %rsp
+src-mlkem-avx2-sct-common-mlkem_keccak_avx2.base.s	sha3_512A_A33_avx2	none	-	-	movq %r10, %rsp

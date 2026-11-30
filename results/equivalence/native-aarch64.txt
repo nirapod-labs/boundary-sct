@@ -1,0 +1,113 @@
+## generation: jasminc-boundary
+secp256k1 none: ok
+secp256k1 clear-regs: ok
+secp256k1 clear-regs-fence: ok
+nirapod-sha2 aarch64-portable none: ok
+nirapod-sha2 aarch64-portable clear-regs: ok
+nirapod-sha2 aarch64-portable clear-regs-fence: ok
+nirapod-sha2 aarch64-scalar none: REJECTED by the compiler:
+    "$SHA2/src/aarch64/neon/sha256_x8_compress.jinc", line 69 (8-17):
+    typing error: unknown primitive: "VSRI_4u32"
+nirapod-sha2 aarch64-scalar clear-regs: REJECTED by the compiler:
+    "$SHA2/src/aarch64/neon/sha256_x8_compress.jinc", line 69 (8-17):
+    typing error: unknown primitive: "VSRI_4u32"
+nirapod-sha2 aarch64-scalar clear-regs-fence: REJECTED by the compiler:
+    "$SHA2/src/aarch64/neon/sha256_x8_compress.jinc", line 69 (8-17):
+    typing error: unknown primitive: "VSRI_4u32"
+nirapod-sha2 aarch64-sha2 none: REJECTED by the compiler:
+    "$SHA2/src/aarch64/sha2/sha256_compress.jinc", line 81 (10-19):
+    typing error: unknown primitive: "VADD_4u32"
+nirapod-sha2 aarch64-sha2 clear-regs: REJECTED by the compiler:
+    "$SHA2/src/aarch64/sha2/sha256_compress.jinc", line 81 (10-19):
+    typing error: unknown primitive: "VADD_4u32"
+nirapod-sha2 aarch64-sha2 clear-regs-fence: REJECTED by the compiler:
+    "$SHA2/src/aarch64/sha2/sha256_compress.jinc", line 81 (10-19):
+    typing error: unknown primitive: "VADD_4u32"
+## residue
+# secp256k1 aarch64, jasminc-boundary, none; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+seckey_verify              gpr  9 [ x1 x2 x4 x5 x6 x8 x10 x11 x12 ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+pubkey_create              gpr 10 [ x4 x6 x7 x8 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 5  nondet 0
+ecdsa_sign (sk)            gpr  8 [ x4 x6 x7 x8 x9 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 2  nondet 0
+ecdsa_sign (nd)            gpr  8 [ x4 x6 x7 x8 x9 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 2  nondet 0
+seckey_negate              gpr 12 [ x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 ]  vec  0 words [ ]  flags 1  stack    0 words  touched     8 B  output-matches 8  nondet 0
+seckey_tweak_add           gpr  6 [ x4 x5 x8 x11 x13 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched    40 B  output-matches 5  nondet 0
+seckey_tweak_mul           gpr 11 [ x1 x4 x6 x8 x9 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   104 B  output-matches 5  nondet 0
+keypair_create             gpr 10 [ x4 x6 x7 x8 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 6  nondet 0
+keypair_sec                gpr  1 [ x2 ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 1  nondet 0
+keypair_xonly_tweak_add    gpr 10 [ x4 x6 x7 x8 x10 x11 x13 x14 x15 x16 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  3288 B  output-matches 6  nondet 0
+# nirapod-sha2 aarch64-portable, jasminc-boundary, none; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+raw sha256                 gpr  7 [ x5 x7 x9 x10 x11 x13 x14 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+raw sha512                 gpr  9 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   424 B  output-matches 1  nondet 0
+raw hmac_sha256            gpr  7 [ x5 x7 x9 x10 x11 x13 x14 ]  vec  0 words [ ]  flags 0  stack    0 words  touched   632 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  9 [ x5 x7 x8 x9 x10 x11 x13 x14 x15 ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 1  nondet 0
+# secp256k1 aarch64, jasminc-boundary, clear-regs; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+seckey_verify              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+pubkey_create              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+ecdsa_sign (sk)            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 0  nondet 0
+ecdsa_sign (nd)            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 0  nondet 0
+seckey_negate              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_tweak_add           gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched    40 B  output-matches 0  nondet 0
+seckey_tweak_mul           gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   104 B  output-matches 0  nondet 0
+keypair_create             gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  3288 B  output-matches 0  nondet 0
+# nirapod-sha2 aarch64-portable, jasminc-boundary, clear-regs; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   424 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   632 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+# secp256k1 aarch64, jasminc-boundary, clear-regs-fence; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+seckey_verify              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+pubkey_create              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+ecdsa_sign (sk)            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 0  nondet 0
+ecdsa_sign (nd)            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1640 B  output-matches 0  nondet 0
+seckey_negate              gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+seckey_tweak_add           gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched    40 B  output-matches 0  nondet 0
+seckey_tweak_mul           gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   104 B  output-matches 0  nondet 0
+keypair_create             gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+keypair_sec                gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     8 B  output-matches 0  nondet 0
+keypair_xonly_tweak_add    gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  3288 B  output-matches 0  nondet 0
+# nirapod-sha2 aarch64-portable, jasminc-boundary, clear-regs-fence; vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ x9 ]  vec  1 words [ v5^ ]  flags 0  stack    1 words (sp-64..sp-64)  touched     8 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched     0 B  output-matches 0  nondet 0
+raw sha256                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   264 B  output-matches 0  nondet 0
+raw sha512                 gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   424 B  output-matches 0  nondet 0
+raw hmac_sha256            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched   632 B  output-matches 0  nondet 0
+raw hmac_sha512            gpr  0 [ ]  vec  0 words [ ]  flags 0  stack    0 words  touched  1112 B  output-matches 0  nondet 0
+## output equivalence (none vs each clearing mode)
+secp equiv.c: equiv: 40 comparisons, 0 with different outputs, 0 with a different return register
+secp equiv-rand: fixed secrets A, B: 40 comparisons, outputs differ in 0, x0 differs in 0
+secp equiv-rand: equiv-rand: seed 0x243f6a8885a308d3, 200 inputs x 19 cases x 2 variants: 7600 comparisons, 0 differ
+secp equiv-rand ctl (must differ): fixed secrets A, B: 20 comparisons, outputs differ in 4, x0 differs in 0
+secp equiv-rand ctl (must differ): equiv-rand: seed 0x243f6a8885a308d3, 200 inputs x 19 cases x 1 variants: 3800 comparisons, 392 differ
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw sha256 secret A variant __cr: 0x100cd4321 vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw sha256 secret A variant __crf: 0x100cd4321 vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw sha256 secret B variant __cr: 0x100cd4321 vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw sha256 secret B variant __crf: 0x100cd4321 vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw hmac_sha256 secret A variant __cr: 0xffffffffffffffff vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw hmac_sha256 secret A variant __crf: 0xffffffffffffffff vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw hmac_sha256 secret B variant __cr: 0xffffffffffffffff vs 0
+sha2 aarch64-portable equiv.c: RETURN-REGISTER raw hmac_sha256 secret B variant __crf: 0xffffffffffffffff vs 0
+sha2 aarch64-portable equiv.c: equiv: 16 comparisons, 0 with different outputs, 8 with a different return register
+sha2 aarch64-portable equiv-rand: fixed: raw sha256 secret A variant __cr: outputs equal, x0 differs (0, unmodified 0x1045db4e9)
+sha2 aarch64-portable equiv-rand: fixed: raw sha256 secret A variant __crf: outputs equal, x0 differs (0, unmodified 0x1045db4e9)
+sha2 aarch64-portable equiv-rand: fixed: raw sha256 secret B variant __cr: outputs equal, x0 differs (0, unmodified 0x1045db4e9)
+sha2 aarch64-portable equiv-rand: fixed: raw sha256 secret B variant __crf: outputs equal, x0 differs (0, unmodified 0x1045db4e9)
+sha2 aarch64-portable equiv-rand: fixed: raw hmac_sha256 secret A variant __cr: outputs equal, x0 differs (0, unmodified 0xffffffffffffffff)
+sha2 aarch64-portable equiv-rand: fixed: raw hmac_sha256 secret A variant __crf: outputs equal, x0 differs (0, unmodified 0xffffffffffffffff)
+sha2 aarch64-portable equiv-rand: fixed: raw hmac_sha256 secret B variant __cr: outputs equal, x0 differs (0, unmodified 0xffffffffffffffff)
+sha2 aarch64-portable equiv-rand: fixed: raw hmac_sha256 secret B variant __crf: outputs equal, x0 differs (0, unmodified 0xffffffffffffffff)
+sha2 aarch64-portable equiv-rand: fixed secrets A, B: 16 comparisons, outputs differ in 0, x0 differs in 8
+sha2 aarch64-portable equiv-rand: equiv-rand: seed 0x243f6a8885a308d3, 200 inputs x 20 cases x 2 variants: 8000 comparisons, 0 differ; x0 of void exports (not a result) differs in 1600 of 4000
+sha2 aarch64-portable equiv-rand ctl (must differ): fixed secrets A, B: 8 comparisons, outputs differ in 2, x0 differs in 0
+sha2 aarch64-portable equiv-rand ctl (must differ): equiv-rand: seed 0x243f6a8885a308d3, 200 inputs x 20 cases x 1 variants: 4000 comparisons, 400 differ; x0 of void exports (not a result) differs in 0 of 2000

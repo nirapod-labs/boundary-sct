@@ -1,0 +1,942 @@
+== objdump -h check/ctl.clear-regs-fence.o
+
+check/ctl.clear-regs-fence.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00000124 0000000000000000 TEXT
+== nm -n check/ctl.clear-regs-fence.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000088 T _f
+0000000000000108 t h
+000000000000011c t g
+== objdump -h check/ctl.clear-regs.o
+
+check/ctl.clear-regs.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00000114 0000000000000000 TEXT
+== nm -n check/ctl.clear-regs.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000080 T _f
+00000000000000f8 t h
+000000000000010c t g
+== objdump -h check/ctl.none.o
+
+check/ctl.none.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00000084 0000000000000000 TEXT
+== nm -n check/ctl.none.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000038 T _f
+0000000000000068 t h
+000000000000007c t g
+== objdump -h check/secp.clear-regs-fence.o
+
+check/secp.clear-regs-fence.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00030408 0000000000000000 TEXT
+  1 __const       00035620 0000000000030420 DATA
+== nm -n check/secp.clear-regs-fence.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000d04 T _jz_keypair_sec
+0000000000000da0 T _jz_keypair_create
+00000000000010f8 T _jz_pubkey_combine_get
+00000000000013d4 T _jz_pubkey_combine_add
+0000000000001c70 T _jz_pubkey_tweak_mul
+000000000000268c T _jz_pubkey_tweak_add
+0000000000003084 T _jz_pubkey_negate
+0000000000003a00 T _jz_seckey_tweak_mul
+0000000000004034 T _jz_seckey_tweak_add
+0000000000004324 T _jz_seckey_negate
+00000000000044e8 T _jz_ecdsa_verify
+0000000000004f4c T _jz_ecdsa_sign
+0000000000005174 T _jz_sig_normalize
+0000000000005324 T _jz_scalar_check
+00000000000053f8 T _jz_pubkey_check
+0000000000005b84 T _jz_pubkey_decompress
+0000000000006350 t _fe_sqrt_r
+0000000000007cd8 t _fe_sqr_n_r
+0000000000007f50 T _jz_pubkey_create
+00000000000082e8 T _jz_seckey_verify
+0000000000008400 t _keys_ecmult_affine
+00000000000084c8 t _ge_set_gej_var
+0000000000008c54 t _gej_add_ge_complete
+00000000000099dc t _ecdsa_verify
+000000000000a29c t _ecdsa_sign
+000000000000a954 t _ecmult_var
+00000000000108d4 t _ecmult_add_zinv_x
+0000000000012664 t _ecmult_add_zinv_f
+0000000000013a58 t _ecmult_q_table_x
+0000000000017de4 t _ecmult_q_table_f
+000000000001be94 t _ecmult_madd_rz_x
+000000000001d17c t _ecmult_madd_rz_f
+000000000001e31c t _ecmult_add_ge_x
+000000000001f8e8 t _ecmult_add_ge_f
+0000000000020b4c t _ecmult_double_x
+00000000000217a4 t _ecmult_double_f
+0000000000022314 t _ecmult_wnaf_q
+000000000002249c t _ecmult_wnaf_g
+0000000000022624 t _ecmult_gen
+0000000000024674 t _ge_set_gej
+0000000000024df0 t _gej_add_ge_nocheck
+00000000000265b4 t _gej_double
+000000000002754c t _rfc6979_clear
+0000000000027578 t _rfc6979_generate
+00000000000277d0 t _rfc6979_init
+0000000000027c8c t _hmac_sha256_msg
+0000000000027fec t _hmac_sha256_setkey
+00000000000282d0 t _sha256_rounds
+000000000002af58 t _sc_split_lambda
+000000000002b178 t _sc_mul_shift_384
+000000000002b308 t _sc_cond_neg
+000000000002b3d0 t _sc_neg
+000000000002b460 t _sc_mul
+000000000002b81c t _sc_add
+000000000002b8cc t _sc_inv_var
+000000000002bef4 t _fe_inv_var
+000000000002c500 t _mi_update_de_n
+000000000002c9ec t _mi_update_de_p
+000000000002ce70 t _mi_divsteps_62_var
+000000000002cfa4 t _sc_inv_sg
+000000000002d514 t _fe_inv_sg
+000000000002da40 t _mi_divsteps_59
+000000000002f3d8 t _mi_update_n
+000000000002fc24 t _mi_update_p
+0000000000030420 s G$FE_BETA
+0000000000030420 s glob_data
+0000000000030420 s ltmp1
+0000000000030440 s G$ECMULT_G128_ODD
+0000000000040440 s G$ECMULT_G_ODD
+0000000000050440 s G$ECMULT_GEN_TABLE
+0000000000065840 s G$SC_MINUS_B2
+0000000000065860 s G$SC_MINUS_B1
+0000000000065880 s G$SC_G2
+00000000000658a0 s G$SC_G1
+00000000000658c0 s G$SC_LAMBDA
+00000000000658e0 s G$RFC6979_K0_PADS
+0000000000065920 s G$SHA256_IV
+0000000000065940 s G$SHA256_K
+== objdump -h check/secp.clear-regs.o
+
+check/secp.clear-regs.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00030370 0000000000000000 TEXT
+  1 __const       00035620 0000000000030380 DATA
+== nm -n check/secp.clear-regs.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000cfc T _jz_keypair_sec
+0000000000000d90 T _jz_keypair_create
+00000000000010e0 T _jz_pubkey_combine_get
+00000000000013b4 T _jz_pubkey_combine_add
+0000000000001c48 T _jz_pubkey_tweak_mul
+000000000000265c T _jz_pubkey_tweak_add
+000000000000304c T _jz_pubkey_negate
+00000000000039c0 T _jz_seckey_tweak_mul
+0000000000003fec T _jz_seckey_tweak_add
+00000000000042d4 T _jz_seckey_negate
+0000000000004490 T _jz_ecdsa_verify
+0000000000004eec T _jz_ecdsa_sign
+000000000000510c T _jz_sig_normalize
+00000000000052b4 T _jz_scalar_check
+0000000000005380 T _jz_pubkey_check
+0000000000005b04 T _jz_pubkey_decompress
+00000000000062c8 t _fe_sqrt_r
+0000000000007c50 t _fe_sqr_n_r
+0000000000007ec8 T _jz_pubkey_create
+0000000000008258 T _jz_seckey_verify
+0000000000008368 t _keys_ecmult_affine
+0000000000008430 t _ge_set_gej_var
+0000000000008bbc t _gej_add_ge_complete
+0000000000009944 t _ecdsa_verify
+000000000000a204 t _ecdsa_sign
+000000000000a8bc t _ecmult_var
+000000000001083c t _ecmult_add_zinv_x
+00000000000125cc t _ecmult_add_zinv_f
+00000000000139c0 t _ecmult_q_table_x
+0000000000017d4c t _ecmult_q_table_f
+000000000001bdfc t _ecmult_madd_rz_x
+000000000001d0e4 t _ecmult_madd_rz_f
+000000000001e284 t _ecmult_add_ge_x
+000000000001f850 t _ecmult_add_ge_f
+0000000000020ab4 t _ecmult_double_x
+000000000002170c t _ecmult_double_f
+000000000002227c t _ecmult_wnaf_q
+0000000000022404 t _ecmult_wnaf_g
+000000000002258c t _ecmult_gen
+00000000000245dc t _ge_set_gej
+0000000000024d58 t _gej_add_ge_nocheck
+000000000002651c t _gej_double
+00000000000274b4 t _rfc6979_clear
+00000000000274e0 t _rfc6979_generate
+0000000000027738 t _rfc6979_init
+0000000000027bf4 t _hmac_sha256_msg
+0000000000027f54 t _hmac_sha256_setkey
+0000000000028238 t _sha256_rounds
+000000000002aec0 t _sc_split_lambda
+000000000002b0e0 t _sc_mul_shift_384
+000000000002b270 t _sc_cond_neg
+000000000002b338 t _sc_neg
+000000000002b3c8 t _sc_mul
+000000000002b784 t _sc_add
+000000000002b834 t _sc_inv_var
+000000000002be5c t _fe_inv_var
+000000000002c468 t _mi_update_de_n
+000000000002c954 t _mi_update_de_p
+000000000002cdd8 t _mi_divsteps_62_var
+000000000002cf0c t _sc_inv_sg
+000000000002d47c t _fe_inv_sg
+000000000002d9a8 t _mi_divsteps_59
+000000000002f340 t _mi_update_n
+000000000002fb8c t _mi_update_p
+0000000000030380 s G$FE_BETA
+0000000000030380 s glob_data
+0000000000030380 s ltmp1
+00000000000303a0 s G$ECMULT_G128_ODD
+00000000000403a0 s G$ECMULT_G_ODD
+00000000000503a0 s G$ECMULT_GEN_TABLE
+00000000000657a0 s G$SC_MINUS_B2
+00000000000657c0 s G$SC_MINUS_B1
+00000000000657e0 s G$SC_G2
+0000000000065800 s G$SC_G1
+0000000000065820 s G$SC_LAMBDA
+0000000000065840 s G$RFC6979_K0_PADS
+0000000000065880 s G$SHA256_IV
+00000000000658a0 s G$SHA256_K
+== objdump -h check/secp.none.o
+
+check/secp.none.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        0002fe18 0000000000000000 TEXT
+  1 __const       00035620 000000000002fe20 DATA
+== nm -n check/secp.none.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000cb4 T _jz_keypair_sec
+0000000000000d00 T _jz_keypair_create
+0000000000001008 T _jz_pubkey_combine_get
+0000000000001294 T _jz_pubkey_combine_add
+0000000000001ae0 T _jz_pubkey_tweak_mul
+00000000000024ac T _jz_pubkey_tweak_add
+0000000000002e54 T _jz_pubkey_negate
+0000000000003780 T _jz_seckey_tweak_mul
+0000000000003d64 T _jz_seckey_tweak_add
+0000000000004004 T _jz_seckey_negate
+0000000000004178 T _jz_ecdsa_verify
+0000000000004b8c T _jz_ecdsa_sign
+0000000000004d64 T _jz_sig_normalize
+0000000000004ec4 T _jz_scalar_check
+0000000000004f48 T _jz_pubkey_check
+0000000000005684 T _jz_pubkey_decompress
+0000000000005e00 t _fe_sqrt_r
+0000000000007788 t _fe_sqr_n_r
+0000000000007a00 T _jz_pubkey_create
+0000000000007d48 T _jz_seckey_verify
+0000000000007e10 t _keys_ecmult_affine
+0000000000007ed8 t _ge_set_gej_var
+0000000000008664 t _gej_add_ge_complete
+00000000000093ec t _ecdsa_verify
+0000000000009cac t _ecdsa_sign
+000000000000a364 t _ecmult_var
+00000000000102e4 t _ecmult_add_zinv_x
+0000000000012074 t _ecmult_add_zinv_f
+0000000000013468 t _ecmult_q_table_x
+00000000000177f4 t _ecmult_q_table_f
+000000000001b8a4 t _ecmult_madd_rz_x
+000000000001cb8c t _ecmult_madd_rz_f
+000000000001dd2c t _ecmult_add_ge_x
+000000000001f2f8 t _ecmult_add_ge_f
+000000000002055c t _ecmult_double_x
+00000000000211b4 t _ecmult_double_f
+0000000000021d24 t _ecmult_wnaf_q
+0000000000021eac t _ecmult_wnaf_g
+0000000000022034 t _ecmult_gen
+0000000000024084 t _ge_set_gej
+0000000000024800 t _gej_add_ge_nocheck
+0000000000025fc4 t _gej_double
+0000000000026f5c t _rfc6979_clear
+0000000000026f88 t _rfc6979_generate
+00000000000271e0 t _rfc6979_init
+000000000002769c t _hmac_sha256_msg
+00000000000279fc t _hmac_sha256_setkey
+0000000000027ce0 t _sha256_rounds
+000000000002a968 t _sc_split_lambda
+000000000002ab88 t _sc_mul_shift_384
+000000000002ad18 t _sc_cond_neg
+000000000002ade0 t _sc_neg
+000000000002ae70 t _sc_mul
+000000000002b22c t _sc_add
+000000000002b2dc t _sc_inv_var
+000000000002b904 t _fe_inv_var
+000000000002bf10 t _mi_update_de_n
+000000000002c3fc t _mi_update_de_p
+000000000002c880 t _mi_divsteps_62_var
+000000000002c9b4 t _sc_inv_sg
+000000000002cf24 t _fe_inv_sg
+000000000002d450 t _mi_divsteps_59
+000000000002ede8 t _mi_update_n
+000000000002f634 t _mi_update_p
+000000000002fe20 s G$FE_BETA
+000000000002fe20 s glob_data
+000000000002fe20 s ltmp1
+000000000002fe40 s G$ECMULT_G128_ODD
+000000000003fe40 s G$ECMULT_G_ODD
+000000000004fe40 s G$ECMULT_GEN_TABLE
+0000000000065240 s G$SC_MINUS_B2
+0000000000065260 s G$SC_MINUS_B1
+0000000000065280 s G$SC_G2
+00000000000652a0 s G$SC_G1
+00000000000652c0 s G$SC_LAMBDA
+00000000000652e0 s G$RFC6979_K0_PADS
+0000000000065320 s G$SHA256_IV
+0000000000065340 s G$SHA256_K
+== objdump -h simd/ctl.clear-regs-fence.o
+
+simd/ctl.clear-regs-fence.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00000224 0000000000000000 TEXT
+== nm -n simd/ctl.clear-regs-fence.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000128 T _f
+0000000000000208 t h
+000000000000021c t g
+== objdump -h simd/ctl.clear-regs.o
+
+simd/ctl.clear-regs.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00000214 0000000000000000 TEXT
+== nm -n simd/ctl.clear-regs.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000120 T _f
+00000000000001f8 t h
+000000000000020c t g
+== objdump -h simd/ctl.none.o
+
+simd/ctl.none.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        000000c4 0000000000000000 TEXT
+== nm -n simd/ctl.none.o
+                 U __jasmin_syscall_randombytes__
+0000000000000000 T _k
+0000000000000000 t ltmp0
+0000000000000078 T _f
+00000000000000a8 t h
+00000000000000bc t g
+== objdump -h simd/secp.clear-regs-fence.o
+
+simd/secp.clear-regs-fence.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00030b64 0000000000000000 TEXT
+  1 __const       00035620 0000000000030b80 DATA
+== nm -n simd/secp.clear-regs-fence.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000d5c T _jz_keypair_sec
+0000000000000e54 T _jz_keypair_create
+000000000000120c T _jz_pubkey_combine_get
+000000000000154c T _jz_pubkey_combine_add
+0000000000001e44 T _jz_pubkey_tweak_mul
+00000000000028bc T _jz_pubkey_tweak_add
+0000000000003310 T _jz_pubkey_negate
+0000000000003cf0 T _jz_seckey_tweak_mul
+0000000000004380 T _jz_seckey_tweak_add
+00000000000046cc T _jz_seckey_negate
+00000000000048f0 T _jz_ecdsa_verify
+00000000000053b0 T _jz_ecdsa_sign
+000000000000562c T _jz_sig_normalize
+000000000000583c T _jz_scalar_check
+0000000000005970 T _jz_pubkey_check
+000000000000615c T _jz_pubkey_decompress
+000000000000697c t _fe_sqrt_r
+000000000000837c t _fe_sqr_n_r
+000000000000860c T _jz_pubkey_create
+0000000000008a04 T _jz_seckey_verify
+0000000000008b7c t _keys_ecmult_affine
+0000000000008c44 t _ge_set_gej_var
+00000000000093cc t _gej_add_ge_complete
+000000000000a154 t _ecdsa_verify
+000000000000aa14 t _ecdsa_sign
+000000000000b0cc t _ecmult_var
+000000000001105c t _ecmult_add_zinv_x
+0000000000012dec t _ecmult_add_zinv_f
+00000000000141c8 t _ecmult_q_table_x
+0000000000018580 t _ecmult_q_table_f
+000000000001c61c t _ecmult_madd_rz_x
+000000000001d90c t _ecmult_madd_rz_f
+000000000001eaa0 t _ecmult_add_ge_x
+000000000002005c t _ecmult_add_ge_f
+00000000000212bc t _ecmult_double_x
+0000000000021f14 t _ecmult_double_f
+0000000000022a84 t _ecmult_wnaf_q
+0000000000022c0c t _ecmult_wnaf_g
+0000000000022d94 t _ecmult_gen
+0000000000024de4 t _ge_set_gej
+000000000002555c t _gej_add_ge_nocheck
+0000000000026d20 t _gej_double
+0000000000027cb8 t _rfc6979_clear
+0000000000027ce4 t _rfc6979_generate
+0000000000027f3c t _rfc6979_init
+00000000000283f8 t _hmac_sha256_msg
+0000000000028758 t _hmac_sha256_setkey
+0000000000028a3c t _sha256_rounds
+000000000002b6c4 t _sc_split_lambda
+000000000002b8e4 t _sc_mul_shift_384
+000000000002ba74 t _sc_cond_neg
+000000000002bb3c t _sc_neg
+000000000002bbcc t _sc_mul
+000000000002bf88 t _sc_add
+000000000002c038 t _sc_inv_var
+000000000002c654 t _fe_inv_var
+000000000002cc60 t _mi_update_de_n
+000000000002d14c t _mi_update_de_p
+000000000002d5d0 t _mi_divsteps_62_var
+000000000002d704 t _sc_inv_sg
+000000000002dc74 t _fe_inv_sg
+000000000002e19c t _mi_divsteps_59
+000000000002fb34 t _mi_update_n
+0000000000030380 t _mi_update_p
+0000000000030b80 s G$FE_BETA
+0000000000030b80 s glob_data
+0000000000030b80 s ltmp1
+0000000000030ba0 s G$ECMULT_G128_ODD
+0000000000040ba0 s G$ECMULT_G_ODD
+0000000000050ba0 s G$ECMULT_GEN_TABLE
+0000000000065fa0 s G$SC_MINUS_B2
+0000000000065fc0 s G$SC_MINUS_B1
+0000000000065fe0 s G$SC_G2
+0000000000066000 s G$SC_G1
+0000000000066020 s G$SC_LAMBDA
+0000000000066040 s G$RFC6979_K0_PADS
+0000000000066080 s G$SHA256_IV
+00000000000660a0 s G$SHA256_K
+== objdump -h simd/secp.clear-regs.o
+
+simd/secp.clear-regs.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00030acc 0000000000000000 TEXT
+  1 __const       00035620 0000000000030ae0 DATA
+== nm -n simd/secp.clear-regs.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000d54 T _jz_keypair_sec
+0000000000000e44 T _jz_keypair_create
+00000000000011f4 T _jz_pubkey_combine_get
+000000000000152c T _jz_pubkey_combine_add
+0000000000001e1c T _jz_pubkey_tweak_mul
+000000000000288c T _jz_pubkey_tweak_add
+00000000000032d8 T _jz_pubkey_negate
+0000000000003cb0 T _jz_seckey_tweak_mul
+0000000000004338 T _jz_seckey_tweak_add
+000000000000467c T _jz_seckey_negate
+0000000000004898 T _jz_ecdsa_verify
+0000000000005350 T _jz_ecdsa_sign
+00000000000055c4 T _jz_sig_normalize
+00000000000057cc T _jz_scalar_check
+00000000000058f8 T _jz_pubkey_check
+00000000000060dc T _jz_pubkey_decompress
+00000000000068f4 t _fe_sqrt_r
+00000000000082f4 t _fe_sqr_n_r
+0000000000008584 T _jz_pubkey_create
+0000000000008974 T _jz_seckey_verify
+0000000000008ae4 t _keys_ecmult_affine
+0000000000008bac t _ge_set_gej_var
+0000000000009334 t _gej_add_ge_complete
+000000000000a0bc t _ecdsa_verify
+000000000000a97c t _ecdsa_sign
+000000000000b034 t _ecmult_var
+0000000000010fc4 t _ecmult_add_zinv_x
+0000000000012d54 t _ecmult_add_zinv_f
+0000000000014130 t _ecmult_q_table_x
+00000000000184e8 t _ecmult_q_table_f
+000000000001c584 t _ecmult_madd_rz_x
+000000000001d874 t _ecmult_madd_rz_f
+000000000001ea08 t _ecmult_add_ge_x
+000000000001ffc4 t _ecmult_add_ge_f
+0000000000021224 t _ecmult_double_x
+0000000000021e7c t _ecmult_double_f
+00000000000229ec t _ecmult_wnaf_q
+0000000000022b74 t _ecmult_wnaf_g
+0000000000022cfc t _ecmult_gen
+0000000000024d4c t _ge_set_gej
+00000000000254c4 t _gej_add_ge_nocheck
+0000000000026c88 t _gej_double
+0000000000027c20 t _rfc6979_clear
+0000000000027c4c t _rfc6979_generate
+0000000000027ea4 t _rfc6979_init
+0000000000028360 t _hmac_sha256_msg
+00000000000286c0 t _hmac_sha256_setkey
+00000000000289a4 t _sha256_rounds
+000000000002b62c t _sc_split_lambda
+000000000002b84c t _sc_mul_shift_384
+000000000002b9dc t _sc_cond_neg
+000000000002baa4 t _sc_neg
+000000000002bb34 t _sc_mul
+000000000002bef0 t _sc_add
+000000000002bfa0 t _sc_inv_var
+000000000002c5bc t _fe_inv_var
+000000000002cbc8 t _mi_update_de_n
+000000000002d0b4 t _mi_update_de_p
+000000000002d538 t _mi_divsteps_62_var
+000000000002d66c t _sc_inv_sg
+000000000002dbdc t _fe_inv_sg
+000000000002e104 t _mi_divsteps_59
+000000000002fa9c t _mi_update_n
+00000000000302e8 t _mi_update_p
+0000000000030ae0 s G$FE_BETA
+0000000000030ae0 s glob_data
+0000000000030ae0 s ltmp1
+0000000000030b00 s G$ECMULT_G128_ODD
+0000000000040b00 s G$ECMULT_G_ODD
+0000000000050b00 s G$ECMULT_GEN_TABLE
+0000000000065f00 s G$SC_MINUS_B2
+0000000000065f20 s G$SC_MINUS_B1
+0000000000065f40 s G$SC_G2
+0000000000065f60 s G$SC_G1
+0000000000065f80 s G$SC_LAMBDA
+0000000000065fa0 s G$RFC6979_K0_PADS
+0000000000065fe0 s G$SHA256_IV
+0000000000066000 s G$SHA256_K
+== objdump -h simd/secp.none.o
+
+simd/secp.none.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        0002fe54 0000000000000000 TEXT
+  1 __const       00035620 000000000002fe60 DATA
+== nm -n simd/secp.none.o
+0000000000000000 T _jz_keypair_xonly_tweak_add
+0000000000000000 t ltmp0
+0000000000000cac T _jz_keypair_sec
+0000000000000cf4 T _jz_keypair_create
+0000000000000ffc T _jz_pubkey_combine_get
+000000000000128c T _jz_pubkey_combine_add
+0000000000001ad4 T _jz_pubkey_tweak_mul
+000000000000249c T _jz_pubkey_tweak_add
+0000000000002e40 T _jz_pubkey_negate
+0000000000003770 T _jz_seckey_tweak_mul
+0000000000003d50 T _jz_seckey_tweak_add
+0000000000003fec T _jz_seckey_negate
+0000000000004160 T _jz_ecdsa_verify
+0000000000004b70 T _jz_ecdsa_sign
+0000000000004d3c T _jz_sig_normalize
+0000000000004e9c T _jz_scalar_check
+0000000000004f20 T _jz_pubkey_check
+000000000000565c T _jz_pubkey_decompress
+0000000000005dcc t _fe_sqrt_r
+00000000000077cc t _fe_sqr_n_r
+0000000000007a5c T _jz_pubkey_create
+0000000000007da4 T _jz_seckey_verify
+0000000000007e6c t _keys_ecmult_affine
+0000000000007f34 t _ge_set_gej_var
+00000000000086bc t _gej_add_ge_complete
+0000000000009444 t _ecdsa_verify
+0000000000009d04 t _ecdsa_sign
+000000000000a3bc t _ecmult_var
+000000000001034c t _ecmult_add_zinv_x
+00000000000120dc t _ecmult_add_zinv_f
+00000000000134b8 t _ecmult_q_table_x
+0000000000017870 t _ecmult_q_table_f
+000000000001b90c t _ecmult_madd_rz_x
+000000000001cbfc t _ecmult_madd_rz_f
+000000000001dd90 t _ecmult_add_ge_x
+000000000001f34c t _ecmult_add_ge_f
+00000000000205ac t _ecmult_double_x
+0000000000021204 t _ecmult_double_f
+0000000000021d74 t _ecmult_wnaf_q
+0000000000021efc t _ecmult_wnaf_g
+0000000000022084 t _ecmult_gen
+00000000000240d4 t _ge_set_gej
+000000000002484c t _gej_add_ge_nocheck
+0000000000026010 t _gej_double
+0000000000026fa8 t _rfc6979_clear
+0000000000026fd4 t _rfc6979_generate
+000000000002722c t _rfc6979_init
+00000000000276e8 t _hmac_sha256_msg
+0000000000027a48 t _hmac_sha256_setkey
+0000000000027d2c t _sha256_rounds
+000000000002a9b4 t _sc_split_lambda
+000000000002abd4 t _sc_mul_shift_384
+000000000002ad64 t _sc_cond_neg
+000000000002ae2c t _sc_neg
+000000000002aebc t _sc_mul
+000000000002b278 t _sc_add
+000000000002b328 t _sc_inv_var
+000000000002b944 t _fe_inv_var
+000000000002bf50 t _mi_update_de_n
+000000000002c43c t _mi_update_de_p
+000000000002c8c0 t _mi_divsteps_62_var
+000000000002c9f4 t _sc_inv_sg
+000000000002cf64 t _fe_inv_sg
+000000000002d48c t _mi_divsteps_59
+000000000002ee24 t _mi_update_n
+000000000002f670 t _mi_update_p
+000000000002fe60 s G$FE_BETA
+000000000002fe60 s glob_data
+000000000002fe60 s ltmp1
+000000000002fe80 s G$ECMULT_G128_ODD
+000000000003fe80 s G$ECMULT_G_ODD
+000000000004fe80 s G$ECMULT_GEN_TABLE
+0000000000065280 s G$SC_MINUS_B2
+00000000000652a0 s G$SC_MINUS_B1
+00000000000652c0 s G$SC_G2
+00000000000652e0 s G$SC_G1
+0000000000065300 s G$SC_LAMBDA
+0000000000065320 s G$RFC6979_K0_PADS
+0000000000065360 s G$SHA256_IV
+0000000000065380 s G$SHA256_K
+== objdump -h simd/sha2.clear-regs-fence.o
+
+simd/sha2.clear-regs-fence.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        00010b0c 0000000000000000 TEXT
+  1 __const       000004c0 0000000000010b20 DATA
+== nm -n simd/sha2.clear-regs-fence.o
+0000000000000000 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_final
+0000000000000000 t ltmp0
+0000000000000140 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_update
+0000000000000284 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init_from
+0000000000000354 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init
+00000000000005e4 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4
+0000000000000728 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_final
+0000000000000840 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_update
+000000000000095c T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init_from
+0000000000000a2c T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init
+0000000000000d3c T _nirapod_sha2_jz_aarch64_sha2__sha256_x8
+0000000000000e58 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_final
+000000000000124c T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_update
+0000000000001374 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_init
+00000000000017d8 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_final
+0000000000001b0c T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_update
+0000000000001c38 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_init
+0000000000001fc0 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512
+00000000000020d8 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256
+00000000000021f4 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_final
+0000000000002318 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_update
+0000000000002440 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_init
+0000000000002634 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_final
+0000000000002758 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_update
+0000000000002880 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_init
+0000000000002a74 T _nirapod_sha2_jz_aarch64_sha2__sha512_final
+0000000000002b98 T _nirapod_sha2_jz_aarch64_sha2__sha512_update
+0000000000002cc0 T _nirapod_sha2_jz_aarch64_sha2__sha512_init
+0000000000002eb4 T _nirapod_sha2_jz_aarch64_sha2__sha384_final
+0000000000002fd8 T _nirapod_sha2_jz_aarch64_sha2__sha384_update
+0000000000003100 T _nirapod_sha2_jz_aarch64_sha2__sha384_init
+00000000000032f4 T _nirapod_sha2_jz_aarch64_sha2__sha256_final
+0000000000003418 T _nirapod_sha2_jz_aarch64_sha2__sha256_update
+0000000000003544 T _nirapod_sha2_jz_aarch64_sha2__sha256_init
+0000000000003718 T _nirapod_sha2_jz_aarch64_sha2__sha224_final
+000000000000383c T _nirapod_sha2_jz_aarch64_sha2__sha224_update
+0000000000003968 T _nirapod_sha2_jz_aarch64_sha2__sha224_init
+0000000000003b3c T _nirapod_sha2_jz_aarch64_sha2__sha512_256
+0000000000003c58 T _nirapod_sha2_jz_aarch64_sha2__sha512_224
+0000000000003d74 T _nirapod_sha2_jz_aarch64_sha2__sha512
+0000000000003e90 T _nirapod_sha2_jz_aarch64_sha2__sha384
+0000000000003fac T _nirapod_sha2_jz_aarch64_sha2__sha256
+00000000000040cc T _nirapod_sha2_jz_aarch64_sha2__sha224
+00000000000041ec t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_final
+00000000000043e0 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_update
+0000000000004488 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_from
+00000000000046d8 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_final
+00000000000048cc t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_update
+0000000000004974 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_from
+0000000000004c24 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_lanes
+0000000000004d14 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_finalize
+0000000000005420 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_absorb_lanes
+0000000000005b98 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress_lanes
+0000000000007a38 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress
+0000000000009844 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_lanes
+00000000000099b4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_finalize
+000000000000a6e4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_absorb_lanes
+000000000000b49c t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress_lanes
+000000000000c514 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress
+000000000000d448 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_mem
+000000000000d7a4 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_mem
+000000000000da20 t nirapod_sha2_jz_aarch64_sha2___sha512_256_ctx___sha2_ctx_final
+000000000000dae8 t nirapod_sha2_jz_aarch64_sha2___sha512_224_ctx___sha2_ctx_final
+000000000000dbb0 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx___sha2_ctx_final
+000000000000dc78 t nirapod_sha2_jz_aarch64_sha2___sha384_ctx___sha2_ctx_final
+000000000000dd40 t nirapod_sha2_jz_aarch64_sha2___sha256_ctx___sha2_ctx_final
+000000000000ddd8 t nirapod_sha2_jz_aarch64_sha2___sha224_ctx___sha2_ctx_final
+000000000000de70 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx_update
+000000000000df0c t nirapod_sha2_jz_aarch64_sha2___sha256_ctx_update
+000000000000dfa8 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_keyblock_mem
+000000000000e180 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_keyblock_mem
+000000000000e338 t nirapod_sha2_jz_aarch64_sha2___sha512_256_mem
+000000000000e3bc t nirapod_sha2_jz_aarch64_sha2___sha512_224_mem
+000000000000e440 t nirapod_sha2_jz_aarch64_sha2___sha384_mem
+000000000000e4c4 t nirapod_sha2_jz_aarch64_sha2___sha512_mem
+000000000000e548 t nirapod_sha2_jz_aarch64_sha2___sha512_256___sha512_finalize
+000000000000e744 t nirapod_sha2_jz_aarch64_sha2___sha512_224___sha512_finalize
+000000000000e940 t nirapod_sha2_jz_aarch64_sha2___sha384___sha512_finalize
+000000000000eb50 t nirapod_sha2_jz_aarch64_sha2___sha512___sha512_finalize
+000000000000ed78 t nirapod_sha2_jz_aarch64_sha2___sha512_absorb_mem
+000000000000eff0 t nirapod_sha2_jz_aarch64_sha2___sha512_compress_blocks
+000000000000f7c0 t nirapod_sha2_jz_aarch64_sha2___sha512_compress
+000000000000ff6c t nirapod_sha2_jz_aarch64_sha2___sha224_mem
+000000000000fff0 t nirapod_sha2_jz_aarch64_sha2___sha256_mem
+0000000000010074 t nirapod_sha2_jz_aarch64_sha2___sha224___sha256_finalize
+0000000000010280 t nirapod_sha2_jz_aarch64_sha2___sha256___sha256_finalize
+0000000000010498 t nirapod_sha2_jz_aarch64_sha2___sha256_absorb_mem
+0000000000010710 t nirapod_sha2_jz_aarch64_sha2___sha256_compress_blocks
+0000000000010920 t nirapod_sha2_jz_aarch64_sha2___sha256_compress
+0000000000010b20 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_K
+0000000000010b20 s glob_data
+0000000000010b20 s ltmp1
+0000000000010da0 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_K
+0000000000010ea0 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_256_IV
+0000000000010ee0 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_224_IV
+0000000000010f20 s G$nirapod_sha2_jz_aarch64_sha2__SHA384_IV
+0000000000010f60 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_IV
+0000000000010fa0 s G$nirapod_sha2_jz_aarch64_sha2__SHA224_IV
+0000000000010fc0 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_IV
+== objdump -h simd/sha2.clear-regs.o
+
+simd/sha2.clear-regs.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        000109bc 0000000000000000 TEXT
+  1 __const       000004c0 00000000000109c0 DATA
+== nm -n simd/sha2.clear-regs.o
+0000000000000000 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_final
+0000000000000000 t ltmp0
+0000000000000138 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_update
+0000000000000274 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init_from
+000000000000033c T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init
+00000000000005c4 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4
+0000000000000700 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_final
+0000000000000810 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_update
+0000000000000924 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init_from
+00000000000009ec T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init
+0000000000000cf4 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8
+0000000000000e08 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_final
+00000000000011f4 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_update
+0000000000001314 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_init
+0000000000001770 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_final
+0000000000001a9c T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_update
+0000000000001bc0 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_init
+0000000000001f40 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512
+0000000000002050 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256
+0000000000002164 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_final
+0000000000002280 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_update
+00000000000023a0 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_init
+000000000000258c T _nirapod_sha2_jz_aarch64_sha2__sha512_224_final
+00000000000026a8 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_update
+00000000000027c8 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_init
+00000000000029b4 T _nirapod_sha2_jz_aarch64_sha2__sha512_final
+0000000000002ad0 T _nirapod_sha2_jz_aarch64_sha2__sha512_update
+0000000000002bf0 T _nirapod_sha2_jz_aarch64_sha2__sha512_init
+0000000000002ddc T _nirapod_sha2_jz_aarch64_sha2__sha384_final
+0000000000002ef8 T _nirapod_sha2_jz_aarch64_sha2__sha384_update
+0000000000003018 T _nirapod_sha2_jz_aarch64_sha2__sha384_init
+0000000000003204 T _nirapod_sha2_jz_aarch64_sha2__sha256_final
+0000000000003320 T _nirapod_sha2_jz_aarch64_sha2__sha256_update
+0000000000003444 T _nirapod_sha2_jz_aarch64_sha2__sha256_init
+0000000000003610 T _nirapod_sha2_jz_aarch64_sha2__sha224_final
+000000000000372c T _nirapod_sha2_jz_aarch64_sha2__sha224_update
+0000000000003850 T _nirapod_sha2_jz_aarch64_sha2__sha224_init
+0000000000003a1c T _nirapod_sha2_jz_aarch64_sha2__sha512_256
+0000000000003b30 T _nirapod_sha2_jz_aarch64_sha2__sha512_224
+0000000000003c44 T _nirapod_sha2_jz_aarch64_sha2__sha512
+0000000000003d58 T _nirapod_sha2_jz_aarch64_sha2__sha384
+0000000000003e6c T _nirapod_sha2_jz_aarch64_sha2__sha256
+0000000000003f84 T _nirapod_sha2_jz_aarch64_sha2__sha224
+000000000000409c t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_final
+0000000000004290 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_update
+0000000000004338 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_from
+0000000000004588 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_final
+000000000000477c t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_update
+0000000000004824 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_from
+0000000000004ad4 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_lanes
+0000000000004bc4 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_finalize
+00000000000052d0 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_absorb_lanes
+0000000000005a48 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress_lanes
+00000000000078e8 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress
+00000000000096f4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_lanes
+0000000000009864 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_finalize
+000000000000a594 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_absorb_lanes
+000000000000b34c t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress_lanes
+000000000000c3c4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress
+000000000000d2f8 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_mem
+000000000000d654 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_mem
+000000000000d8d0 t nirapod_sha2_jz_aarch64_sha2___sha512_256_ctx___sha2_ctx_final
+000000000000d998 t nirapod_sha2_jz_aarch64_sha2___sha512_224_ctx___sha2_ctx_final
+000000000000da60 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx___sha2_ctx_final
+000000000000db28 t nirapod_sha2_jz_aarch64_sha2___sha384_ctx___sha2_ctx_final
+000000000000dbf0 t nirapod_sha2_jz_aarch64_sha2___sha256_ctx___sha2_ctx_final
+000000000000dc88 t nirapod_sha2_jz_aarch64_sha2___sha224_ctx___sha2_ctx_final
+000000000000dd20 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx_update
+000000000000ddbc t nirapod_sha2_jz_aarch64_sha2___sha256_ctx_update
+000000000000de58 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_keyblock_mem
+000000000000e030 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_keyblock_mem
+000000000000e1e8 t nirapod_sha2_jz_aarch64_sha2___sha512_256_mem
+000000000000e26c t nirapod_sha2_jz_aarch64_sha2___sha512_224_mem
+000000000000e2f0 t nirapod_sha2_jz_aarch64_sha2___sha384_mem
+000000000000e374 t nirapod_sha2_jz_aarch64_sha2___sha512_mem
+000000000000e3f8 t nirapod_sha2_jz_aarch64_sha2___sha512_256___sha512_finalize
+000000000000e5f4 t nirapod_sha2_jz_aarch64_sha2___sha512_224___sha512_finalize
+000000000000e7f0 t nirapod_sha2_jz_aarch64_sha2___sha384___sha512_finalize
+000000000000ea00 t nirapod_sha2_jz_aarch64_sha2___sha512___sha512_finalize
+000000000000ec28 t nirapod_sha2_jz_aarch64_sha2___sha512_absorb_mem
+000000000000eea0 t nirapod_sha2_jz_aarch64_sha2___sha512_compress_blocks
+000000000000f670 t nirapod_sha2_jz_aarch64_sha2___sha512_compress
+000000000000fe1c t nirapod_sha2_jz_aarch64_sha2___sha224_mem
+000000000000fea0 t nirapod_sha2_jz_aarch64_sha2___sha256_mem
+000000000000ff24 t nirapod_sha2_jz_aarch64_sha2___sha224___sha256_finalize
+0000000000010130 t nirapod_sha2_jz_aarch64_sha2___sha256___sha256_finalize
+0000000000010348 t nirapod_sha2_jz_aarch64_sha2___sha256_absorb_mem
+00000000000105c0 t nirapod_sha2_jz_aarch64_sha2___sha256_compress_blocks
+00000000000107d0 t nirapod_sha2_jz_aarch64_sha2___sha256_compress
+00000000000109c0 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_K
+00000000000109c0 s glob_data
+00000000000109c0 s ltmp1
+0000000000010c40 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_K
+0000000000010d40 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_256_IV
+0000000000010d80 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_224_IV
+0000000000010dc0 s G$nirapod_sha2_jz_aarch64_sha2__SHA384_IV
+0000000000010e00 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_IV
+0000000000010e40 s G$nirapod_sha2_jz_aarch64_sha2__SHA224_IV
+0000000000010e60 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_IV
+== objdump -h simd/sha2.none.o
+
+simd/sha2.none.o:	file format mach-o arm64
+
+Sections:
+Idx Name          Size     VMA              Type
+  0 __text        0000eddc 0000000000000000 TEXT
+  1 __const       000004c0 000000000000ede0 DATA
+== nm -n simd/sha2.none.o
+0000000000000000 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_final
+0000000000000000 t ltmp0
+0000000000000090 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_update
+0000000000000124 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init_from
+0000000000000144 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4_init
+0000000000000320 T _nirapod_sha2_jz_aarch64_sha2__sha512_x4
+00000000000003b0 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_final
+0000000000000418 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_update
+0000000000000484 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init_from
+00000000000004a4 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8_init
+0000000000000700 T _nirapod_sha2_jz_aarch64_sha2__sha256_x8
+0000000000000768 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_final
+0000000000000aac T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_update
+0000000000000b24 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512_init
+0000000000000ed4 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_final
+0000000000001158 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_update
+00000000000011d4 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256_init
+00000000000014a8 T _nirapod_sha2_jz_aarch64_sha2__hmac_sha512
+000000000000150c T _nirapod_sha2_jz_aarch64_sha2__hmac_sha256
+0000000000001574 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_final
+00000000000015e8 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_update
+0000000000001660 T _nirapod_sha2_jz_aarch64_sha2__sha512_256_init
+00000000000017a0 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_final
+0000000000001814 T _nirapod_sha2_jz_aarch64_sha2__sha512_224_update
+000000000000188c T _nirapod_sha2_jz_aarch64_sha2__sha512_224_init
+00000000000019cc T _nirapod_sha2_jz_aarch64_sha2__sha512_final
+0000000000001a40 T _nirapod_sha2_jz_aarch64_sha2__sha512_update
+0000000000001ab8 T _nirapod_sha2_jz_aarch64_sha2__sha512_init
+0000000000001bf8 T _nirapod_sha2_jz_aarch64_sha2__sha384_final
+0000000000001c6c T _nirapod_sha2_jz_aarch64_sha2__sha384_update
+0000000000001ce4 T _nirapod_sha2_jz_aarch64_sha2__sha384_init
+0000000000001e24 T _nirapod_sha2_jz_aarch64_sha2__sha256_final
+0000000000001e98 T _nirapod_sha2_jz_aarch64_sha2__sha256_update
+0000000000001f14 T _nirapod_sha2_jz_aarch64_sha2__sha256_init
+0000000000002034 T _nirapod_sha2_jz_aarch64_sha2__sha224_final
+00000000000020a8 T _nirapod_sha2_jz_aarch64_sha2__sha224_update
+0000000000002124 T _nirapod_sha2_jz_aarch64_sha2__sha224_init
+0000000000002244 T _nirapod_sha2_jz_aarch64_sha2__sha512_256
+00000000000022ac T _nirapod_sha2_jz_aarch64_sha2__sha512_224
+0000000000002314 T _nirapod_sha2_jz_aarch64_sha2__sha512
+000000000000237c T _nirapod_sha2_jz_aarch64_sha2__sha384
+00000000000023e4 T _nirapod_sha2_jz_aarch64_sha2__sha256
+0000000000002450 T _nirapod_sha2_jz_aarch64_sha2__sha224
+00000000000024bc t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_final
+00000000000026b0 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_update
+0000000000002758 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_ctx_from
+00000000000029a8 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_final
+0000000000002b9c t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_update
+0000000000002c44 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_ctx_from
+0000000000002ef4 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_lanes
+0000000000002fe4 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_finalize
+00000000000036f0 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_absorb_lanes
+0000000000003e68 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress_lanes
+0000000000005d08 t nirapod_sha2_jz_aarch64_sha2___sha512_x4_compress
+0000000000007b14 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_lanes
+0000000000007c84 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_finalize
+00000000000089b4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_absorb_lanes
+000000000000976c t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress_lanes
+000000000000a7e4 t nirapod_sha2_jz_aarch64_sha2___sha256_x8_compress
+000000000000b718 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_mem
+000000000000ba74 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_mem
+000000000000bcf0 t nirapod_sha2_jz_aarch64_sha2___sha512_256_ctx___sha2_ctx_final
+000000000000bdb8 t nirapod_sha2_jz_aarch64_sha2___sha512_224_ctx___sha2_ctx_final
+000000000000be80 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx___sha2_ctx_final
+000000000000bf48 t nirapod_sha2_jz_aarch64_sha2___sha384_ctx___sha2_ctx_final
+000000000000c010 t nirapod_sha2_jz_aarch64_sha2___sha256_ctx___sha2_ctx_final
+000000000000c0a8 t nirapod_sha2_jz_aarch64_sha2___sha224_ctx___sha2_ctx_final
+000000000000c140 t nirapod_sha2_jz_aarch64_sha2___sha512_ctx_update
+000000000000c1dc t nirapod_sha2_jz_aarch64_sha2___sha256_ctx_update
+000000000000c278 t nirapod_sha2_jz_aarch64_sha2___hmac_sha512_keyblock_mem
+000000000000c450 t nirapod_sha2_jz_aarch64_sha2___hmac_sha256_keyblock_mem
+000000000000c608 t nirapod_sha2_jz_aarch64_sha2___sha512_256_mem
+000000000000c68c t nirapod_sha2_jz_aarch64_sha2___sha512_224_mem
+000000000000c710 t nirapod_sha2_jz_aarch64_sha2___sha384_mem
+000000000000c794 t nirapod_sha2_jz_aarch64_sha2___sha512_mem
+000000000000c818 t nirapod_sha2_jz_aarch64_sha2___sha512_256___sha512_finalize
+000000000000ca14 t nirapod_sha2_jz_aarch64_sha2___sha512_224___sha512_finalize
+000000000000cc10 t nirapod_sha2_jz_aarch64_sha2___sha384___sha512_finalize
+000000000000ce20 t nirapod_sha2_jz_aarch64_sha2___sha512___sha512_finalize
+000000000000d048 t nirapod_sha2_jz_aarch64_sha2___sha512_absorb_mem
+000000000000d2c0 t nirapod_sha2_jz_aarch64_sha2___sha512_compress_blocks
+000000000000da90 t nirapod_sha2_jz_aarch64_sha2___sha512_compress
+000000000000e23c t nirapod_sha2_jz_aarch64_sha2___sha224_mem
+000000000000e2c0 t nirapod_sha2_jz_aarch64_sha2___sha256_mem
+000000000000e344 t nirapod_sha2_jz_aarch64_sha2___sha224___sha256_finalize
+000000000000e550 t nirapod_sha2_jz_aarch64_sha2___sha256___sha256_finalize
+000000000000e768 t nirapod_sha2_jz_aarch64_sha2___sha256_absorb_mem
+000000000000e9e0 t nirapod_sha2_jz_aarch64_sha2___sha256_compress_blocks
+000000000000ebf0 t nirapod_sha2_jz_aarch64_sha2___sha256_compress
+000000000000ede0 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_K
+000000000000ede0 s glob_data
+000000000000ede0 s ltmp1
+000000000000f060 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_K
+000000000000f160 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_256_IV
+000000000000f1a0 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_224_IV
+000000000000f1e0 s G$nirapod_sha2_jz_aarch64_sha2__SHA384_IV
+000000000000f220 s G$nirapod_sha2_jz_aarch64_sha2__SHA512_IV
+000000000000f260 s G$nirapod_sha2_jz_aarch64_sha2__SHA224_IV
+000000000000f280 s G$nirapod_sha2_jz_aarch64_sha2__SHA256_IV

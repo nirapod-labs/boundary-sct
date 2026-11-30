@@ -1,0 +1,8 @@
+# formosa-libjade x86_64 avx2 (committed asm); vec names with ^ have residue only above bit 63
+ctl_leak (must show)       gpr  1 [ r10 ]  vec  8 words [ zmm5 ]  flags 0  mmx 1 [ mm3 ]  x87tag ff (MMX mode, no EMMS)  stack    1 words (sp-72..sp-72)  touched    16 B  output-matches 0  nondet 0
+ctl_clean (must be 0)      gpr  0 [ ]  vec  0 words [ ]  flags 0  mmx 0 [ ]  x87tag 00  stack    0 words  touched     8 B  output-matches 0  nondet 0
+mlkem768 keypair_derand    gpr  3 [ r8 r9 r11 ]  vec 60 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 13832 B  output-matches 40  nondet 0
+mlkem768 enc_derand        gpr  0 [ ]  vec 36 words [ zmm0 zmm4 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 18024 B  output-matches 10  nondet 0
+mlkem768 dec               gpr  5 [ rcx rdx r8 r9 r11 ]  vec 40 words [ zmm0 zmm1 zmm3 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 19080 B  output-matches 4  nondet 0
+mldsa65 keygen             gpr  2 [ r9 r11 ]  vec 50 words [ zmm0 zmm1 zmm3 zmm4 zmm5 zmm6 zmm7 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 62536 B  output-matches 0  nondet 0
+mldsa65 sign               gpr  1 [ rcx ]  vec 42 words [ zmm1 zmm3 zmm4^ zmm6 zmm7 zmm8 zmm9 zmm10^ zmm11 zmm12 zmm13 zmm14 zmm15 ]  flags 0  mmx 0 [ ]  x87tag ff (MMX mode, no EMMS)  stack    0 words  touched 118056 B  output-matches 0  nondet 0

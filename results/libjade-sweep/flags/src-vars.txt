@@ -1,0 +1,4 @@
+ARCH=x86-64
+ASM_FLAGS=-system linux -call-conv linux
+JFLAGS=
+KECCAK=fips202

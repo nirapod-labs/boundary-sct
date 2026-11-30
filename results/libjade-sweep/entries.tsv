@@ -1,0 +1,32 @@
+A	mldsa44	$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mldsa/avx2/sct/44/mldsa.jazz	-arch=x86-64
+A	mldsa65	$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mldsa/avx2/sct/65/mldsa.jazz	-arch=x86-64
+A	mldsa87	$LIBJADE/src	Common=mldsa/avx2/sct/common:Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mldsa/avx2/sct/87/mldsa.jazz	-arch=x86-64
+A	mlkem1024	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mlkem/avx2/sct/1024/jmlkem.jazz	-arch=x86-64
+A	mlkem512	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mlkem/avx2/sct/512/jmlkem.jazz	-arch=x86-64
+A	mlkem768	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mlkem/avx2/sct/768/jmlkem.jazz	-arch=x86-64
+C	proofs-fips202-extracted-toEC_avx2_inlined	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_avx2_inlined.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_ASIZE	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_ASIZE.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_avx2	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_avx2.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_avx2_ASIZE	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_avx2_ASIZE.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_avx2x4	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_avx2x4.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_avx2x4_ASIZE	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_avx2x4_ASIZE.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_ref	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_ref.jazz	
+C	proofs-fips202-extracted-toEC_keccak1600_ref_ASIZE	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	fips202/extracted/toEC_keccak1600_ref_ASIZE.jazz	
+C	proofs-safety-fips202-extracted-toEC_keccak1600	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	safety/fips202/extracted/toEC_keccak1600.jazz	
+C	proofs-safety-fips202-extracted-toEC_keccak1600_ASIZE	$LIBJADE/proofs		-arch=x86-64 -system linux -call-conv linux -I Keccak=../src/fips202	safety/fips202/extracted/toEC_keccak1600_ASIZE.jazz	
+B	src-fips202-avx2-common-keccak1600_avx2_test	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/common/keccak1600_avx2_test.jazz	
+B	src-fips202-avx2-test-keccakf1600_avx2	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/test/keccakf1600_avx2.jazz	
+B	src-fips202-avx2-test-keccakf1600_avx2x4	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/test/keccakf1600_avx2x4.jazz	
+B	src-fips202-avx2-test-keccakf1600_avx2x4_alt	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/test/keccakf1600_avx2x4_alt.jazz	
+B	src-fips202-avx2-test-keccakf1600_avx2x4_nat	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/test/keccakf1600_avx2x4_nat.jazz	
+B	src-fips202-avx2-test-keccakf1600_avx2x4_ref	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/avx2/test/keccakf1600_avx2x4_ref.jazz	
+B	src-fips202-ref-common-keccak1600_ref_test	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/common/keccak1600_ref_test.jazz	
+B	src-fips202-ref-common-keccakf1600_opt	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/common/keccakf1600_opt.jazz	
+B	src-fips202-ref-common-keccakf1600_pround_basic	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/common/keccakf1600_pround_basic.jazz	
+B	src-fips202-ref-test-keccakf1600	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/test/keccakf1600.jazz	
+B	src-fips202-ref-test-keccakf1600_basic	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/test/keccakf1600_basic.jazz	
+B	src-fips202-ref-test-keccakf1600_opt	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/test/keccakf1600_opt.jazz	
+B	src-fips202-ref-test-keccakf1600_ref	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	fips202/ref/test/keccakf1600_ref.jazz	
+B	src-mlkem-avx2-sct-common-mlkem_keccak_avx2	$LIBJADE/src	Keccak=fips202	-arch=x86-64 -system linux -call-conv linux	mlkem/avx2/sct/common/mlkem_keccak_avx2.jazz	
+control	control	$MEASURE/checker		-arch=x86-64 -system linux -call-conv linux	boundary-control.jazz	

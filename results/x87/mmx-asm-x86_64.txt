@@ -1,0 +1,168 @@
+# x86-64 assembly of formosa-libjade ML-KEM-768 and ML-DSA-65 in five builds (host and compilers in mmx-asm-x86_64.env)
+
+## (a) compile
+base  jasminc-boundary                              ok  12 s
+cr    jasminc-boundary           -clear-regs        ok  13 s
+crf   jasminc-boundary           -clear-regs-fence  ok  13 s
+cr0   jasminc-old                -clear-regs        ok  13 s
+crf0  jasminc-old                -clear-regs-fence  ok  11 s
+28241e88a41ff0604750f6f53ef39ae794b7f13abe60b2be42147dd920127d98  mldsa65.base.s
+4cd510fe065f31587c212fc380d6463c934e06e10e61cac4706105610798c13d  mldsa65.cr.s
+b4f2e7b183a612a19e1558ef10496dd646846f324e19bc7f676cb30cbd2b7f3b  mldsa65.cr0.s
+5315937cb3eb5fc64f0edf7a66941cfb9d25869b7f04014bf61beed66d070349  mldsa65.crf.s
+981bb67b0cbd94b5df3adfa38e8f2cba13d8474546bcd4fc3efc3c647afa37c0  mldsa65.crf0.s
+18dbc9c7328915242ca5a381cd55b01737116be9decdc9ad84dfe24e5905a46f  mlkem768.base.s
+065b2b51dbc67aa191fb892bbd0203d68e9d62ce3c52b71c0809007e722711ce  mlkem768.cr.s
+0cbdf7ab8aa885bc8df31009e459e8a5c57780fd37d1706452e458c8f2d42bfd  mlkem768.cr0.s
+3db7c24b2d4943d7944c6662bd9474e59dea6898947051e03325a3fcc5942562  mlkem768.crf.s
+901ea2e3eaf56710e86eeb51f3c91eb789e1ae762f2237cf67ba1131e23361a0  mlkem768.crf0.s
+
+## assembled with llvm-mc -triple=x86_64-unknown-linux-gnu -filetype=obj
+ok mldsa65.base.s
+ok mldsa65.cr.s
+ok mldsa65.cr0.s
+ok mldsa65.crf.s
+ok mldsa65.crf0.s
+ok mlkem768.base.s
+ok mlkem768.cr.s
+ok mlkem768.cr0.s
+ok mlkem768.crf.s
+ok mlkem768.crf0.s
+
+## exit sequence of every export: MMX registers cleared (from the compiler output)
+### mlkem768.cr.s
+jade_kem_mlkem_mlkem768_amd64_avx2_check_sk: 33 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_check_pk: 27 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_dec: 33 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: 33 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand: 33 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+### mldsa65.cr.s
+ml_dsa_65_verify: 35 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'], emms yes
+ml_dsa_65_sign: 35 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'], emms yes
+ml_dsa_65_keygen: 34 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+### mlkem768.crf.s
+jade_kem_mlkem_mlkem768_amd64_avx2_check_sk: 34 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_check_pk: 28 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_dec: 34 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: 34 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand: 34 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+### mldsa65.crf.s
+ml_dsa_65_verify: 36 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'], emms yes
+ml_dsa_65_sign: 36 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'], emms yes
+ml_dsa_65_keygen: 35 lines, mmx cleared ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'], emms yes
+### mlkem768.cr0.s
+jade_kem_mlkem_mlkem768_amd64_avx2_check_sk: 27 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_check_pk: 27 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_dec: 27 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: 27 lines, mmx cleared none, emms no
+jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand: 27 lines, mmx cleared none, emms no
+### mldsa65.cr0.s
+ml_dsa_65_verify: 27 lines, mmx cleared none, emms no
+ml_dsa_65_sign: 27 lines, mmx cleared none, emms no
+ml_dsa_65_keygen: 28 lines, mmx cleared none, emms no
+
+## cross-check: MMX registers written by each export and the functions it calls, read from the base assembly (AT&T destination operand)
+### mlkem768.base.s
+jade_kem_mlkem_mlkem768_amd64_avx2_check_sk: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (3 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_check_pk: writes none (4 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_dec: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (31 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_enc_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (28 functions)
+jade_kem_mlkem_mlkem768_amd64_avx2_keypair_derand: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (24 functions)
+### mldsa65.base.s
+ml_dsa_65_verify: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (26 functions)
+ml_dsa_65_sign: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4', '%mm5', '%mm6'] (30 functions)
+ml_dsa_65_keygen: writes ['%mm0', '%mm1', '%mm2', '%mm3', '%mm4'] (25 functions)
+
+## diff OLD -> NEW (same flags): lines added, registers abstracted
+### mlkem768.cr0.s -> mlkem768.cr.s: 0 lines removed
+  20 > 	movq	%rX, %mmN
+   4 > 	emms
+### mldsa65.cr0.s -> mldsa65.cr.s: 0 lines removed
+  19 > 	movq	%rX, %mmN
+   3 > 	emms
+### mlkem768.crf0.s -> mlkem768.crf.s: 0 lines removed
+  20 > 	movq	%rX, %mmN
+   4 > 	emms
+### mldsa65.crf0.s -> mldsa65.crf.s: 0 lines removed
+  19 > 	movq	%rX, %mmN
+   3 > 	emms
+
+## epilogues, -clear-regs-fence (last 38 lines up to ret)
+### jade_kem_mlkem_mlkem768_amd64_avx2_dec
+	subq	$32, %rdi
+	vmovdqu	%ymm2, (%rsp,%rdi)
+	jne 	.Ljade_kem_mlkem_mlkem768_amd64_avx2_dec$54
+	movq	%rsi, %rsp
+	lfence
+	xorl	%ecx, %ecx
+	xorl	%edx, %edx
+	xorl	%esi, %esi
+	xorl	%edi, %edi
+	xorl	%r8d, %r8d
+	xorl	%r9d, %r9d
+	xorl	%r10d, %r10d
+	xorl	%r11d, %r11d
+	vpxor	%ymm0, %ymm0, %ymm0
+	vpxor	%ymm1, %ymm1, %ymm1
+	vpxor	%ymm2, %ymm2, %ymm2
+	vpxor	%ymm3, %ymm3, %ymm3
+	vpxor	%ymm4, %ymm4, %ymm4
+	vpxor	%ymm5, %ymm5, %ymm5
+	vpxor	%ymm6, %ymm6, %ymm6
+	vpxor	%ymm7, %ymm7, %ymm7
+	vpxor	%ymm8, %ymm8, %ymm8
+	vpxor	%ymm9, %ymm9, %ymm9
+	vpxor	%ymm10, %ymm10, %ymm10
+	vpxor	%ymm11, %ymm11, %ymm11
+	vpxor	%ymm12, %ymm12, %ymm12
+	vpxor	%ymm13, %ymm13, %ymm13
+	vpxor	%ymm14, %ymm14, %ymm14
+	vpxor	%ymm15, %ymm15, %ymm15
+	movq	%rcx, %mm0
+	movq	%rcx, %mm1
+	movq	%rcx, %mm2
+	movq	%rcx, %mm3
+	movq	%rcx, %mm4
+	emms
+	cmpq	%rcx, %rcx
+	lfence
+	ret
+### jade_kem_mlkem_mlkem768_amd64_avx2_check_pk
+	movq	%rsp, %rsi
+	vpxor	%ymm2, %ymm2, %ymm2
+	andq	$-32, %rsp
+	subq	$2752, %rsp
+	movq	$2752, %rdi
+.Ljade_kem_mlkem_mlkem768_amd64_avx2_check_pk$7:
+	subq	$32, %rdi
+	vmovdqu	%ymm2, (%rsp,%rdi)
+	jne 	.Ljade_kem_mlkem_mlkem768_amd64_avx2_check_pk$7
+	movq	%rsi, %rsp
+	lfence
+	xorl	%ecx, %ecx
+	xorl	%edx, %edx
+	xorl	%esi, %esi
+	xorl	%edi, %edi
+	xorl	%r8d, %r8d
+	xorl	%r9d, %r9d
+	xorl	%r10d, %r10d
+	xorl	%r11d, %r11d
+	vpxor	%ymm0, %ymm0, %ymm0
+	vpxor	%ymm1, %ymm1, %ymm1
+	vpxor	%ymm2, %ymm2, %ymm2
+	vpxor	%ymm3, %ymm3, %ymm3
+	vpxor	%ymm4, %ymm4, %ymm4
+	vpxor	%ymm5, %ymm5, %ymm5
+	vpxor	%ymm6, %ymm6, %ymm6
+	vpxor	%ymm7, %ymm7, %ymm7
+	vpxor	%ymm8, %ymm8, %ymm8
+	vpxor	%ymm9, %ymm9, %ymm9
+	vpxor	%ymm10, %ymm10, %ymm10
+	vpxor	%ymm11, %ymm11, %ymm11
+	vpxor	%ymm12, %ymm12, %ymm12
+	vpxor	%ymm13, %ymm13, %ymm13
+	vpxor	%ymm14, %ymm14, %ymm14
+	vpxor	%ymm15, %ymm15, %ymm15
+	cmpq	%rcx, %rcx
+	lfence
+	ret

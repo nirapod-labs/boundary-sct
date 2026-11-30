@@ -1,0 +1,8 @@
+/* Security types:
+modmsf jz_pubkey_decompress : #transient * #transient *
+                                                 #transient ->
+                   #public
+                   output corruption: #transient
+ constraints:
+
+*/

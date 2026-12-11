@@ -2,15 +2,16 @@
 
 # Preservation of Speculative Constant‑Time<br>across Library Boundaries
 
-**Artifact of the paper:** Rocq proofs, Jasmin compiler patches, measurements and their records
+**Artifact of the [paper](https://eprint.iacr.org/2026/3240):** Rocq proofs, Jasmin compiler patches, measurements and their records
 
+[![IACR ePrint 2026/3240](https://img.shields.io/badge/IACR%20ePrint-2026%2F3240-1f5fa8)](https://eprint.iacr.org/2026/3240)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2b7489)](LICENSE)
 [![Rocq 9.0.1](https://img.shields.io/badge/Rocq-9.0.1-d0692b)](rocq/)
 [![Admitted proofs: 0](https://img.shields.io/badge/admitted%20proofs-0-2ea44f)](rocq/)
 [![Jasmin 1a54c92](https://img.shields.io/badge/Jasmin-1a54c92-6f42c1)](jasmin/)
 [![Targets: x86-64 and ARMv8-A](https://img.shields.io/badge/targets-x86--64%20%C2%B7%20ARMv8--A-555)](measure/)
 
-[Proofs](#proofs) · [Measurements](#measurements) · [Limits](#limits)
+[Proofs](#proofs) · [Measurements](#measurements) · [Limits](#limits) · [Citation](#citation)
 
 </div>
 
@@ -199,11 +200,12 @@ again, by sha256, and passed it. Test compilers behind one control of
 ## Citation
 
 ```bibtex
-@misc{yousuf-rifat-2026-boundary-sct,
-  author = {H.M. Yousuf and Rifat Ahmed},
-  title  = {Preservation of Speculative Constant-Time across Library Boundaries},
-  year   = {2026},
-  note   = {Manuscript}
+@misc{cryptoeprint:2026/3240,
+  author       = {H.M. Yousuf and Rifat Ahmed},
+  title        = {Preservation of Speculative Constant-Time across Library Boundaries},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2026/3240},
+  year         = {2026},
+  url          = {https://eprint.iacr.org/2026/3240}
 }
 ```
 <!-- /cite -->
